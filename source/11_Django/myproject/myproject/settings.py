@@ -36,8 +36,9 @@ SECRET_KEY = os.getenv("SECRET_KEY", "secret_key")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+#ALLOWED_HOSTS = ['*','0.0.0.0','127.0.0.1']
+                # "*,0.0.0.0,127.0.0.1" => ['*','0.0.0.0','127.0.0.1']
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS').split(",") # python manage.py runserver 0.0.0.0:80
 
 # Application definition
 
@@ -49,6 +50,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "blog", # 앱 등록
+    "accounts", 
 ]
 
 MIDDLEWARE = [
@@ -98,18 +100,19 @@ DATABASES = {
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
-    },
+    # {
+    #     "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+    # }, # 다른 개인정보와 유사한 비번 사용 불가
     {
         "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
-    },
+        "OPTIONS":{"min_length":2}
+    }, # 최소 2자 이상 비번
+    # {
+    #     "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
+    # }, # 통상적으로 자주 사용되는 비번 사용 불가
+    # {
+    #     "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+    # }, # 수자만 이루어진 비번 사용 불가
 ]
 
 
