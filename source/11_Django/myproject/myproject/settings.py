@@ -51,6 +51,9 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "blog", # 앱 등록
     "accounts", 
+    "book", 
+    "django.contrib.humanize", # intcomma(세자리마다 ,) 필터 사용 목적
+    "article", # 3(1)앱등록
 ]
 
 MIDDLEWARE = [
@@ -75,7 +78,7 @@ TEMPLATES = [
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
-                "django.contrib.auth.context_processors.auth",
+                "django.contrib.auth.context_processors.auth", # request.user => user
                 "django.contrib.messages.context_processors.messages",
             ],
         },
@@ -137,8 +140,25 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'myproject', 'static')
 ]
+# 다음 주 배포시(AWS) : 모든 static을 STATIC_ROOT로 옮기기 : python manage.py collectstatic
+STATIC_ROOT = os.path.join(BASE_DIR, '_staticfiles')
+
+# 업로드한 파일의 url(/media/article/1.jpg)과 저장될 경로(_media/article/1.jpg)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, '_media')
+# => url과 저장경로 연결 : myproject/urls.py에 
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+EMAIL_USE_TLS = True
+EMAIL_USE_SSL = False
