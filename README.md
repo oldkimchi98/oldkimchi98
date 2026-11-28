@@ -1,4 +1,4 @@
-![header](https://capsule-render.vercel.app/api?type=waving&color=gradient&height=200&section=header&text=Welcome%20to%20Soyoung%20Yi's%20Profile!&fontSize=45&fontColor=ffffff&animation=fadeIn)
+![header](https://capsule-render.vercel.app/api?type=waving&color=gradient&height=200&section=header&text=Welcome%20to%20oldkimchi98's%20Profile!&fontSize=45&fontColor=ffffff&animation=fadeIn)
 
 ## 🔗 학습일지 & 프로젝트 LINK
 > 💡 **KDT 기업맞춤형 AI-X 교육과정 (824시간)**  
@@ -7,9 +7,9 @@
 <div align="center">
 <a href="https://github.com/oldkimchi98/oldkimchi98/tree/main/note"><img src="https://img.shields.io/badge/📚%20학습일지-E74C3C?style=for-the-badge&logo=github&logoColor=white" width="180"></a>
 &nbsp; &nbsp; &nbsp;
-<img src="https://img.shields.io/badge/🎯%201ST%20PROJECT-4A90E2?style=for-the-badge&logo=github&logoColor=white" width="250">
+<a href="https://github.com/oldkimchi98/oldkimchi98/tree/main/project/1%EC%B0%A8_%EB%85%B8%EB%A5%B8%EC%9E%90%EC%B6%94%EC%A0%81"><img src="https://img.shields.io/badge/🎯%201ST%20PROJECT-4A90E2?style=for-the-badge&logo=github&logoColor=white" width="250"></a>
 &nbsp; &nbsp; &nbsp;
-<img src="https://img.shields.io/badge/🚀%202ND%20PROJECT-27AE60?style=for-the-badge&logo=github&logoColor=white" width="250">
+<a href="https://github.com/oldkimchi98/oldkimchi98/tree/main/project/2%EC%B0%A8_%EB%AA%A8%EB%91%90%EC%9D%98%EB%A6%AC%EC%84%9C%EC%B9%98"><img src="https://img.shields.io/badge/🚀%202ND%20PROJECT-27AE60?style=for-the-badge&logo=github&logoColor=white" width="250"></a>
 </div>
 
 ---
