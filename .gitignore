@@ -6,5 +6,7 @@ __pycache__/
 .venv/
 .vs/
 IDE/
-팀플1/
 .env
+.vercel/
+팀플1/
+팀플2
