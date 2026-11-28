@@ -1,0 +1,126 @@
+/* 투자 전략 화면 전용 스타일 */
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* 카드 제목(h2)을 모두 18px로 맞춤: 본문 14px의 1.29배라 제목이 또렷함.
+   원칙 카드 제목도 h2로 둬서 h1 다음 단계를 건너뛰지 않게 함 */
+.card-h h2 {
+  font-size: 18px;
+}
+
+.rule h2 {
+  font-size: 18px;
+  margin: 12px 0 6px;
+}
+
+.rule p {
+  color: var(--body);
+  font-size: 14px;
+}
+
+/* 원칙 카드는 전문용어 + 근거 한 줄만 두고, 자세한 설명은 해당 학습 단계로 넘긴다(점진적 공개) */
+.rule {
+  display: flex;
+  flex-direction: column;
+}
+
+.rule small {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.rule .more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--violet);
+}
+
+.rule .more:hover {
+  text-decoration: underline;
+}
+
+.rule .n {
+  font-family: var(--num);
+  font-weight: 800;
+  color: var(--violet);
+}
+
+/* 실제 순서가 있는 원칙이라 번호를 붙임 */
+.calc {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.field input {
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 14px;
+  font-family: var(--num);
+  font-size: 16px;
+}
+
+.field small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.out {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.out .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--navy-2);
+  padding-bottom: 10px;
+  color: #C9CCE6;
+}
+
+.out .row b {
+  color: #fff;
+  font-family: var(--num);
+}
+
+.out .big {
+  font-size: 34px;
+  font-weight: 700;
+  font-family: var(--num);
+}
+
+@media (max-width: 900px) {
+
+  .rules,
+  .calc {
+    grid-template-columns: 1fr;
+  }
+}

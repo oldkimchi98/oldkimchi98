@@ -1,0 +1,242 @@
+/* 종목·ETF 상세 화면 전용 스타일 */
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.picker a {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--body);
+}
+
+.picker a[aria-current] {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.head h2 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.price {
+  margin-left: auto;
+  text-align: right;
+}
+
+.price .v {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* 탭: 같은 페이지 안에서 내용만 바꿔 보여 줌 */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--ink);
+  border-color: var(--violet);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.stats div {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.stats span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stats b {
+  font-size: 18px;
+}
+
+.hold {
+  display: grid;
+  grid-template-columns: 140px 1fr 56px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.bar {
+  height: 10px;
+  border-radius: 99px;
+  background: var(--line-soft);
+}
+
+.bar div {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--violet);
+}
+
+.score {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.score div {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.score b {
+  display: block;
+}
+
+.score span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 이름·가격과 탭을 묶는 칸: PC는 묶음 없이 원래 배치 그대로 */
+.quote-card {
+  display: contents;
+}
+
+/* 휴대폰: 종목 고르기·가격 카드·차트 카드가 한 화면에 들어오도록 여백과 크기를 줄임 */
+@media (max-width: 900px) {
+  .content {
+    gap: 12px;
+  }
+
+  /* 종목 버튼은 두 줄로 쌓지 않고 한 줄에서 옆으로 밀어 고름 */
+  .picker {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;   /* 끝까지 밀어도 페이지가 따라 밀리지 않게 (base.css 휴대폰 옆으로 밀림 막기) */
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+
+  .picker::-webkit-scrollbar {
+    display: none;
+  }
+
+  .picker a {
+    flex: none;
+    min-height: 36px;
+    font-size: 13px;
+  }
+
+  /* 이름·가격·탭을 흰 카드 하나로 */
+  .quote-card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 16px 0;
+  }
+
+  .head {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .head > div:first-child {
+    min-width: 0;
+  }
+
+  .head h2 {
+    font-size: 20px;
+  }
+
+  .head .muted {
+    display: block;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .price {
+    flex: none;
+  }
+
+  .price .v {
+    font-size: 26px;
+  }
+
+  .price .num:not(.v) {
+    font-size: 13px;
+  }
+
+  .tabs {
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .tabs button {
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+
+  /* 차트 카드: 위아래 여백과 차트 높이를 줄임 */
+  .chart.card {
+    padding: 14px 16px 16px;
+  }
+
+  .chart .card-h {
+    margin-bottom: 8px;
+  }
+
+  .chart .card-h h2 {
+    font-size: 16px;
+  }
+
+  #chart svg {
+    height: 200px !important;   /* 차트 높이는 stock.js가 style로 넣어서 !important로 덮음 */
+  }
+
+  .chart .legend {
+    gap: 12px;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+}

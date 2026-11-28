@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-labelledby="title desc">
+<title id="title">미국 주가가 그대로여도 달러 값이 1,300원에서 1,400원으로 오르면 원화로 바꾼 가치가 약 7.7% 커짐</title><desc id="desc">달러 값이 오르면
+원화 가치도 달라져요. 세 부분으로 나눈 학습 도식입니다.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDF7FA"/><stop offset="1" stop-color="#EDF1FA"/></linearGradient><filter id="shadow" x="-10%" y="-15%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#31375A" flood-opacity=".09"/></filter><style>text{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}.heading{font-size:13px;font-weight:700;fill:#262B45}.sub{font-size:10px;font-weight:500;fill:#737991}.label{font-size:9px;font-weight:700;fill:#343951;text-anchor:middle}.num{font-size:12px;font-weight:800;fill:#fff}</style></defs>
+<rect width="320" height="200" rx="18" fill="url(#bg)"/>
+<text x="20" y="25" class="heading">달러 값이 오르면</text><text x="20" y="43" class="sub">원화 가치도 달라져요</text>
+<g filter="url(#shadow)"><rect x="18" y="73" width="86" height="76" rx="14" fill="#FFFFFF"/><rect x="117" y="73" width="86" height="76" rx="14" fill="#FFFFFF"/><rect x="216" y="73" width="86" height="76" rx="14" fill="#FFFFFF"/></g>
+<circle cx="43" cy="50" r="13" fill="#3769C8"/><text x="43" y="55" text-anchor="middle" class="num">2</text>
+<path d="M108 111h5m-4-5 5 5-5 5M207 111h5m-4-5 5 5-5 5" fill="none" stroke="#9298B4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 128h58M32 128v-34" fill="none" stroke="#D9DCE8" stroke-width="1.5"/><path d="M37 119c10-12 18-8 25-17s16-8 25-17" fill="none" stroke="#9E2A63" stroke-width="3" stroke-linecap="round"/>
+<path d="M132 128h57M132 128v-34" fill="none" stroke="#D9DCE8" stroke-width="1.5"/><path d="M138 117l12-11 12 5 14-20" fill="none" stroke="#12A68A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="176" cy="91" r="3.5" fill="#E3A22B"/>
+<rect x="231" y="91" width="14" height="35" rx="5" fill="#9E2A63" opacity=".78"/><rect x="252" y="105" width="14" height="21" rx="5" fill="#12A68A" opacity=".78"/><rect x="273" y="82" width="14" height="44" rx="5" fill="#E3A22B" opacity=".82"/>
+<text x="61" y="142" class="label">미국 주가</text><text x="160" y="142" class="label">환율</text><text x="259" y="142" class="label">원화 기준 결과</text>
+<rect x="20" y="165" width="280" height="1" rx=".5" fill="#DDE0EB"/><text x="160" y="185" class="sub" text-anchor="middle">ETF 입문 · 핵심 도식</text></svg>

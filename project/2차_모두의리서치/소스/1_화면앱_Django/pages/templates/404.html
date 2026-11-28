@@ -1,0 +1,20 @@
+{# 404 화면: 없는 주소로 들어왔을 때 보여 준다. DEBUG=False(배포)일 때만 쓰이고, 개발 중에는 Django 자세한 오류 화면이 나온다. #}
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}페이지를 찾을 수 없습니다 | 모두의 리서치{% endblock %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'pages/css/pages/404.css' %}">
+{% endblock %}
+
+{% block content %}
+  <main class="nf">
+    {# 밝은 바탕: 남색 글자 로고 → 누르면 첫 화면 #}
+    <a class="logo" href="{% url 'pages:index' %}"><img class="logo-img" src="{% static 'pages/img/logo-color.svg' %}?v=2" alt="모두의 리서치" width="903" height="256"></a>
+    <p class="nf-code num">404</p>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p class="nf-desc">주소가 바뀌었거나 없는 페이지입니다.</p>
+    <a class="btn btn-v btn-lg" href="{% url 'pages:index' %}">첫 화면으로</a>
+  </main>
+{% endblock %}

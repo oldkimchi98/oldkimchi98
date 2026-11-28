@@ -1,0 +1,29 @@
+{# 로그인·회원가입 공통 틀: 왼쪽은 첫 화면과 같은 남색 소개, 오른쪽은 입력 폼. 휴대폰에서는 남색이 로고 띠로 줄어든다. #}
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'accounts/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="auth">
+    <aside class="auth-side">
+      {# 배경 장식: 첫 화면과 같은 상승선 (의미 없는 장식이라 화면 읽기 프로그램에서 숨김) #}
+      <svg class="auth-lines" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="0,360 160,320 320,340 480,270 640,290 800,200 960,220 1120,130 1280,150 1440,60" fill="none" stroke="#5B4DF5" stroke-width="3" />
+        <polyline points="0,380 200,370 400,360 600,330 800,320 1000,280 1200,270 1440,210" fill="none" stroke="#2A3168" stroke-width="2" />
+      </svg>
+      <a class="logo" href="{% url 'pages:index' %}"><img class="logo-img" src="{% static 'pages/img/logo-reversed.svg' %}" alt="모두의 리서치" width="903" height="256"></a>
+      <p class="auth-tagline">근거로 찾고,<br>반론으로 검증하는<br>투자 리서치</p>
+    </aside>
+
+    <main class="auth-main">
+      <a class="back" href="{% url 'pages:index' %}"><i class="ti ti-arrow-left" aria-hidden="true"></i>처음 화면</a>
+      <div class="auth-box">
+        <h1>{% block heading %}{% endblock %}</h1>
+        {% block form %}{% endblock %}
+      </div>
+    </main>
+  </div>
+{% endblock %}

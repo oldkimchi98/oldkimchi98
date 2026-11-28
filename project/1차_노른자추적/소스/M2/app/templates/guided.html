@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>처음 창업, 방문 후보 안내</title><link rel="stylesheet" href="/static/unified.css?v=m2-map-1"><link rel="stylesheet" href="/static/unified-modes.css?v=m2-map-1">
+<script src="/static/naver-map.js?v=m2-map-1" defer></script><script src="/static/store-explorer.js?v=m2-map-1" defer></script><script src="/static/app.js?v=m2-map-1" defer></script><script src="/static/visits.js?v=m2-map-1" defer></script><script src="/static/growth.js?v=m2-map-1" defer></script><link rel="stylesheet" href="/static/single-screen.css?v=m2-map-1"><script src="/static/single-screen.js?v=m2-map-1" defer></script><link rel="stylesheet" href="/static/guided-screen.css?v=guided-1"><script src="/static/guided-screen.js?v=guided-1" defer></script></head>
+<body data-initial-mode="comparison" data-simple="true" data-guided="true">
+<header class="workspace-header"><span class="workspace-eyebrow">상권 의사결정 지원</span><h1>처음 창업, 방문 후보 안내</h1><p>관심 지역의 후보를 찾고, 차이를 비교한 뒤 방문을 준비하세요.</p></header>
+<details class="personal-ai-panel"><summary>네이버지도 연결 (선택)</summary><label>네이버지도 Client ID<input id="naver-id" autocomplete="off" placeholder="ncpKeyId · Client Secret은 입력하지 마세요"></label><button type="button" id="naver-connect">지도 연결</button><button type="button" id="naver-save">ID 저장</button><button type="button" id="naver-load">저장값 불러오기</button><button type="button" id="naver-clear">저장 ID 삭제</button><p id="naver-status" role="status">키 없이도 상권명으로 네이버지도 검색이 가능합니다.</p><p>네이버 클라우드에서 Dynamic Map을 선택하고 Web 서비스 URL에 http://127.0.0.1:8010을 등록하세요. 지도 연결 시 네이버 지도 서비스를 호출하며 사용량에 따른 요금이 적용될 수 있습니다. ID 저장을 누르면 이 브라우저에 보관됩니다. 저장값을 불러와 지도 연결을 누르세요.</p></details><div hidden><button id="comparison-tab" type="button"></button><button id="growth-tab" type="button"></button></div>
+
+<nav class="simple-steps" aria-label="검토 진행"><a href="#find">1 조건·후보 찾기</a><a href="#compare">2 후보 비교</a><a href="#result">3 비교 결과</a><a href="#visit">4 방문 준비</a></nav><p id="simple-summary" class="simple-summary" role="status">지역과 업종을 정해 시작하세요. 기본 5곳 선택 · 비교 3~7곳</p><section id="growth-pane" aria-label="후보 찾기"><div class="mode-intro"><h2>01 · 조건 설정과 후보 찾기</h2><p>지역·업종·분기를 정해 방문할 후보를 찾으세요.</p></div>
+<div class="notice" id="growth-demo">데이터 상태를 확인하고 있습니다.</div>
+<main><section class="input-panel"><h2>발굴 조건</h2><form id="growth-growth-form"><fieldset class="search-step"><legend>어떤 방문 후보를 찾을까요?</legend><div class="scope-buttons"><button type="button" id="growth-purpose-existing" aria-pressed="true">기존 업종 자료로 찾기</button><button type="button" id="growth-purpose-new" aria-pressed="false">새로운 입지를 살펴보기</button></div><p id="growth-purpose-help" class="hint">업종 매출·점포 자료가 있는 상권을 비교합니다.</p></fieldset><label id="growth-new-criterion-label" hidden>어떤 지역 특성부터 볼까요?<select id="growth-new-criterion"><option value="resident_population">상주인구가 많은 곳</option><option value="working_population">직장인구가 많은 곳</option><option value="foot_traffic">유동인구가 많은 곳</option><option value="facility_count">집객시설이 많은 곳</option></select></label>
+<label>업종<select name="industry_code" id="growth-industry" required></select></label>
+<label>분석 기준 분기<select name="as_of_period" id="growth-period" required></select></label>
+<div class="pair"><label>대상 지역<select name="region" id="growth-region"><option value="">전체</option></select></label><label>후보 수<input name="candidate_count" type="number" min="3" max="30" value="5"></label></div>
+<details id="growth-existing-filters"><summary>선별 조건</summary>
+
+
+<div class="pair"><label>최소 데이터 충족도<input name="min_data_coverage" type="number" min="0" max="1" step=".05" value=".7"></label><label>최대 경쟁점 수<input name="max_competition" type="number" min="0"></label></div>
+<label>위험 선호도<select name="risk_preference"><option value="low">낮음</option><option value="medium" selected>보통</option><option value="high">높음</option></select></label>
+<label>제외 지역<select name="excluded_region" id="growth-excluded"><option value="">없음</option></select></label>
+<label>현장조사 메모<textarea name="user_note" maxlength="2000" placeholder="메모는 계산에 영향을 주지 않습니다."></textarea></label></details>
+<details><summary>후보 선별 가중치</summary><p>합계는 1이어야 합니다. 점수는 성공확률이 아닙니다.</p>
+<div id="growth-weights"><label>성장성<input name="growth" type="number" min="0" max="1" step=".05" value=".5"></label><label>현재 수요<input name="demand" type="number" min="0" max="1" step=".05" value=".15"></label><label>운영 안정성<input name="stability" type="number" min="0" max="1" step=".05" value=".15"></label><label>경쟁 균형<input name="competition_balance" type="number" min="0" max="1" step=".05" value=".1"></label><label>데이터 품질<input name="data_quality" type="number" min="0" max="1" step=".05" value=".1"></label></div></details>
+<button id="growth-run" type="submit">방문할 후보 찾기</button><p id="growth-status" role="status" aria-live="polite">조건을 선택해 분석을 시작하세요.</p></form></section>
+<section class="results"><div class="results-heading"><h2>현장조사 후보</h2><span id="growth-mode" class="pill">준비 중</span></div><p id="growth-model-summary"></p><div id="growth-empty">조건을 정하고 후보 찾기를 누르세요.</div><div id="growth-compare-toolbar" hidden><strong>더 살펴볼 후보를 3~7곳 체크하세요.</strong><button type="button" id="growth-transfer">선택 후보 비교하기</button><p id="growth-transfer-status" role="status"></p></div><div id="growth-candidates"></div><details class="result-more"><summary>방문 전후 기록 비교</summary><section class="field-visit-comparison"></section></details>
+<details id="growth-held"><summary>제외·보류·순위권 밖 후보</summary><div id="growth-excluded-candidates"></div></details>
+<details id="growth-report-area" hidden><summary>전체 분석 보고서·검토 기록</summary><h2>검토 가능한 분석 보고서</h2><p>자료와 후보 점수를 확인한 뒤 직접 검토·승인하세요.</p><div class="actions"><button type="button" id="growth-preview">보고서 미리보기</button><button type="button" id="growth-review">검토 완료</button><button type="button" id="growth-approve" disabled>승인</button><button type="button" id="growth-outcomes">실제 결과 비교</button><span id="growth-review-state">draft</span></div><pre id="growth-report" hidden></pre><pre id="growth-tracking" hidden></pre></details>
+</section></main></section>
+<section id="comparison-pane" aria-label="후보 비교"><details><summary>방문 전후 기록 비교</summary><section class="field-visit-comparison"></section></details>
+  <div class="mode-intro"><h2>방문할 상권을 고르고, 차이를 비교해 보세요.</h2><p>상권을 직접 고르고 관측된 매출 기회·경쟁 여건·운영 안정성을 비교합니다.</p><div class="status-row"><span id="data-status" class="pill">데이터 확인 중</span></div></div>
+
+  <div id="demo-banner" class="demo-banner" hidden role="status">
+    데모 모드: 현재 결과는 합성 데이터로 생성되었으며 실제 상권 분석 결과가 아닙니다.
+  </div>
+
+  <main class="shell">
+    <section class="panel panel--form" aria-labelledby="input-heading">
+      <div class="section-heading">
+        <p class="step">02 · 후보 비교</p>
+        <h2 id="input-heading">선택한 후보 비교</h2>
+      </div>
+
+      <form id="comparison-form"><details id="direct-picker"><summary>후보 직접 선택·변경하기</summary>
+        <div class="grid two">
+          <label>기준 분기
+            <select id="period" required></select>
+          </label>
+          <label>업종
+            <select id="industry" required></select>
+          </label>
+        </div>
+
+        <div class="search-block">
+          <h3>어떤 후보를 포함할지 정하고, 지역을 좁혀보세요.</h3><p class="hint">지역과 탐색 목적을 정한 뒤, 관심 상권을 3~7곳 선택하세요.</p>
+          <fieldset class="search-step"><legend>확보된 자료로만 비교할까요, 새로운 입지도 포함해서 살펴볼까요?</legend><div class="scope-buttons"><button type="button" id="purpose-compare" aria-pressed="true"><strong>자료로 비교하기</strong><span>선택 업종의 자료가 있는 상권</span></button><button type="button" id="purpose-explore" aria-pressed="false"><strong>새로운 입지 탐색</strong><span>업종 자료가 없는 상권도 포함</span></button></div><input id="area-explore" type="checkbox" checked hidden><p id="purpose-help" class="hint">매출 기회·경쟁 여건·운영 안정성을 비교할 후보를 찾습니다.</p></fieldset>
+          <fieldset class="search-step"><legend>어디에서 상권을 찾아볼까요?</legend><select id="area-district" aria-label="탐색 지역" disabled><option value="">지역 목록을 불러오는 중…</option></select></fieldset>
+          
+          <h3 class="candidate-choice-heading">지도에서 관심 상권을 골라보세요.</h3><p class="hint">지도나 아래 상권 목록에서 비교할 후보를 3~7곳 골라주세요.</p><p id="search-condition-summary" class="hint" role="status"></p><div id="candidate-map-slot"></div>
+        </div>
+
+        </details><div class="selected-header">
+          <h3>고른 상권을 확인하고 비교해 보세요.</h3>
+          <span id="selected-count" class="counter">0 / 7</span>
+        </div>
+        <div id="selected-candidates" class="selected-list">
+          <p class="empty">아직 선택한 상권이 없습니다.</p>
+        </div><details class="store-workspace" id="store-workspace"><summary><strong>방문할 곳 주변에 어떤 점포가 있는지 확인해 보세요.</strong><span id="store-workspace-summary">후보 선택 후 조사하거나, 지도에서 직접 위치를 고르세요</span></summary><div class="store-intro"><p>상권 점수와 별도로 주변 점포를 확인하고 방문할 질문을 정합니다.</p><div class="scope-buttons"><button type="button" id="store-mode-candidate" aria-pressed="true">선택한 후보에서 조사</button><button type="button" id="store-mode-map" aria-pressed="false">지도에서 위치 선택</button></div></div><div id="store-empty" class="empty"><strong>먼저 관심 상권을 선택해 주세요.</strong><p>위의 후보 목록에서 고르면 바로 조사할 수 있습니다.</p><button type="button" id="store-go-candidates">후보 목록으로 이동</button></div><div id="store-controls" hidden><fieldset class="search-step"><legend>어느 위치의 주변을 조사할까요?</legend><label>기준 위치<select id="store-area"><option value="">후보를 먼저 선택하세요</option></select></label><p id="store-position-help" class="hint"></p></fieldset><fieldset class="search-step"><legend>어떤 점포를 얼마나 넓게 살펴볼까요?</legend><div class="store-control-grid"><label>확인할 점포 업종<select id="store-category"></select></label><label>조사 반경<select id="store-radius"><option value="300">가까운 주변 · 300m</option><option value="500" selected>기본 범위 · 500m</option><option value="1000">넓게 보기 · 1km</option><option value="2000">주변 지역까지 · 2km</option></select></label></div><details><summary>업종·반경 선택 도움말</summary><p>직선거리 기준입니다. 점포자료와 상권분석의 업종 분류는 다릅니다. PC방은 동일 명칭으로 연결하며 다른 업종은 분류를 직접 확인하세요.</p></details><button type="button" id="store-search" class="button">이 위치의 주변 점포 확인</button></fieldset><section class="store-result-summary"><h4>주변 점포 기록을 살펴보고 현장에서 확인해 보세요.</h4><p id="store-status" role="status">주변 점포 확인을 누르세요.</p><p class="hint">점포자료: 2026년 6월 · 기존 상권 점수에 합산하지 않음</p></section><label class="compact-toggle"><input id="store-map-pick" type="checkbox" checked> 지도 클릭으로 조사 위치 바꾸기</label><div id="store-nearby-results"></div><details class="store-followup"><summary>검색 결과가 현실과 다른가요? 지도 검색·현장 기록</summary><section id="store-verification"><h4>지도 검색과 현장 확인</h4><p id="store-scope"></p><p id="store-interpretation" class="notice">자료 기록과 실제 영업점은 다를 수 있습니다. 경쟁 공백 판단 전에 지도와 현장에서 확인하세요.</p><div id="store-external-search"></div><p>네이버 검색 결과는 현재 반경 안의 점포 수가 아닙니다. 주소·거리·고객 동선을 확인하세요. 검색 결과를 자동 수집하거나 점수에 합산하지 않습니다.</p><details><summary>현장에서 확인한 경쟁점 정보를 기록해 두세요.</summary><p>보유자료와 별도 기록입니다. 현재 브라우저에 저장됩니다. 직접 확인한 내용과 출처를 적어 주세요.</p><label>점포명<input id="store-note-name" maxlength="120"></label><label>주소<input id="store-note-address" maxlength="250"></label><label>확인한 거리 (m, 선택)<input id="store-note-distance" type="number" min="0" max="100000" placeholder="직선·도보 여부를 메모에 기록"></label><label>영업 여부<select id="store-note-operation"><option>미확인</option><option>영업 확인</option><option>폐업·이전 확인</option></select></label><label>확인일<input id="store-note-date" type="date"></label><label>출처·가격·시설·고객층·확인 메모<textarea id="store-note-memo" maxlength="2000" placeholder="예: 네이버지도 검색, 현장 방문"></textarea></label><button type="button" id="store-note-save">경쟁점 기록 저장</button><button type="button" id="store-note-export">확인 기록 내려받기</button><p id="store-note-status" role="status"></p></details><div id="store-user-records"></div></section></details></div></details>
+
+
+
+        <p class="hint">먼저 모든 후보의 창업 입지 여건을 비교하고, 두 번째로 기존 업종 자료를 활용합니다. 아래 개인 선호 설정은 2단계의 업종 점수에만 적용됩니다.</p>
+        <details class="simple-options"><summary>비교 설정·메모 (선택)</summary><label class="preference-toggle"><input id="custom-comparison" type="checkbox"> <span>2단계 업종 비교에 개인 선호 적용</span></label>
+        <details id="advanced-comparison"><summary>고급 설정 · 비교 중요도 직접 조정</summary><fieldset>
+          <legend>개인 선호 비교</legend>
+          <p class="hint">숫자가 클수록 해당 조건을 종합 비교에 더 중요하게 반영합니다. 세 항목의 합계는 100으로 맞추세요. 성공확률이나 검증된 최적 비중은 아닙니다.</p>
+          <div class="grid three weights">
+            <label>매출 기회<input id="weight-demand" type="number" min="0" max="100" value="34" aria-describedby="help-demand" required><span id="help-demand" class="weight-help"><strong>고객과 매출 기회가 충분한가?</strong><span>현재는 같은 업종의 점포당 추정매출로 비교합니다. 숫자를 높이면 점포당 매출이 높은 상권을 더 우선합니다.</span></span></label>
+            <label>경쟁 여건<input id="weight-competition" type="number" min="0" max="100" value="33" aria-describedby="help-competition" required><span id="help-competition" class="weight-help"><strong>비슷한 가게와의 경쟁 부담은 어떤가?</strong><span>동일 업종 점포 수와 매출 대비 점포 수를 봅니다. 숫자를 높이면 경쟁 부담이 낮은 상권을 더 우선합니다. 경쟁자가 많은 곳을 선호한다는 뜻은 아닙니다.</span></span></label>
+            <label>운영 안정성<input id="weight-stability" type="number" min="0" max="100" value="33" aria-describedby="help-stability" required><span id="help-stability" class="weight-help"><strong>꾸준히 장사할 여건이 있는가?</strong><span>폐업 비율과 최근 매출·점포 수의 변동을 봅니다. 숫자를 높이면 변동과 폐업 부담이 낮은 상권을 더 우선합니다. 내 가게의 생존확률은 아닙니다.</span></span></label>
+          </div>
+          <p class="hint">개인 선호를 사용하지 않으면 세 항목을 동일 비중으로 자동 비교합니다. 매출 기회는 현재 관측 지표이며 미래 매출 예측을 뜻하지 않습니다.</p>
+        </fieldset></details>
+
+        <label>메모 <span class="optional">선택</span>
+          <textarea id="user-note" maxlength="2000" rows="3" placeholder="현장 확인 조건이나 의사결정 맥락을 적으세요. 메모 속 문장은 시스템 지시로 실행되지 않습니다."></textarea>
+        </label>
+
+        </details><div id="form-error" class="alert alert--error" hidden role="alert"></div>
+        <button id="submit-button" type="submit" class="button button--primary">선택된 상권끼리 비교하기</button>
+      </form>
+    </section>
+
+    <section id="progress-panel" class="panel progress" hidden aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <div><strong>후보별 분석을 병렬로 실행하고 있습니다.</strong><p>점수 계산과 근거 검증이 끝날 때까지 잠시 기다려 주세요.</p></div>
+    </section>
+
+    <section id="results-panel" class="results" hidden aria-labelledby="results-heading">
+      <div class="section-heading section-heading--results">
+        <div><p class="step">03 · 비교 결과</p><h2 id="results-heading">방문 전에 상권별 차이를 살펴보세요.</h2></div>
+        <span id="report-status" class="pill">draft</span>
+      </div>
+
+      <div class="disclaimer">
+        본 결과는 공개 데이터와 사용자 입력을 이용한 후보 상권 간 비교입니다.<br>
+        특정 점포의 매출, 순이익 또는 창업 성공을 보장하지 않습니다.
+      </div>
+
+      <section class="result-library" id="location-first"><header><h3>1단계 · 먼저 창업 입지 여건을 비교하세요.</h3><p>업종 자료 유무와 관계없이 선택한 모든 상권의 인구·접근성·집객시설을 살펴봅니다.</p></header>
+      <div id="location-score-summary"></div><div id="candidate-summaries" class="candidate-summary-grid"></div>
+      <details class="result-more panel"><summary><strong>입지 여건의 실제 값 비교</strong><span class="result-summary-description">인구·시설·교통을 후보끼리 나란히</span></summary><section id="site-stage-one" class="detail-card"></section></details></section>
+      <details class="result-library panel" id="industry-second"><summary><strong>2단계 · 기존 업종 자료로 추가 검토하세요.</strong><span class="result-summary-description">자료가 있는 상권의 실적과, 자료 없는 후보의 유사 상권을 확인</span></summary>
+      <p class="hint">1단계의 입지 비교와 별도로 살펴보는 참고 자료입니다. 업종 점수가 없는 후보도 입지 검토에서 제외하지 않습니다.</p>
+      <div class="panel summary-panel">
+        <h3>기존 업종 자료의 비교 요약</h3><p id="benchmark-summary" class="hint"></p>
+        <ol id="priority-list" class="priority-list"></ol>
+        <p id="ranking-held" class="alert alert--warn" hidden>선택한 후보 중 업종 자료가 있는 상권이 충분하지 않아 점수 순위를 보류했습니다. 자료 없는 후보도 지도와 현장 확인에 활용할 수 있습니다.</p>
+      </div>
+
+<div class="result-library-grid">      <details class="result-more panel"><summary><strong>업종 실적 비교</strong><span class="result-summary-description">매출·점포·세 가지 점수</span></summary><div class="table-wrap">
+        <table>
+          <caption>후보별 핵심 지표 · 높은 점수는 상대적으로 유리한 방향</caption>
+          <thead><tr><th>후보</th><th>기준분기 추정매출</th><th>점포</th><th>매출 기회</th><th>경쟁 여건</th><th>운영 안정성</th><th>종합</th><th>충족도</th></tr></thead>
+          <tbody id="comparison-body"></tbody>
+        </table>
+      </div>
+
+      </details><details class="result-more panel"><summary><strong>점수 계산 기준</strong><span class="result-summary-description">계산식·비중·해석 방법</span></summary>{% include "score-guide.html" %}</details><details class="result-more panel" open><summary><strong>후보를 선택해 기존 자료와 비교하세요</strong><span class="result-summary-description">비슷한 기존 상권과의 차이·추가 확인사항</span></summary><section id="site-stage-two" class="detail-card"></section></details></div></details><section class="result-library"><header><h3>각 후보의 근거를 확인해 보세요.</h3><p>위 요약 카드의 ‘자세한 근거 보기’로도 바로 이동할 수 있습니다.</p></header><div id="candidate-details" class="detail-grid"></div></section>
+
+      <section class="result-library"><header><h3 id="visit-heading">04 · 방문 준비</h3></header><div class="result-library-grid"><details class="panel checklist-panel result-more" open><summary><strong>방문 체크리스트</strong><span class="result-summary-description">현장에서 확인할 질문</span></summary>
+        <h3>방문할 때 무엇을 확인하면 좋을까요?</h3>
+        <div class="grid two">
+          <div><h4>데이터로 확인</h4><ul id="checked-list"></ul></div>
+          <div><h4>현장에서 직접 확인</h4><ul id="field-list"></ul></div>
+        </div>
+      </details>
+      
+      <details class="panel report-panel result-more"><summary><strong>전체 보고서</strong><span class="result-summary-description">분석 내용 확인·검토 기록</span></summary>
+        <div class="report-header"><h3>비교 내용을 보고서로 확인해 보세요.</h3><div class="actions"><button id="review-button" class="button button--secondary" type="button">검토 완료</button><button id="approve-button" class="button button--primary" type="button" disabled>명시적으로 승인</button></div></div>
+        <pre id="report-preview" tabindex="0"></pre>
+      </details></div></section>
+    </section>
+  </main>
+
+  
+</section>
+<footer class="workspace-footer">본 결과는 상권·업종 단위의 후보 발굴을 지원하기 위한 분석입니다. 특정 점포의 매출, 순이익 또는 창업 성공을 보장하지 않습니다.</footer>
+
+</body></html>

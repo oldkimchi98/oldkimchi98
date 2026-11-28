@@ -1,0 +1,70 @@
+body[data-simple]{background:#f3f6f4;color:#173b31;font-family:"Malgun Gothic",system-ui,sans-serif;margin:0}
+body[data-simple] .workspace-header{max-width:1180px;margin:auto;padding:30px 24px 16px;background:transparent;color:#173b31}
+body[data-simple] .workspace-header h1{font-size:32px;margin:8px 0}
+body[data-simple] .workspace-header p{color:#52675e}
+.simple-steps{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;padding:12px;background:#fff;border-bottom:1px solid #dce7df}
+.simple-steps a{padding:10px 16px;border-radius:10px;color:#38594c;text-decoration:none;font-size:14px;font-weight:bold;white-space:nowrap}
+.simple-steps a[aria-current]{background:#18654f;color:#fff}
+.simple-summary{max-width:1120px;margin:18px auto;padding:14px 20px;background:#e5efe8;border-radius:12px;line-height:1.6}
+body[data-simple] #growth-pane,body[data-simple] #comparison-pane{background:transparent;min-width:0}
+body[data-simple] #growth-pane main{max-width:1180px;margin:12px auto 24px;display:block;padding:0 24px}
+body[data-simple] #growth-pane .input-panel{padding:20px;margin-bottom:18px}
+body[data-simple] #growth-pane .input-panel>h2{display:none}
+body[data-simple] #growth-growth-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;margin-top:16px}
+body[data-simple] #growth-growth-form>.search-step,body[data-simple] #growth-growth-form>details,body[data-simple] #growth-status{grid-column:1/-1}
+body[data-simple] #growth-growth-form>.pair{grid-column:span 2}
+body[data-simple] #growth-growth-form label{margin:0}
+body[data-simple] #growth-growth-form .scope-buttons{display:flex;gap:10px;flex-wrap:wrap}
+body[data-simple] #growth-growth-form .scope-buttons button[aria-pressed=true]{background:#164b3a;color:#fff}
+body[data-simple] #growth-growth-form button{min-height:44px;white-space:normal;word-break:keep-all}
+body[data-simple] #growth-pane .mode-intro{max-width:1130px;padding:12px 24px}
+body[data-simple] #growth-demo{position:static;background:transparent;padding:4px 24px;max-width:1130px;margin:auto;border:0;color:#53685c}
+body[data-simple] #growth-model-summary{display:none}
+body[data-simple] #growth-pane .results{padding:24px}
+body[data-simple] #growth-candidates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body[data-simple] #growth-candidates .candidate{margin:0;padding:18px}
+body[data-simple] #growth-candidates .candidate h3{font-size:18px}
+body[data-simple] #growth-candidates .candidate>p{margin:6px 0}
+body[data-simple] #growth-compare-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 0}
+body[data-simple] #growth-transfer{font-weight:bold;font-size:16px;min-height:46px}
+body[data-simple] #growth-transfer-status{flex-basis:100%;margin:0;font-size:13px}
+body[data-simple] #comparison-pane .shell{width:min(1132px,calc(100% - 48px));margin:24px auto 48px}
+body[data-simple] #comparison-pane .panel--form{max-width:none}
+body[data-simple] #comparison-pane .panel{box-shadow:none;padding:24px;background:#fff;border-color:#dce7df}
+body[data-simple] #comparison-pane .section-heading h2{font-family:inherit;font-size:24px}
+body[data-simple] #comparison-pane .selected-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+body[data-simple] #comparison-pane .candidate-card{display:flex;align-items:center;justify-content:space-between}
+body[data-simple] #comparison-pane .candidate-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-simple] #comparison-pane .results{margin-top:28px}
+body[data-simple] #comparison-pane .candidate-map-comparison{display:none}
+body[data-simple] #comparison-pane .button--primary{background:#18654f}
+body[data-simple] #comparison-pane #submit-button{margin-top:16px}
+body[data-simple] .candidate-map-growth .map-candidate-list{display:none}
+body[data-simple] .simple-unused{display:none!important}
+body[data-simple] .result-library>header p{font-size:13px;color:#617368}
+body[data-simple] #direct-picker,body[data-simple] .simple-options,body[data-simple] .simple-more{padding:12px 0;margin-top:12px}
+body[data-simple] button{word-break:keep-all}
+body[data-simple] #comparison-form,body[data-simple] #results-panel,body[data-simple] #visit-heading,body[data-simple] #growth-pane{scroll-margin-top:85px}
+@media(max-width:760px){.simple-steps{gap:2px;overflow:auto;justify-content:flex-start}.simple-steps a{padding:10px 8px;font-size:12px}.simple-summary{margin:12px 16px}body[data-simple] #growth-growth-form{grid-template-columns:1fr}body[data-simple] #growth-growth-form>.pair{grid-column:auto}body[data-simple] #growth-candidates,body[data-simple] #comparison-pane .selected-list,body[data-simple] #comparison-pane .candidate-summary-grid{grid-template-columns:1fr}body[data-simple] #growth-pane main{padding:0 16px}body[data-simple] #comparison-pane .shell{width:calc(100% - 32px)}body[data-simple] #growth-transfer{width:100%}}
+body[data-simple] .simple-map-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+body[data-simple] .simple-map-layout #growth-candidates{grid-template-columns:1fr;max-height:760px;overflow:auto;padding-right:5px}
+body[data-simple] .simple-map-layout .candidate-map-growth{margin:0;min-width:0;position:sticky;top:80px}
+body[data-simple] .candidate-map-growth .map-candidate-list{display:block;max-height:260px;overflow:auto}
+body[data-simple] .simple-map-layout .candidate-map-canvas{height:380px;min-width:0;border:1px solid #cdded2;background:#eef4ef;border-radius:12px;overflow:hidden}
+body[data-simple] .simple-map-settings{margin:10px 0 16px;padding:10px 0}
+body[data-simple] .simple-map-settings label{margin:12px 0;font-size:14px}
+body[data-simple] .simple-map-settings input{width:100%;min-height:42px;padding:10px;border:1px solid #cdded2;border-radius:8px}
+body[data-simple] .simple-map-settings button{margin:5px 6px 5px 0}
+body[data-simple] .simple-map-settings p{font-size:12px;line-height:1.6;color:#536d5f;margin:8px 0;overflow-wrap:anywhere}
+body[data-simple] .simple-map-placeholder{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;color:#315c46}
+body[data-simple] .simple-map-placeholder strong{font-size:18px}
+body[data-simple] .simple-map-placeholder p{font-size:13px;line-height:1.7;max-width:320px}
+body[data-simple] .simple-map-links{margin-top:12px}
+body[data-simple] .map-candidate-row{font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+body[data-simple] .map-candidate-row button{display:inline-block;padding:7px 10px;font-size:12px;margin:5px}
+body[data-simple] .simple-candidate-map-button{float:right;padding:7px 10px!important;font-size:12px!important;background:#e6efe8!important;color:#24533d!important}
+body[data-simple] .candidate.is-map-focused{outline:3px solid #3b8763;outline-offset:-3px}
+body[data-simple] .map-candidate-detail{margin:12px 0;font-size:13px;line-height:1.6}
+body[data-simple] #simple-nearby{border-top:1px solid #dce7df;padding-top:16px}
+body[data-simple] #simple-nearby #store-workspace{margin:12px 0}
+@media(max-width:900px){body[data-simple] .simple-map-layout{grid-template-columns:1fr}body[data-simple] .simple-map-layout .candidate-map-growth{position:static}body[data-simple] .simple-map-layout #growth-candidates{max-height:none;overflow:visible;padding:0}body[data-simple] .simple-map-layout .candidate-map-canvas{height:300px}}

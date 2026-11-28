@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새 메뉴 미리 보기 (시안) | 모두의 리서치</title>
+<link rel="icon" href="img/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/common/fonts-local.css">
+<link rel="stylesheet" href="css/common/icons-local.css">
+<style>
+  :root { --navy: #12152B; --navy-2: #1E2240; --berry: #B0306E; --berry-t: #FBEAF2; --line: #E4E6F0; --ink: #12152B; --mute: #62678A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Pretendard Variable", "Pretendard", "Malgun Gothic", system-ui, sans-serif; color: var(--ink); background: #F3F4FA; height: 100vh; display: flex; }
+  .side { width: var(--sw, 248px); flex: none; overflow-y: auto; background: var(--navy); color: #C9CCE6; padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .brand { color: #fff; font-weight: 800; font-size: 16px; margin: 2px 6px 4px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; color: #12152B; background: #FFD66B; border-radius: 999px; padding: 2px 8px; margin: 0 6px 14px; }
+  .mi { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; font-size: 15px; padding: 11px 12px; border-radius: 12px; cursor: pointer; }
+  .mi .q { display: block; font-size: 11.5px; color: #8E93B8; margin-top: 2px; }
+  .mi:hover { background: var(--navy-2); color: #fff; }
+  .mi[aria-current] { background: var(--berry); color: #fff; }
+  .mi[aria-current] .q { color: #F4C9DD; }
+  .mi .ti { font-size: 18px; flex: none; }
+  .sp { flex: 1; min-height: 12px; }
+  .door-b { border: 1px dashed #4A5080; margin-bottom: 6px; }
+  #menu { display: flex; flex-direction: column; gap: 3px; }
+  .grp { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #6D72A0; margin: 14px 12px 4px; }
+  .grp:first-child { margin-top: 2px; }
+  .mi { padding: 12px 12px; font-size: 15.5px; }
+  .mi.small { padding: 7px 12px; font-size: 13px; }
+  .tip { margin: 10px 4px 2px; padding: 12px 12px; border-radius: 12px; background: var(--navy-2); font-size: 12px; line-height: 1.55; color: #A9AED3; }
+  .tip b { color: #fff; }
+  .rz { width: 6px; flex: none; cursor: col-resize; background: transparent; position: relative; margin-left: -3px; z-index: 2; }
+  .rz::after { content: ''; position: absolute; top: 0; bottom: 0; left: 2px; width: 2px; background: transparent; transition: background .15s; }
+  .rz:hover::after, .rz.on::after, .rz:focus-visible::after { background: var(--berry); }
+  .rz:focus-visible { outline: none; }
+  body.dragging, body.dragging * { cursor: col-resize !important; user-select: none; }
+  body.dragging #frame { pointer-events: none; }
+  .sub { font-size: 12px; color: #8E93B8; margin: 6px 8px 2px; }
+  .small { font-size: 13px; padding: 7px 12px; }
+  main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .bar { background: #fff; border-bottom: 1px solid var(--line); padding: 12px 20px 0; }
+  .bar h1 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+  .bar h1 small { font-size: 13px; color: var(--mute); font-weight: 500; }
+  .tabs { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .tab { border: 1px solid var(--line); background: #fff; border-radius: 10px 10px 0 0; border-bottom: 0; padding: 9px 14px; font: inherit; font-size: 14px; font-weight: 600; color: var(--mute); cursor: pointer; }
+  .tab[aria-current] { background: var(--berry-t); color: #8E2257; border-color: #E7B6CC; }
+  .note { font-size: 12px; color: var(--mute); padding: 6px 20px; background: #FFF9E6; border-bottom: 1px solid #F3E2A9; }
+  .note b { color: #7A5A00; }
+  #frame { flex: 1; border: 0; width: 100%; background: #fff; }
+  #map { flex: 1; overflow: auto; padding: 22px 28px; }
+  .qmap h2 { margin: 0 0 4px; font-size: 20px; }
+  .qmap p { margin: 0 0 16px; color: var(--mute); }
+  .qrow { display: grid; grid-template-columns: 1fr 34px 1fr; align-items: center; gap: 8px; margin-bottom: 10px; max-width: 860px; }
+  .qq, .qa { border-radius: 12px; padding: 13px 16px; font-weight: 700; font-size: 15px; }
+  .qq { background: #EEEDFE; color: #3C3489; border: 1px solid #CECBF6; }
+  .qa { background: #E1F5EE; color: #085041; border: 1px solid #9FE1CB; cursor: pointer; text-align: left; font: inherit; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .qa:hover { background: #CDEFE2; }
+  .qa small { font-weight: 500; color: #0F6E56; }
+  .arr { text-align: center; color: #9AA0B8; font-size: 20px; }
+  .tabs[hidden] { display: none; }
+  #map { padding: 28px 34px; background: linear-gradient(180deg, #FBF8FD 0, #F3F4FA 260px); }
+  .hero { display: flex; gap: 16px; align-items: center; max-width: 1200px; margin-bottom: 22px; }
+  .hero .wave { font-size: 44px; width: 72px; height: 72px; border-radius: 22px; background: #fff; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(18,21,43,.08); flex: none; }
+  .hero h2 { margin: 0 0 4px; font-size: 26px; letter-spacing: -.02em; }
+  .hero p { margin: 0; color: var(--mute); font-size: 15px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 1200px; }
+  .card { display: flex; gap: 14px; align-items: center; text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 18px; cursor: pointer; font: inherit; color: inherit;
+    transition: transform .12s, box-shadow .12s, border-color .12s; box-shadow: 0 2px 8px rgba(18,21,43,.05); }
+  .cards { row-gap: 22px; padding-top: 10px; }
+  .cards > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .card { position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto 40px; gap: 14px; }
+  .card .can { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .card .can i { font-style: normal; font-size: 12px; font-weight: 600; color: var(--k); background: var(--kt); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  .card .go { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; font-weight: 800; color: var(--k); background: var(--kt); transition: background .12s, color .12s, transform .12s; }
+  .card:hover .go { background: var(--k); color: #fff; transform: translateX(3px); }
+  @media (max-width: 1180px) { .card .can { display: none; } .card { grid-template-columns: 58px minmax(0, 1fr) 40px; } }
+  .card .num { position: absolute; top: -12px; left: 16px; min-width: 30px; height: 30px; padding: 0 9px; border-radius: 999px; display: grid; place-items: center;
+    background: var(--k); color: #fff; font-weight: 800; font-size: 15px; letter-spacing: -.02em; border: 3px solid #fff; box-shadow: 0 3px 8px rgba(18,21,43,.18); }
+  .card:hover .num { transform: scale(1.08); }
+  .card .num { transition: transform .12s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(18,21,43,.10); border-color: var(--k); }
+  .card .emo { font-size: 30px; width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; background: var(--kt); flex: none; }
+  .card .txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .card b { font-size: 16.5px; }
+  .card small { color: var(--mute); font-size: 13px; }
+  .card em { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--k); margin-top: 4px; }
+  .c-g { --k: #2E9C6A; --kt: #E8F6EE; } .c-b { --k: #2F6BEA; --kt: #EAF1FE; } .c-p { --k: #B0306E; --kt: #FBEAF2; } .c-o { --k: #C2671B; --kt: #FFF2E3; }
+  .foot { max-width: 1200px; margin: 20px 0 0; font-size: 13px; color: var(--mute); background: #fff; border: 1px dashed #D6D9E6; border-radius: 12px; padding: 10px 14px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+  /* 휴대폰(760px 이하): 왼쪽 메뉴는 ☰로 여닫는 서랍, 위 줄은 한 줄로 */
+  .hb, .scrim { display: none; }
+  @media (max-width: 760px) {
+    body { height: 100dvh; }
+    .side { position: fixed; z-index: 50; top: 0; bottom: 0; left: 0; width: min(84vw, 300px); transform: translateX(-102%); transition: transform .22s ease; box-shadow: 8px 0 30px rgba(0,0,0,.25); }
+    body.nav-open .side { transform: none; }
+    .scrim { position: fixed; inset: 0; z-index: 40; background: rgba(18,21,43,.45); }
+    body.nav-open .scrim { display: block; }
+    .rz { display: none; }
+    .tip .rzh { display: none; }
+    .hb { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 20px; cursor: pointer; margin-right: 2px; }
+    .bar { padding: 10px 12px 0; }
+    .bar h1 { font-size: 17px; }
+    .bar h1 small { display: none; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 8px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { white-space: nowrap; padding: 8px 12px; font-size: 13.5px; }
+    .note { padding: 5px 12px; font-size: 11.5px; }
+    .note .long { display: none; }
+    #map { padding: 18px 14px; }
+    .hero { gap: 12px; } .hero .wave { width: 52px; height: 52px; font-size: 30px; border-radius: 16px; }
+    .hero h2 { font-size: 20px; } .hero p { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+<nav class="side" aria-label="새 메뉴 (시안)">
+  <div class="brand">모두의 리서치</div>
+  <span class="badge">새 메뉴 시안</span>
+  <button class="mi small door-b" data-go="door"><span aria-hidden="true" style="width:18px;text-align:center">🚪</span>0 · 첫 화면(현관) 시안</button>
+  <div id="menu"></div>
+  <div class="sp"></div>
+  <div class="tip">🔒 <b>연구용 화면</b>이에요. 모든 숫자에 공시 원문 근거가 붙고, 투자 권유가 아니에요.<span class="rzh"><br>↔ 이 창의 오른쪽 끝을 끌면 넓힐 수 있어요.</span></div>
+  <div class="sub">메뉴 밖으로 옮길 것</div>
+  <button class="mi small" data-go="settings"><i class="ti ti-refresh" aria-hidden="true"></i>모드 선택 (설정)</button>
+  <button class="mi small" data-go="archive"><i class="ti ti-chart-candle" aria-hidden="true"></i>종목·ETF (임시 · 보관)</button>
+</nav>
+<div class="rz" id="rz" role="separator" aria-orientation="vertical" aria-label="왼쪽 메뉴 너비 조절 (끌거나 ←→ 키, 두 번 누르면 원래대로)" tabindex="0" title="끌어서 너비 조절 · 두 번 누르면 원래대로"></div>
+<div class="scrim" id="scrim"></div>
+<main>
+  <div class="bar"><div style="display:flex;align-items:center;gap:8px"><button class="hb" id="hb" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button><h1 id="title"></h1></div><div class="tabs" id="tabs" role="tablist"></div></div>
+  <div class="note" id="note"><b>시안</b><span class="long"> — 아래 화면은 <b>지금 앱의 실제 화면</b>을 새 메뉴 자리에 넣어 보여 주는 것이에요. 이 미리 보기로는 앱이 바뀌지 않아요.</span> 원래 메뉴: <a href="/home-beginner/" target="_blank">옛 메뉴로 열기 ↗</a></div>
+  <section id="map" hidden></section>
+  <iframe id="frame" title="실제 화면"></iframe>
+</main>
+<script>
+const M = [
+  { id: 'home', icon: 'ti-sparkles', name: '무엇부터 하지?', q: '궁금한 것을 고르면 바로 가요', tabs: [
+    ['질문 지도', 'MAP']] },
+  { id: 'today', icon: 'ti-layout-dashboard', name: '오늘의 시장·학습 진도', q: '오늘 시장과 내 진도', tabs: [
+    ['오늘의 시장·학습 진도', '/home-beginner/']] },
+  { id: 'learn', icon: 'ti-school', name: '배우기', q: '아직 잘 몰라요', tabs: [
+    ['기초 학습', '/learn/'], ['용어 사전', '/glossary/'], ['배우는 길', '/research/#/learn'], ['작동 원리', '/research/#/how'], ['계산해 보기', '/strategy/']] },
+  { id: 'company', icon: 'ti-file-search', name: '회사 찾아보기', q: '이 회사 숫자가 궁금해요', tabs: [
+    ['질문하기', '/research/#/'], ['여러 회사 한꺼번에', '/research/#/batch']] },
+  { id: 'broker', icon: 'ti-chart-candle', name: '증권사 추정', q: '증권사들은 어떻게 보나?', tabs: [
+    ['컨센서스', '/research/#/consensus'], ['증권사 채점', '/review/']] },
+  { id: 'mine', icon: 'ti-target-arrow', name: '내 기록·알림', q: '내 예상은? 무슨 일 생기면?', tabs: [
+    ['내 예상 채점', '/research/#/journal'], ['관심회사 새 소식', '/research/#/watch'], ['최근 본 답', '/research/#/recent']] },
+  { id: 'expert', icon: 'ti-columns', name: '전문가 모드', q: '단계를 직접 짜고 싶어요', tabs: [
+    ['전문가 모드', '/expert-mode/']] },
+];
+const EXTRA = { door: { name: '🚪 첫 화면 (현관) — 틀은 그대로, 길만 새 메뉴로', tabs: [['첫 화면', '/']] },
+  settings: { name: '모드 선택 (설정 아이콘으로 옮길 예정)', tabs: [['모드 선택', '/level/']] },
+  archive: { name: '종목·ETF — 예시 자료(임시)라 메뉴에서 내릴 예정', tabs: [['종목·ETF (임시)', '/stock/']] } };
+const QS = [   // [이모티콘, 궁금한 것, 한 줄 설명, 메뉴, 탭, 색, 할 수 있는 것]
+  ['🌱', '아직 잘 몰라요', 'ETF·용어부터 차근차근', 'learn', 0, 'g', ['기초 학습 7단계', '용어 사전', '작동 원리']],
+  ['📈', '오늘 시장이 궁금해요', '오늘 시장과 내 학습 진도', 'today', 0, 'b', ['시장 한눈에', '학습 로드맵']],
+  ['🏢', '이 회사 숫자가 궁금해요', '질문 하나로 답과 근거', 'company', 0, 'p', ['230개 회사', '6가지 관점', '근거 확인서']],
+  ['📊', '증권사들은 어떻게 보나요?', '전망 모아 보기·누가 잘 맞혔나', 'broker', 0, 'b', ['전망 범위·중앙값', '증권사 채점']],
+  ['🎯', '내 예상이 맞았는지 보고 싶어요', '적어 두면 공시 뒤 자동 채점', 'mine', 0, 'o', ['내 예상 적기', '자동 채점']],
+  ['🔔', '무슨 일이 생기면 알려 주세요', '관심 회사 새 공시·주가 변화', 'mine', 1, 'o', ['새 공시 자동 확인', '주가 급변 감지']],
+  ['🛠️', '단계를 직접 짜서 깊이 보고 싶어요', '전문가 모드로 직접 짜고 실행', 'expert', 0, 'p', ['단계 직접 짜기', '인쇄·PDF']]];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const GRP = { home: '시작하기', company: '찾아보기', mine: '내 것', expert: '더 깊이' };
+$('#menu').innerHTML = M.map((m) => `${GRP[m.id] ? `<div class="grp">${GRP[m.id]}</div>` : ''}<button class="mi" data-go="${m.id}"><i class="ti ${m.icon}" aria-hidden="true"></i><span>${esc(m.name)}<span class="q">${esc(m.q)}</span></span></button>`).join('');
+function find(id) { return M.find((m) => m.id === id) || EXTRA[id]; }
+function go(id, t = 0) {
+  const m = find(id); if (!m) return;
+  document.querySelectorAll('.mi').forEach((b) => b.toggleAttribute('aria-current', b.dataset.go === id));
+  $('#title').innerHTML = m.icon ? `<i class="ti ${m.icon}" aria-hidden="true"></i>${esc(m.name)} <small>${esc(m.q)}</small>` : esc(m.name);
+  $('#tabs').innerHTML = m.tabs.map(([n], i) => `<button class="tab" role="tab" data-t="${i}" ${i === t ? 'aria-current="page"' : ''}>${esc(n)}</button>`).join('');
+  $('#tabs').querySelectorAll('[data-t]').forEach((b) => (b.onclick = () => go(id, +b.dataset.t)));
+  $('#tabs').hidden = m.tabs.length < 2;
+  const url = m.tabs[t][1];
+  if (url === 'MAP') { $('#frame').hidden = true; $('#map').hidden = false; drawMap(); }
+  else { $('#map').hidden = true; $('#frame').hidden = false; show(url); }
+  history.replaceState(null, '', `#${id}/${t}`);
+  if (M.some((x) => x.id === id) && id !== 'home') { try { localStorage.setItem('iaLast', `${id}|${t}`); } catch (e) { /* 생략 */ } }
+}
+function drawMap() {
+  $('#map').innerHTML = `<div class="hero"><div class="wave" aria-hidden="true">👋</div><div><h2>무엇이 궁금하세요?</h2>
+      <p>궁금한 것을 하나 고르면 그 일을 하는 곳으로 바로 가요. 처음이라면 <b>1번 🌱 아직 잘 몰라요</b>부터 시작해 보세요.</p></div></div>
+    <div class="cards">${QS.map(([e, q, d, id, t, c, can], i) => { const m = find(id); return `<button class="card c-${c}" data-q="${id}|${t}" aria-label="${i + 1}번 ${esc(q)}">
+      <span class="num" aria-hidden="true">${i + 1}</span><span class="emo" aria-hidden="true">${e}</span><span class="txt"><b>${esc(q)}</b><small>${esc(d)}</small>
+      <em>${esc(m.name)}${m.tabs.length > 1 ? ' · ' + esc(m.tabs[t][0]) : ''}</em></span>
+      <span class="can">${(can || []).map((x) => `<i>${esc(x)}</i>`).join('')}</span>
+      <span class="go" aria-hidden="true">→</span></button>`; }).join('')}</div>
+    <p class="foot">🔒 모든 숫자에는 공시 원문 근거가 붙고, 누구나 다시 계산해 확인할 수 있어요 · AI가 숫자를 지어내지 않아요</p>`;
+  $('#map').querySelectorAll('[data-q]').forEach((b) => (b.onclick = () => { const [id, t] = b.dataset.q.split('|'); go(id, +t); }));
+}
+// 앱 화면은 보안 설정(X-Frame-Options: DENY)으로 다른 페이지 안에 「주소로」 넣을 수 없음 → 같은 사이트에서 화면 내용을 받아 미리 보기 칸에 직접 넣음.
+// 실제 화면 안의 옛 왼쪽 메뉴·근거 리서치 탭은 시안에서만 숨김. 서버·실제 파일은 바뀌지 않음.
+let curPath = '';
+let pendingQ = '';
+async function show(url) {
+  const f = $('#frame');
+  const [path, hash] = url.split('#');
+  if (path === curPath && f.contentWindow) { f.contentWindow.location.hash = hash ? '#' + hash : ''; return; }
+  curPath = path;
+  let html = '';
+  try { html = await (await fetch(path, { credentials: 'same-origin' })).text(); }
+  catch (e) { html = '<p style="font:14px sans-serif;padding:24px">화면을 불러오지 못했어요.</p>'; }
+  let qfix = '';
+  if (pendingQ && path.startsWith('/research/')) {
+    qfix = `<script>(()=>{const Q=${JSON.stringify('?q=' + encodeURIComponent(pendingQ))};const U=URLSearchParams;let on=true;
+      window.URLSearchParams=class extends U{constructor(x){super(on&&x===''?Q:x);}};
+      const r=history.replaceState.bind(history);history.replaceState=function(...a){on=false;try{return r(...a);}catch(e){}};})();<\/script>`;
+    pendingQ = '';
+  }
+  html = html.replace(/<head([^>]*)>/i, `<head$1><base href="${location.origin}${path}"><style>.side,.rs-tabs,.skip-link{display:none!important}</style>${qfix}`);
+  f.onload = () => { if (hash) { try { f.contentWindow.location.hash = '#' + hash; } catch (e) { /* 건너뜀 */ } } enhance(f.contentDocument); };
+  f.removeAttribute('src');
+  f.srcdoc = html;
+}
+// 시안 전용 보정: 질문하기 화면에서 회사 칸을 맨 위로 올리고 크게, 겹치는 위쪽 공통 검색창은 이 화면에서만 숨김
+function enhance(d) {
+  if (!d || !d.body) return;
+  const st = d.createElement('style');
+  st.textContent = `.xbig{border:2px solid #E7B6CC!important;box-shadow:0 6px 20px rgba(176,48,110,.10)!important;padding:22px 24px!important}
+    .xbig .rs-label[for="co-q"]{font-size:21px;font-weight:800;color:#12152B;display:block;margin-bottom:10px}
+    .xbig #co-q{font-size:19px;height:60px;border:2px solid #B0306E;border-radius:14px;padding:0 18px}
+    .xbig #co-q:focus{outline:none;box-shadow:0 0 0 4px #FBEAF2}
+    body.xask #top form.search{visibility:hidden}
+    .xwatch{margin-top:16px;padding-top:14px;border-top:1px dashed #E7B6CC;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+    .xwatch .xw-l{font-weight:800;color:#12152B;margin-right:4px}
+    .xwatch .xw-star{border:1.5px solid #E9A23B;background:#FFF7E8;color:#8A5A00;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+    .xwatch .xw-star.on{background:#E9A23B;color:#fff}
+    .xwatch .xw-chip{border:1px solid #E4E6F0;background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+    .xwatch .xw-chip:hover,.xwatch .xw-chip.cur{border-color:#B0306E;color:#8E2257;background:#FBEAF2}
+    .xwatch .xw-sp{flex:1}
+    .xwatch .xw-go{color:#8E2257;font-weight:700;text-decoration:none;cursor:pointer;background:none;border:0;font:inherit;font-size:13px}
+    .xbt{display:flex;flex-direction:column;gap:10px}
+    .xbt-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:2px solid #E7B6CC;border-radius:14px;padding:10px 12px;background:#fff;min-height:58px;position:relative}
+    .xbt-box:focus-within{border-color:#B0306E;box-shadow:0 0 0 4px #FBEAF2}
+    .xbt-chip{display:inline-flex;align-items:center;gap:6px;background:#FBEAF2;color:#8E2257;border-radius:999px;padding:5px 6px 5px 12px;font-weight:700;font-size:14px}
+    .xbt-chip small{color:#B0306E;font-weight:500}
+    .xbt-chip button{border:0;background:#fff;color:#8E2257;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1}
+    .xbt-in{flex:1;min-width:220px;border:0;outline:none;font:inherit;font-size:16px;padding:6px 4px}
+    .xbt-sug{position:absolute;left:10px;right:10px;top:100%;margin-top:4px;background:#fff;border:1px solid #E4E6F0;border-radius:12px;box-shadow:0 10px 24px rgba(18,21,43,.12);list-style:none;padding:6px;z-index:20;max-height:260px;overflow:auto}
+    .xbt-sug li{padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between}
+    .xbt-sug li:hover,.xbt-sug li.on{background:#FBEAF2}
+    .xbt-sug small{color:#62678A}
+    .xbt-quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+    .xbt-quick b{color:#12152B;margin-right:2px}
+    .xbt-quick button,.xbt-quick select{border:1px solid #E4E6F0;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+    .xbt-quick button:hover{border-color:#B0306E;color:#8E2257;background:#FBEAF2}
+    .xbt-cnt{margin-left:auto;font-size:13px;color:#62678A}
+    .xg{background:linear-gradient(180deg,#FFF 0,#FBF8FD 100%);border:1px solid #E7B6CC;border-radius:18px;padding:20px 22px;margin:4px 0 16px}
+    .xg h3{margin:0 0 4px;font-size:18px}.xg>p{margin:0 0 14px;color:#62678A;font-size:14px}
+    .xg ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .xg li{background:#fff;border:1px solid #E4E6F0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+    .xg li .n{width:28px;height:28px;border-radius:50%;background:#B0306E;color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+    .xg li b{font-size:15px}.xg li small{color:#62678A;font-size:13px;line-height:1.5}
+    .xg li button{margin-top:auto;align-self:flex-start;border:0;background:#B0306E;color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+    .xg li button:hover{background:#8E2257}.xg li.wait{background:#F7F7FB}
+    @media (max-width:900px){.xg ol{grid-template-columns:1fr}}`;
+  d.head.appendChild(st);
+  const fix = () => {
+    const q = d.getElementById('co-q');
+    d.body.classList.toggle('xask', !!q);
+    if (!q) return;
+    const card = q.closest('section.card'), head = d.querySelector('.rs-head');
+    if (card && head && head.nextElementSibling !== card) head.after(card);
+    if (card && !card.classList.contains('xbig')) {
+      card.classList.add('xbig');
+      const lab = card.querySelector('.rs-label[for="co-q"]'); if (lab) lab.textContent = '🏢 어느 회사가 궁금하세요?';
+      q.placeholder = '회사 이름이나 종목코드 (예: 삼성전자, 005930)';
+    }
+  };
+  const w = d.defaultView; let list = null, sig = '', busy = false;
+  // research.js는 (() => { … })() 안에 있어 S·api·Store를 밖에서 못 씀 → 같은 규칙(쿠키 mrn_csrf·localStorage rs:*)으로 직접 처리
+  const xget = (k, fb) => { try { return JSON.parse(w.localStorage.getItem(k)) ?? fb; } catch (e) { return fb; } };
+  const xcur = () => { const n = d.querySelector('#co-picked strong'), t = d.querySelector('#co-picked .num');
+    if (n && t && t.textContent.trim()) return { ticker: t.textContent.trim(), name: n.textContent.trim() }; return xget('rs:company', null); };
+  const xapi = async (path, opt = {}) => { const m = d.cookie.match(/(?:^|; )mrn_csrf=([^;]+)/);
+    const o = { method: opt.method || 'GET', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin' };
+    if (o.method !== 'GET') o.headers['X-CSRF-Token'] = m ? m[1] : '';
+    if (opt.body !== undefined) o.body = JSON.stringify(opt.body);
+    const r = await w.fetch(path, o); let j = null; try { j = await r.json(); } catch (e) { /* 몸통 없음 */ }
+    if (!r.ok) throw new Error((j && typeof j.detail === 'string') ? j.detail : `요청 실패 (${r.status})`); return j; };
+  async function drawWatch(force) {   // 관심회사: 엔진의 기존 /api/watch 그대로(공시함과 같은 목록)
+    const card = d.querySelector('.xbig'); if (!card || busy) return;
+    busy = true;
+    try {
+      if (list === null || force) { try { list = (await xapi('/api/watch')).rows || []; } catch (e) { list = []; } }
+      const cur = xcur();
+      const s2 = (cur && cur.ticker) + '|' + list.map((x) => x.ticker).join(',');
+      let row = card.querySelector('.xwatch');
+      if (row && s2 === sig) return;
+      sig = s2;
+      if (!row) { row = d.createElement('div'); row.className = 'xwatch'; card.appendChild(row); }
+      const on = !!(cur && list.some((x) => x.ticker === cur.ticker));
+      row.innerHTML = `${cur ? `<button class="xw-star ${on ? 'on' : ''}" data-star="${esc(cur.ticker)}">${on ? '★ 관심회사' : '☆ 관심회사에 추가'}</button>` : ''}
+        <span class="xw-l">⭐ 내 관심회사 ${list.length}</span>
+        ${list.length ? list.map((x) => `<button class="xw-chip ${cur && cur.ticker === x.ticker ? 'cur' : ''}" data-pick="${esc(x.ticker)}" data-n="${esc(x.name)}">${esc(x.name)}</button>`).join('') : '<span style="color:#62678A">아직 없어요 · 회사를 고른 뒤 ☆를 누르세요</span>'}
+        <span class="xw-sp"></span><button class="xw-go" data-mng>공시함에서 관리 ›</button>`;
+      row.querySelectorAll('[data-pick]').forEach((b) => (b.onclick = () => {
+        try { w.localStorage.setItem('rs:company', JSON.stringify({ ticker: b.dataset.pick, name: b.dataset.n })); } catch (e) { /* 건너뜀 */ }
+        curPath = ''; show('/research/#/');   // 고른 회사로 질문하기 화면을 다시 엶
+      }));
+      const st = row.querySelector('[data-star]');
+      if (st) st.onclick = async () => {
+        try { const r = await xapi(on ? '/api/watch/remove' : '/api/watch', { method: 'POST', body: { ticker: st.dataset.star } }); list = r.rows || []; sig = ''; drawWatch(); }
+        catch (e) { alert(e.message || '관심회사를 바꾸지 못했어요'); }
+      };
+      const mg = row.querySelector('[data-mng]'); if (mg) mg.onclick = () => go('mine', 1);
+    } finally { busy = false; }
+  }
+  // 여러 회사 한꺼번에: 꼬리표 상자 + 자동완성 + 빠른 추가(관심회사·최근 본 회사·같은 업종·업종 고르기). 실제 입력은 원래 칸(#bt-cos)에 그대로 넣음
+  let U = null;
+  async function batchFix() {
+    const ta = d.getElementById('bt-cos'); if (!ta || ta.dataset.x) return;
+    ta.dataset.x = '1';
+    if (!U) { try { U = (await (await w.fetch('/api/universe', { credentials: 'same-origin' })).json()).companies || []; } catch (e) { U = []; } }
+    const byT = new Map(U.map((c) => [c.ticker, c]));
+    const MAX = 30;
+    let picked = [];
+    const resolve = (txt) => { const out = [];
+      String(txt).split(/[,\n]/).map((x) => x.trim()).filter(Boolean).forEach((x) => {
+        const c = byT.get(x.padStart(6, '0')) || U.find((u) => u.name === x) || U.find((u) => u.name.includes(x));
+        if (c && !out.includes(c.ticker)) out.push(c.ticker); });
+      return out; };
+    picked = resolve(ta.value).slice(0, MAX);
+    ta.style.display = 'none';
+    const lab = d.querySelector('label[for="bt-cos"]'); if (lab) lab.textContent = '🏢 비교할 회사 (최대 30곳)';
+    const wrap = d.createElement('div'); wrap.className = 'xbt';
+    wrap.innerHTML = `<div class="xbt-box"><span id="xbtChips"></span><input class="xbt-in" id="xbtIn" placeholder="회사 이름이나 종목코드를 치고 Enter (예: 현대차, 000660)" autocomplete="off"><ul class="xbt-sug" id="xbtSug" hidden></ul></div>
+      <div class="xbt-quick"><b>빠르게 넣기</b><button data-q="watch">⭐ 내 관심회사</button><button data-q="recent">🕘 최근 본 회사</button><button data-q="same">🏭 지금 회사와 같은 업종</button>
+        <select id="xbtSec"><option value="">📂 업종 골라 넣기</option>${[...new Set(U.map((c) => c.krx_sector).filter(Boolean))].sort().map((x) => `<option>${esc(x)}</option>`).join('')}</select>
+        <button data-q="clear">모두 지우기</button><span class="xbt-cnt" id="xbtCnt"></span></div>`;
+    ta.after(wrap);
+    const note = ta.parentElement.querySelector('p.muted'); if (note) note.textContent = '꼬리표의 ✕로 빼요. 기준 날짜는 「질문하기」에서 바꿔요.';
+    const $q = (x) => wrap.querySelector(x);
+    const sync = () => {
+      ta.value = picked.join(', ');
+      $q('#xbtChips').innerHTML = picked.map((t) => { const c = byT.get(t) || { name: t }; return `<span class="xbt-chip">${esc(c.name)} <small>${esc(t)}</small><button data-x="${esc(t)}" aria-label="${esc(c.name)} 빼기">✕</button></span>`; }).join(' ');
+      $q('#xbtCnt').textContent = `${picked.length} / ${MAX}곳`;
+      $q('#xbtChips').querySelectorAll('[data-x]').forEach((b) => (b.onclick = () => { picked = picked.filter((x) => x !== b.dataset.x); sync(); }));
+    };
+    const add = (ts) => { let over = false; ts.forEach((t) => { if (!picked.includes(t)) { if (picked.length < MAX) picked.push(t); else over = true; } }); sync(); if (over) alert('최대 30곳까지 넣을 수 있어요.'); };
+    const inp = $q('#xbtIn'), sug = $q('#xbtSug'); let hits = [], on = 0;
+    const drawSug = () => { const v = inp.value.trim(); if (!v) { sug.hidden = true; return; }
+      hits = U.filter((c) => c.ticker.startsWith(v) || c.name.includes(v)).slice(0, 8); on = 0;
+      sug.innerHTML = hits.map((c, i) => `<li data-i="${i}" class="${i ? '' : 'on'}">${esc(c.name)} <small>${esc(c.ticker)} · ${esc(c.krx_sector || '')}</small></li>`).join('') || '<li><small>찾는 회사가 없어요</small></li>';
+      sug.hidden = false;
+      sug.querySelectorAll('[data-i]').forEach((li) => (li.onmousedown = (e) => { e.preventDefault(); add([hits[+li.dataset.i].ticker]); inp.value = ''; sug.hidden = true; inp.focus(); })); };
+    inp.oninput = drawSug;
+    inp.onkeydown = (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!hits.length) return; on = (on + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length; sug.querySelectorAll('li').forEach((li, i) => li.classList.toggle('on', i === on)); }
+      else if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); if (hits[on]) add([hits[on].ticker]); else add(resolve(inp.value)); inp.value = ''; sug.hidden = true; }
+      else if (e.key === 'Backspace' && !inp.value && picked.length) { picked.pop(); sync(); } };
+    inp.onblur = () => setTimeout(() => (sug.hidden = true), 150);
+    inp.onpaste = (e) => { const t = (e.clipboardData || w.clipboardData).getData('text'); if (/[,\n]/.test(t)) { e.preventDefault(); add(resolve(t)); } };
+    wrap.querySelectorAll('[data-q]').forEach((b) => (b.onclick = async () => {
+      const k = b.dataset.q;
+      if (k === 'clear') { picked = []; sync(); return; }
+      if (k === 'watch') { let r = []; try { r = (await xapi('/api/watch')).rows || []; } catch (e) { r = []; } if (!r.length) { alert('관심회사가 아직 없어요. 「질문하기」에서 ☆로 추가할 수 있어요.'); return; } add(r.map((x) => x.ticker)); return; }
+      if (k === 'recent') { let r = []; try { r = xget('rs:coRecent', []) || []; } catch (e) { r = []; } r = r.map((x) => (typeof x === 'string' ? x : x.ticker)).filter(Boolean); if (!r.length) { alert('최근 본 회사가 아직 없어요.'); return; } add(r); return; }
+      if (k === 'same') { const cur = xcur(); const sec = cur && byT.get(cur.ticker) && byT.get(cur.ticker).krx_sector; if (!sec) { alert('지금 고른 회사의 업종 정보가 없어요.'); return; } add(U.filter((c) => c.krx_sector === sec).map((c) => c.ticker)); }
+    }));
+    $q('#xbtSec').onchange = (e) => { const v = e.target.value; if (v) add(U.filter((c) => c.krx_sector === v).map((c) => c.ticker)); e.target.value = ''; };
+    sync();
+  }
+  // 2안(PM 2026-11-19): 「확인하기」 메뉴를 빼고, 답 화면의 단추로만 검산
+  function verifyBtn() {
+    const rc = d.getElementById('dl-receipt'); if (!rc || d.getElementById('xVerify')) return;
+    const b = d.createElement('button'); b.type = 'button'; b.id = 'xVerify'; b.className = 'btn btn-v';
+    b.title = '그때 쓴 자료로 고정해서 앱이 다시 계산해요. 같은 답이 나오면 근거가 있는 계산이에요.';
+    b.innerHTML = '🔍 이 답 검산하기';
+    b.onclick = () => { w.location.hash = '#/verify'; };
+    rc.before(b);
+    const p = rc.closest('.rs-tool') && rc.closest('.rs-tool').querySelector('p');
+    if (p) p.innerHTML = '<b>검산 · 확인서</b> <span class="muted">같은 자료로 다시 계산해서 같은 답이 나오는지 봐요 · 남에게 받은 확인서 파일도 검산할 수 있어요</span>';
+  }
+  // 내 기록·알림·검산 화면: 쉬운 이름 + 비어 있을 때 3단계 따라하기 (PM 2026-11-19)
+  const guide = (title, sub, steps) => `<div class="xg"><h3>${title}</h3><p>${sub}</p><ol>${steps.map(([b, sm, btn, wait], i) =>
+    `<li class="${wait ? 'wait' : ''}"><span class="n">${i + 1}</span><b>${b}</b><small>${sm}</small>${btn ? `<button type="button" data-xg="${i}">${btn}</button>` : ''}</li>`).join('')}</ol></div>`;
+  function mineFix() {
+    const h2 = d.querySelector('.rs-head h2'); if (!h2) return;
+    const t = h2.textContent.trim();
+    if (t === '가설 일지') {
+      h2.textContent = '내 예상 채점';
+      const tiles = d.querySelector('.jn-tiles'); const first = tiles && tiles.querySelector('b');
+      if (tiles && first && first.textContent.trim() === '0개') {
+        tiles.style.display = 'none';
+        const em = [...d.querySelectorAll('.rs-empty')].find((x) => x.textContent.includes('내 예상 적기'));
+        const box = d.createElement('div');
+        box.innerHTML = guide('아직 적어 둔 예상이 없어요 · 이렇게 시작해요', '실적이 발표되기 <b>전에</b> 내 예상을 적어 두면, 발표 뒤 <b>나와 증권사 중 누가 더 가까웠는지</b> 앱이 자동으로 채점해요.', [
+          ['회사 고르기', '「회사 찾아보기 → 질문하기」에서 궁금한 회사를 골라요.', '회사 고르러 가기'],
+          ['「증권사들은 실적을 어떻게 보나?」 카드 열기', '답 화면 아래쪽 칸에 <b>내 예상 숫자</b>와 이유를 적어요.', '질문 카드 보러 가기'],
+          ['발표되면 자동 채점', '실적 공시가 나오면 여기에 결과가 나와요. 기다리기만 하면 돼요.', '', true]]);
+        const g = box.firstElementChild;
+        g.querySelectorAll('[data-xg]').forEach((b) => (b.onclick = () => go('company', 0)));
+        if (em) em.replaceWith(g); else tiles.after(g);
+      }
+    } else if (t === '관심회사 공시함') {
+      h2.textContent = '관심회사 새 소식';
+      const p = h2.nextElementSibling; if (p) p.innerHTML = '☆ 담아 둔 회사에 <b>새 공시</b>가 나오거나 <b>주가가 크게 움직인 날</b>이 있으면 여기에 모아 보여 드려요.';
+    } else if (t.startsWith('이 답, 지금 다시 계산해도')) {
+      const lb = d.querySelector('.vf-pic li b'); if (lb && lb.textContent === '그때 받은 답') lb.textContent = '내가 전에 질문해서 받은 결과';
+      const p = h2.nextElementSibling; if (p && !p.dataset.x) { p.dataset.x = '1'; p.insertAdjacentHTML('afterbegin', '<b>내가 전에 「질문하기」에서 받은 결과</b>(예: 11월 17일 · 삼성물산 · 증권사 실적 전망)를 <b>그때 자료 그대로</b> 다시 계산해 봐요. '); }
+      const h3 = d.querySelector('.vf-recent h3'); if (h3 && h3.textContent === '내가 최근에 본 답') h3.textContent = '내가 전에 질문해서 받은 결과 (최근 5개)';
+    }
+    // 관심회사가 비었을 때 따라하기 (목록을 다 불러온 뒤에만)
+    const wl = d.getElementById('wList');
+    if (wl && d.querySelector('.xg-w') && wl.querySelector('[data-x]')) d.querySelector('.xg-w').remove();   // 회사를 담으면 안내를 거둠
+    if (wl && !d.querySelector('.xg-w') && !wl.textContent.includes('불러오는 중') && wl.textContent.includes('아직 담은 회사가 없어요')) {
+      const box = d.createElement('div');
+      box.innerHTML = guide('아직 담은 회사가 없어요 · 이렇게 시작해요', '회사를 담아 두면 앱이 대신 지켜보다가 새 소식을 모아 줘요.', [
+        ['회사 담기', '이 화면 아래 「회사 담기」에서 <b>담기</b>를 누르거나, 질문하기 화면에서 <b>☆</b>를 눌러요.', '회사 담기로 내려가기'],
+        ['앱이 자동으로 확인', '새 공시와 주가가 크게 움직인 날을 앱이 알아서 살펴봐요.', '', true],
+        ['여기서 확인', '「새로 나온 공시」 칸에 모여요. 사고팔라는 뜻은 아니에요.', '', true]]);
+      const g = box.firstElementChild; g.classList.add('xg-w');
+      g.querySelector('[data-xg]').onclick = () => { const pk = d.getElementById('wPick'); if (pk) pk.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      const hd = d.querySelector('.rs-head'); if (hd) hd.after(g);
+    }
+  }
+  // 0 · 첫 화면(현관): 틀은 그대로, 길만 새 메뉴로 (PM 2026-11-19 A안)
+  function doorFix() {
+    const fs = d.querySelector('.first-screen'); if (!fs || fs.dataset.x) return;
+    fs.dataset.x = '1';
+    const to = (el, id, t = 0) => { if (!el) return; el.setAttribute('href', '#'); el.onclick = (e) => { e.preventDefault(); go(id, t); }; };
+    const lab = (el, txt) => { if (el) (el.querySelector('.mag-label') || el).textContent = txt; };
+    const right = d.querySelector('.plain-top .right');
+    const links = right ? [...right.querySelectorAll('a.link')] : [];
+    if (links[0]) { lab(links[0], '배우기'); to(links[0], 'learn'); }
+    if (links[1]) { lab(links[1], '회사 찾아보기'); to(links[1], 'company');
+      const b = links[1].cloneNode(true); lab(b, '증권사 추정'); links[1].after(b); to(b, 'broker'); }
+    const top = d.getElementById('topCta'); lab(top, '시작하기'); to(top, 'home');
+    const main = d.getElementById('mainCta'); let last = null;
+    try { last = (localStorage.getItem('iaLast') || '').split('|'); } catch (e) { last = null; }
+    if (main) { if (last && last[0] && find(last[0])) { lab(main, '이어서 하기'); main.title = `마지막에 보던 곳: ${find(last[0]).name}`; to(main, last[0], +last[1] || 0); } else { lab(main, '시작하기'); to(main, 'home'); } }
+    const soft = d.querySelector('.cta .btn-soft'); to(soft, 'learn');
+    d.querySelectorAll('.plain-top .logo, .site-foot .logo').forEach((a) => to(a, 'door'));
+    const form = d.querySelector('.band form');
+    if (form) { const inp = form.querySelector('input'); if (inp) inp.placeholder = '회사 이름과 궁금한 것 — 예: 삼성전자 영업이익과 현금흐름은?';
+      form.onsubmit = (e) => { e.preventDefault(); pendingQ = (inp && inp.value.trim()) || ''; curPath = ''; go('company', 0); }; }
+    const wh = d.querySelector('.why-head');
+    if (wh) wh.innerHTML = '<h2>세 걸음이면 충분해요</h2><p>배우고, 근거로 찾고, 내 예상을 채점해요.</p>';
+    const fe = d.querySelector('.feat');
+    if (fe) {
+      const C = [['ti-book-2', '1 배우기', '용어부터 차근차근', 'ETF·용어 기초 7단계 · 용어 사전', 'learn', 0],
+        ['ti-file-search', '2 회사 찾아보기', '질문 하나로 답과 근거', '230개 회사 · 공시 원문 근거 · 검산', 'company', 0],
+        ['ti-target-arrow', '3 내 예상 채점', '나 vs 증권사, 누가 맞혔나', '발표 전에 적으면 공시 뒤 자동 채점', 'mine', 0]];
+      fe.innerHTML = C.map(([ic, st, b, sm]) => `<a class="f" href="#"><i class="ti ${ic}" aria-hidden="true"></i><small>${st}</small><i class="ti ti-arrow-up-right go" aria-hidden="true"></i><span class="txt"><b>${b}</b><span>${sm}</span></span></a>`).join('');
+      [...fe.querySelectorAll('a.f')].forEach((a, i) => to(a, C[i][4], C[i][5]));
+    }
+    const notes = d.querySelectorAll('.site-foot .foot-note');
+    if (notes[0]) notes[0].textContent = '연구·학습용 서비스예요. 사고팔라는 투자 권유가 아니에요.';
+  }
+  const fix2 = () => { fix(); drawWatch(false); batchFix(); verifyBtn(); mineFix(); doorFix(); };
+  fix2();
+  new w.MutationObserver(fix2).observe(d.body, { childList: true, subtree: true });
+}
+(() => {   // 왼쪽 창 너비 조절
+  const MIN = 200, MAX = 420, DEF = 248, K = 'iaSideW';
+  const set = (v) => { v = Math.max(MIN, Math.min(MAX, Math.round(v))); document.documentElement.style.setProperty('--sw', v + 'px'); try { localStorage.setItem(K, v); } catch (e) { /* 생략 */ } };
+  const cur = () => document.querySelector('.side').getBoundingClientRect().width;
+  let saved = DEF; try { saved = +localStorage.getItem(K) || DEF; } catch (e) { /* 생략 */ } set(saved);
+  const rz = $('#rz');
+  rz.onpointerdown = (e) => { e.preventDefault(); rz.setPointerCapture(e.pointerId); rz.classList.add('on'); document.body.classList.add('dragging'); };
+  rz.onpointermove = (e) => { if (rz.classList.contains('on')) set(e.clientX); };
+  rz.onpointerup = (e) => { rz.classList.remove('on'); document.body.classList.remove('dragging'); try { rz.releasePointerCapture(e.pointerId); } catch (x) { /* 생략 */ } };
+  rz.ondblclick = () => set(DEF);
+  rz.onkeydown = (e) => { if (e.key === 'ArrowLeft') set(cur() - 16); else if (e.key === 'ArrowRight') set(cur() + 16); else if (e.key === 'Home') set(DEF); };
+})();
+// 휴대폰: ☰ 서랍 메뉴 (메뉴를 고르면 저절로 닫힘)
+const navOpen = (on) => { document.body.classList.toggle('nav-open', on); $('#hb').setAttribute('aria-expanded', on); };
+$('#hb').onclick = () => navOpen(!document.body.classList.contains('nav-open'));
+$('#scrim').onclick = () => navOpen(false);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') navOpen(false); });
+document.querySelector('.side').addEventListener('click', (e) => { if (e.target.closest('[data-go]')) navOpen(false); });
+document.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => go(b.dataset.go, 0)));
+const [h0, t0] = (location.hash.slice(1) || 'home/0').split('/');
+go(find(h0) ? h0 : 'home', +t0 || 0);
+</script>
+</body>
+</html>

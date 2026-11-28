@@ -1,0 +1,73 @@
+{# 공통 틀: 모든 화면이 물려받는 HTML 뼈대 (head, 공통 CSS·JS, 주소 목록) #}
+{% load static %}
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">   {# 휴대폰 화면 폭에 맞춤 #}
+  <title>{% block title %}모두의 리서치{% endblock %}</title>                    {# 화면별 제목 #}
+  {# 파비콘·웹 아이콘: 최종 로고 키트 '교차 M' (원본 2차_팀프로젝트/로고/최종키트/export) #}
+  <link rel="icon" href="{% static 'pages/img/favicon.ico' %}?v=2" sizes="48x48">   {# 오래된 브라우저용 #}
+  <link rel="icon" href="{% static 'pages/img/favicon.svg' %}?v=2" type="image/svg+xml">   {# 어두운 탭에서는 남색 다리가 흰색으로 바뀜 #}
+  <link rel="apple-touch-icon" href="{% static 'pages/img/apple-touch-icon.png' %}?v=2">   {# 아이폰 홈 화면 아이콘 #}
+  <link rel="manifest" href="{% static 'pages/img/site.webmanifest' %}">   {# 홈 화면에 추가할 때 쓰는 앱 정보 #}
+  <meta name="theme-color" content="#0E1330">   {# 휴대폰 주소창 색 #}
+  {% comment %} v0.39.48 새 메뉴(IA, PM 2026-11-19 시안 승인): 화면을 그리기 전에 새 메뉴/옛 메뉴를 정함 → 깜빡임 없음.
+     기본은 새 메뉴. 왼쪽 메뉴 아래 「옛 메뉴로 보기」 또는 주소 ?menu=old / ?menu=new 로 바꿈(이 브라우저에 기억) {% endcomment %}
+  <script>
+    (function () {
+      var m = null;
+      try { var q = new URLSearchParams(location.search).get('menu'); if (q === 'old' || q === 'new') localStorage.setItem('menuStyle', JSON.stringify(q)); } catch (e) {}
+      try { m = JSON.parse(localStorage.getItem('menuStyle')); } catch (e) {}
+      document.documentElement.dataset.menu = m === 'old' ? 'old' : 'new';
+    })();
+  </script>
+  <style>html[data-menu="new"] [data-menu-only="old"], html[data-menu="old"] [data-menu-only="new"] { display: none !important; }</style>
+
+  {# 공통 CSS: 기본 → 부품 → 화면 틀 순서 #}
+  <link rel="stylesheet" href="{% static 'pages/css/common/base.css' %}">
+  <link rel="stylesheet" href="{% static 'pages/css/common/components.css' %}">
+  <link rel="stylesheet" href="{% static 'pages/css/common/layout.css' %}">
+  {% block fonts %}<link rel="stylesheet" href="{% static 'pages/css/common/fonts-cdn.css' %}">{% endblock %}   {# 글꼴·아이콘. 근거 리서치는 로컬 파일로 바꿔 끼움 #}
+  {% block style %}{% endblock %}                                        {# 화면별 CSS (css/pages/화면이름.css) #}
+</head>
+
+<body{% block body_attrs %}{% endblock %}>                                {# 화면 이름·제목 표시 속성 #}
+{% block content %}{% endblock %}                                        {# 화면 본문 #}
+
+  {# 주소 목록: JS에서 쓰는 화면 주소 (pages/urls.py의 name과 짝) #}
+  <script>
+    const URLS = {
+      index: "{% url 'pages:index' %}",
+      start: "{% url 'pages:start' %}",   {# v0.39.48 새 메뉴 첫 칸 「무엇부터 하지?」 #}
+      level: "{% url 'pages:level' %}",
+      quiz: "{% url 'pages:quiz' %}",
+      home_beginner: "{% url 'pages:home_beginner' %}",
+      home_expert: "{% url 'pages:home_expert' %}",
+      stock: "{% url 'pages:stock' %}",
+      learn: "{% url 'pages:learn' %}",
+      glossary: "{% url 'pages:glossary' %}",
+      strategy: "{% url 'pages:strategy' %}",
+      review: "{% url 'pages:review' %}",
+      chat: "{% url 'pages:chat' %}",
+      research: "{% url 'pages:research' %}",
+      expert_mode: "{% url 'pages:expert_mode' %}",  {# B+ 전문가 모드 #}
+    };
+    // 이미지 주소: JS가 그리는 왼쪽 메뉴 로고 (어두운 바탕용 = 흰 글자)
+    const IMG = {
+      logoReversed: "{% static 'pages/img/logo-reversed.svg' %}?v=2",
+    };
+  </script>
+
+  {# 공통 JS: 데이터 → 기본 → 화면 틀 → 차트 → 안내 → 시작 순서 #}
+  <script src="{% static 'pages/js/data.js' %}"></script>
+  <script src="{% static 'pages/js/common/core.js' %}"></script>
+  <script src="{% static 'pages/js/common/layout.js' %}"></script>
+  <script src="{% static 'pages/js/common/chart.js' %}"></script>
+  <script src="{% static 'pages/js/common/ui.js' %}"></script>
+  <script src="{% static 'pages/js/common/init.js' %}"></script>
+{% block script %}{% endblock %}                                         {# 화면별 JS (js/pages/화면이름.js) #}
+</body>
+
+</html>

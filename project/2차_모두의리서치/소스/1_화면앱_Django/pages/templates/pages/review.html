@@ -1,0 +1,91 @@
+{# 보고서 평가 (v0.39.21): 위 = 증권사 전망 채점(엔진 /api/broker/scorecard, 연구용). 아래 접힌 칸 = 예전 「보고서 한 건 올리기」 예시 화면(임시 데이터, 방식 결정 대기). #}
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}보고서 평가 | 모두의 리서치{% endblock %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'pages/css/pages/review.css' %}">
+{% endblock %}
+
+{% block body_attrs %} data-page="review" data-title="보고서 평가"{% endblock %}
+
+{% block content %}
+  <div class="app">
+    <aside class="side" id="side"></aside>   {# 왼쪽 메뉴: layout.js가 채운다 #}
+    <div class="main">
+      <header class="top" id="top"></header>   {# 상단바: 화면 제목·메뉴 버튼 (layout.js) #}
+      <main class="content">   {# 화면 본문 #}
+        <!-- v0.39.21 증권사 전망 채점 (review_score.js가 채움) -->
+        <section class="bs" id="bs" aria-labelledby="bsTitle">
+          <div class="bs-head">
+            <h2 id="bsTitle">증권사 전망 채점 <span class="bs-tag">연구용</span></h2>
+            <p class="muted">증권사들이 실적 발표 <b>전에</b> 낸 분기 전망을, 나중에 공시된 실제 실적과 비교합니다. 매수·매도 판단이 아닙니다.</p>
+          </div>
+          <div class="card bs-status" id="bsStatus"><p class="muted">불러오는 중…</p></div>
+          <div class="bs-ctl" id="bsCtl" hidden>
+            <div class="bs-tabs" role="tablist" aria-label="채점 보기">
+              <button role="tab" id="tabBr" aria-selected="true" aria-controls="bsBr">어느 증권사가 잘 맞혔나</button>
+              <button role="tab" id="tabCo" aria-selected="false" aria-controls="bsCo">어느 회사가 예측대로 나왔나</button>
+            </div>
+            <label>지표 <select id="bsMetric"><option value="operatingProfit">영업이익</option><option value="revenue">매출액</option></select></label>
+            <label>분기 <select id="bsPeriod"><option value="">전체</option></select></label>
+          </div>
+          <div id="bsBr" role="tabpanel" aria-labelledby="tabBr"></div>
+          <div id="bsCo" role="tabpanel" aria-labelledby="tabCo" hidden></div>
+          <details class="bs-how">
+            <summary>어떻게 채점하나요?</summary>
+            <ul>
+              <li><b>기준일</b>: 그 분기 실적이 처음 알려진 날(잠정실적 공시·분기보고서 접수 중 이른 날). 그날 이후에 나온 보고서는 전망으로 치지 않습니다.</li>
+              <li><b>오차</b> = (전망 − 실제) ÷ |실제|. 증권사마다 기준일 전날까지의 <b>마지막 전망 하나</b>만 씁니다.</li>
+              <li><b>증권사</b>: 맡은 회사가 서로 달라 단순 오차로는 공정하게 비교할 수 없어요. 그래서 <b>같은 회사·같은 분기를 함께 예측한 증권사들 가운데 실제에 더 가까웠던 비율</b>로 순위를 매겨요(50%보다 높으면 동료보다 잘 맞힌 편). 겨룬 횟수 10번 미만은 순위에서 빼요.</li>
+              <li><b>회사</b>: 증권사들 예측과 실제의 차이(중간값). 증권사 3곳 미만이 예측한 회사는 「표본 부족」으로 따로 둬요.</li>
+              <li>채점된 분기가 4개 미만이면 「정확한 증권사」라고 부르지 않고 「○○ 성적」으로만 표시합니다(한두 분기는 운의 영향이 큼).</li>
+              <li>증권사 단위만 다루고, 결과는 외부에 공유하지 않습니다. 보고서 원문은 재배포하지 않습니다.</li>
+            </ul>
+          </details>
+        </section>
+
+        <details class="old-review">
+          <summary>내 보고서 한 건 점검하기 (준비 중 — 지금은 예시 결과)</summary>
+        <ol class="flow" id="flow" aria-label="진행 단계">
+          <li><span class="n">1</span>보고서 올리기</li>
+          <li><span class="n">2</span>AI 평가</li>
+          <li><span class="n">3</span>결과 확인</li>
+        </ol>
+
+        <!-- 1단계: 보고서 파일 올리기 -->
+        <section id="step1">
+          <label class="drop">
+            <input type="file" id="fileInput" accept=".pdf,.docx,.txt">
+            <span class="ic"><i class="ti ti-upload" aria-hidden="true"></i></span>
+            <b>분석 보고서 파일을 선택하세요</b>
+            <span class="muted">PDF, DOCX, TXT · 최대 10MB</span>
+            <span class="file" id="fileName"></span>
+          </label>
+          <div style="display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:16px">
+            <span class="muted" id="startHint" style="font-size:13px">파일을 고르면 버튼이 켜져요</span>
+            <button class="btn btn-v btn-lg" id="startBtn" disabled aria-describedby="startHint">평가 시작</button>
+          </div>
+          <p class="muted" style="font-size:13px;margin-top:8px">(임시) 지금은 파일 내용을 읽지 않고 예시 결과를 보여 줍니다. 서버 연결 후 LLM이 실제로
+            평가합니다.</p>
+        </section>
+
+        <!-- 2단계: 평가 중 (불러오는 표시) -->
+        <section class="card loading" id="step2" hidden>
+          <div class="spin" aria-hidden="true"></div><b>근거, 용어, 위험 설명을 확인하고 있어요…</b>
+        </section>
+
+        <!-- 3단계: 평가 결과 (review.js가 채움) -->
+        <section id="step3" hidden></section>
+        </details>
+      </main>
+    </div>
+    <div class="scrim"></div>   {# 휴대폰에서 메뉴·패널을 열면 뒤를 어둡게 덮는 막 #}
+  </div>
+{% endblock %}
+
+{% block script %}
+  <script src="{% static 'pages/js/pages/review_score.js' %}"></script>
+  <script src="{% static 'pages/js/pages/review.js' %}"></script>
+{% endblock %}

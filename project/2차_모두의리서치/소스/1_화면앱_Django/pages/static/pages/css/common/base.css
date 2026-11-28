@@ -1,0 +1,131 @@
+/* 공통 기본: 글꼴, 색·크기 기준값(토큰), 기본 글자 모양, 아이콘 정렬 */
+
+/* ---------- 1. 글꼴: 한글은 Wanted Sans, 숫자는 Inter Tight, 아이콘은 Tabler ----------
+   불러오기는 fonts-cdn.css로 옮김(base.html의 fonts 블록). 근거 리서치 화면만 외부 요청 없이
+   로컬 글꼴·아이콘(fonts-local.css, icons-local.css)으로 바꿔 끼우기 위해서다(인계 체크리스트 E4) */
+
+/* ---------- 2. 색과 크기 기준값(토큰): 여기만 바꾸면 전체 색이 바뀐다 ---------- */
+:root {
+  --navy: #0E1330;        /* 왼쪽 메뉴, 어두운 카드 */
+  --navy-2: #1A2050;      /* 어두운 바탕 위 강조 */
+  --violet: #B0306E;      /* 대표색(베리, 2026-11-10 보라→베리): 주요 버튼, 선택 표시. 흰 글자 대비 6.0:1. 변수 이름은 호환을 위해 유지. 상승 빨강과 가까워 등락 숫자 옆에는 쓰지 않음 */
+  --violet-deep: #8E2257;  /* 누름·hover·옅은 바탕 위 글자용 진한 베리. 흰 글자 8.3:1 */
+  --violet-tint: #FBEAF2;  /* 옅은 베리 바탕. 진한 베리 글자 대비 7.2:1 */
+  --amber: #F5B544;       /* AI가 만든 내용 표시 */
+  --amber-tint: #FFF5E0;
+  --amber-ink: #7A4D00;
+  --bg: #F3F4FA;          /* 페이지 바탕 */
+  --surface: #FFFFFF;     /* 카드 바탕 */
+  --ink: #12152B;         /* 기본 글자 */
+  --body: #474C6B;        /* 본문 글자 */
+  --muted: #62678A;       /* 보조 글자 */
+  --line: #E4E6F0;
+  --line-soft: #EFF0F6;
+  --icon-quiet: #8F93B3;  /* 흐린 아이콘: 흰 바탕 대비 3.0:1 (WCAG 1.4.11 비문자 요소 기준) */
+  --up: #D42F40;          /* 상승(한국 관례: 빨강) */
+  --down: #2F6BEA;        /* 하락(한국 관례: 파랑) */
+  --num: 'Inter Tight', 'Wanted Sans Variable', sans-serif;
+  --radius: 18px;
+  color-scheme: light;    /* 밝은 화면 전용임을 브라우저에 알림 (스크롤바·입력창 색 맞춤) */
+
+  /* 글자 크기 단계: 약 1.2배씩 커지는 비율로 정해 위계가 분명하게 보이게 함 */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 15px;          /* 기본 본문 */
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 34px;
+
+  /* 아이콘: px가 아니라 em(옆 글자 크기 기준)으로 정해, 글자가 커지면 아이콘·간격도 같이 커짐 */
+  --ic-ratio: 1.25;                            /* 아이콘 = 옆 글자의 1.25배 */
+  --ic-size: calc(var(--ic-ratio) * 1em);
+  --ic-gap: 0.5em;
+
+  /* 영문 약어(S&P, ETF)는 굵게 쓰면 글자가 붙어 보여 살짝 벌림 */
+  --track-latin: 0.02em;
+
+  /* 움직임 곡선: 기본 ease-out은 너무 약해서, 처음에 빠르고 끝에 부드럽게 멈추는 곡선을 씀 */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* 나타나기·사라지기·눌림 */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* 화면 안에서 모양이 바뀔 때 (진행 막대) */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* 서랍처럼 밀려 나오는 패널 (iOS 느낌) */
+  --ease-reveal: cubic-bezier(0.33, 1, 0.68, 1);     /* 한 번 보는 등장 (easeOutCubic): 처음부터 끝까지 고르게 보여 눈에 잘 띔 */
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* 살짝 지나쳤다 돌아오는 곡선: 마그네틱 버튼이 제자리로 '톡' 돌아갈 때 */
+
+  /* 움직임 시간·거리: 여기만 바꾸면 사이트 전체 효과의 빠르기와 크기가 함께 바뀜
+     (2026-10-27) 효과가 너무 빨리 끝나 눈에 잘 안 띈다는 의견으로 전체를 약 1.5배 길게 늘림.
+     단, 버튼 눌림처럼 자주 하는 동작은 조금만 늘려 화면이 굼떠 보이지 않게 함 */
+  --motion-press: 240ms;     /* 버튼 눌림 (200 → 240) */
+  --press-scale: 0.95;       /* 눌렀을 때 크기 (1에 가까울수록 약함) */
+  --motion-color: 300ms;     /* hover 색 바뀜 (200 → 300) */
+  --motion-hover: 500ms;     /* hover 때 카드 떠오르기·화살표 밀리기 (300 → 500) */
+  --hover-lift: 4px;         /* 카드가 떠오르는 높이 */
+  --hover-nudge: 6px;        /* 화살표가 밀리는 거리 */
+  --motion-glide: 350ms;     /* 메뉴 표시가 마우스를 따라 미끄러짐 (200 → 350) */
+  --motion-enter: 700ms;     /* 채팅 말풍선이 나타남 (450 → 700) */
+  --enter-rise: 16px;        /* 나타날 때 올라오는 거리 */
+  --motion-toast: 650ms;     /* 알림이 올라오고 내려감 (500 → 650) */
+  --motion-panel: 550ms;     /* AI 패널·메뉴 서랍·왼쪽 메뉴 접기 (400 → 550) */
+  --panel-shift: 32px;       /* PC AI 패널이 밀려 들어오는 거리 */
+  --motion-progress: 900ms;  /* 퀴즈 진행 막대 (600 → 900) */
+  --motion-reveal: 1100ms;   /* 결과 화면·첫 화면 덩어리가 떠오름 (700 → 1100) */
+  --reveal-gap: 180ms;       /* 덩어리 사이 간격 (120 → 180): 하나씩 차례로 올라오는 게 보이게 */
+  --reveal-rise: 28px;       /* 떠오르는 거리 (20 → 28): 길어진 시간만큼 움직임도 눈에 띄게 */
+  --motion-score: 1800ms;    /* 보고서 점수 원이 그려짐 (1200 → 1800) */
+
+  /* 마그네틱 버튼: 마우스가 가까이 오면 버튼이 끌려가듯 따라 움직임 (common/ui.js의 magnetic 함수) */
+  --magnet-pull: 0.35;       /* 마우스와 버튼 중심 거리의 몇 배만큼 따라갈지 (0.35 = 35%) */
+  --magnet-max: 8px;         /* 아무리 멀리 당겨도 이 거리 이상은 움직이지 않음. 옆 버튼과 최소 8px 간격을 지키려고 8px로 제한 */
+  --magnet-max-menu: 6px;    /* 왼쪽 메뉴는 자주 쓰는 곳이라 더 약하게, 가로로만 6px */
+  --motion-magnet-follow: 260ms;  /* 마우스를 따라갈 때: 짧게, 끈적하게 따라붙음 */
+  --motion-magnet-return: 800ms;  /* 마우스가 떠났을 때: 길게, 제자리로 '톡' 돌아감 */
+}
+
+/* ---------- 3. 기본값 ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Wanted Sans Variable', 'Wanted Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink);
+  font-size: 15px; line-height: 1.6; word-break: keep-all; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+a, button, input, label { touch-action: manipulation; }   /* 휴대폰에서 두 번 탭 확대 대기 시간 없애기 */
+/* 휴대폰 옆으로 밀림 막기 (2026-10-30, 갤럭시에서 화면이 옆으로 조금 밀리고 손을 떼도 제자리로 안 돌아오던 문제)
+   - 닫힌 오른쪽 서랍(용어 사전·답변 근거)은 화면 오른쪽 바깥에 숨어 있는데, 안드로이드 크롬은 이것까지 페이지 폭으로 쳐서 옆으로 밀림(아이폰 사파리는 안 침)
+   - overflow-x: clip = 가로로 넘친 부분을 잘라 냄. hidden과 달리 스크롤 상자를 새로 만들지 않아 상단바의 position: sticky가 그대로 동작
+   - overscroll-behavior-x: none = 페이지를 옆으로 당겼을 때의 늘어남·뒤로 가기 제스처 반동을 끔 (세로 당겨서 새로고침은 그대로) */
+html, body { overflow-x: clip; overscroll-behavior-x: none; }
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; }
+.skip-link:focus { top: 16px; }                           /* 키보드 Tab으로 초점이 오면 화면에 나타남 */
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; border-radius: 8px; }  /* 키보드 사용자를 위한 초점 표시 */
+.num { font-family: var(--num); font-variant-numeric: tabular-nums; letter-spacing: 0; }  /* 숫자 폭을 맞춰 흔들림 방지. 좁은 글꼴이라 자간은 줄이지 않음 */
+.name { letter-spacing: var(--track-latin); }   /* 지수·종목 이름 (S&P 500 등) */
+
+/* 줄바꿈 다듬기: 제목은 줄 길이를 고르게, 본문은 마지막 줄에 단어 하나만 남지 않게 (브라우저가 화면 폭에 맞춰 자동 계산) */
+h1, h2, h3, .card-h h2, .onboard h1 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.memo, .eg, .bd p { text-wrap: balance; }   /* 좁은 칸(AI 메모·예시·채팅)은 줄 길이를 고르게 나눠 한쪽 줄만 짧아지지 않게 */
+/* 두 문장 이상인 글은 common/ui.js가 문장 끝마다 줄을 바꿔 줌 (breakSentences 함수) */
+
+/* ---------- 3-1. 아이콘 + 글자가 한 줄에 놓이는 부품 ----------
+   1) 줄 높이를 1.25로 좁혀 글자 상자 = 실제 글자 높이에 가깝게 → 가운데 맞춤이 정확해짐
+   2) 아이콘 크기·간격을 em으로 → 버튼·칩마다 글자 크기가 달라도 비율이 자동으로 유지됨 */
+.btn, .chip, .mode, .ai-btn, .back, .tip, .qs a, .ai-head b, .with-ic { line-height: 1.25; gap: var(--ic-gap); }
+.btn > .ti, .chip > .ti, .mode > .ti, .ai-btn > .ti, .back > .ti, .tip > .ti, .qs a > .ti, .with-ic > .ti, .menu > .ti,
+.btn > .mag-label > .ti, .menu > .mag-label > .ti { font-size: var(--ic-size); flex: none; }   /* 마그네틱 버튼·메뉴는 아이콘이 .mag-label 칸 안에 한 겹 더 들어가 있어 같은 크기 규칙을 한 번 더 적용 */
+/* 여러 줄이 될 수 있는 목록: 아이콘을 "첫 줄"의 가운데에 맞춤
+   아이콘 줄 높이 = 글자 줄 높이(--lh) ÷ 아이콘 배율 → 아이콘 상자 높이가 글자 한 줄 높이와 정확히 같아짐 */
+.list-ic li { --lh: 1.6; line-height: var(--lh); display: flex; gap: var(--ic-gap); align-items: flex-start; }
+.list-ic li > .ti { font-size: var(--ic-size); line-height: calc(var(--lh) / var(--ic-ratio)); flex: none; }
+.up { color: var(--up); } .down { color: var(--down); }
+.muted { color: var(--muted); }
+.temp { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+  background: var(--line-soft); color: var(--muted); vertical-align: middle; margin-left: 6px; }  /* "임시" 표시 */
+/* 움직임 줄이기 설정: 위치·크기가 바뀌는 움직임은 빼고, 색·투명도 변화만 남김 (모두 끄면 토스트가 갑자기 튀어나옴) */
+@media (prefers-reduced-motion: reduce) {
+  * { transition-property: opacity, visibility, color, background-color, border-color !important; animation: none !important; }
+  .btn:active, .icon-btn:active, .ans button:active, .opt:active { transform: none !important; }   /* 눌림 때 작아지는 것도 뺌 */
+  .f:hover, .f:hover .go, .qs a:hover .ti-chevron-right { transform: none !important; }           /* PC hover 때 떠오르기·밀리기도 뺌 (색 변화는 남음) */
+  .reveal { animation: fade-in 600ms ease backwards !important; }   /* 결과 화면은 떠오르지 않고 함께 서서히 나타나기만 (400 → 600) */
+  [data-magnetic], [data-magnetic] .ti { translate: none !important; }   /* 마그네틱 버튼도 움직이지 않음 */
+}

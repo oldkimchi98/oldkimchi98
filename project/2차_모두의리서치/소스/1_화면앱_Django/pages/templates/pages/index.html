@@ -1,0 +1,178 @@
+{# 랜딩(첫 화면): 서비스를 소개하고 "시작하기"로 모드 선택 화면에 보낸다. 이미 모드를 골랐다면 홈으로 바로 갈 수 있다. #}
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}모두의 리서치 | 근거와 반론으로 검증하는 투자 리서치{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{% static 'pages/css/pages/index.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="first-screen">  {# v0.39.13~14: 첫 화면 전체가 화면 한 장에 꽉 차게 #}
+<section class="hero" id="top">
+  <!-- 배경 장식: 상승하는 선 (의미 없는 장식이라 화면 읽기 프로그램에서 숨김) -->
+  <svg class="bg" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="0,360 160,320 320,340 480,270 640,290 800,200 960,220 1120,130 1280,150 1440,60" fill="none"
+      stroke="#B0306E" stroke-width="3" />
+    <polyline points="0,380 200,370 400,360 600,330 800,320 1000,280 1200,270 1440,210" fill="none" stroke="#2A3168"
+      stroke-width="2" />
+  </svg>
+  <header class="plain-top">
+    {# 어두운 바탕: 흰 글자 로고 #}
+    <a class="logo" href="{% url 'pages:index' %}"><img class="logo-img"
+        src="{% static 'pages/img/logo-reversed.svg' %}?v=2" alt="모두의 리서치" width="903" height="256"></a>
+    <div class="right">
+      {# v0.39.48 새 메뉴(기본)·옛 메뉴 둘 다 두고 base.html의 html[data-menu]로 하나만 보임 #}
+      <a class="link" data-menu-only="old" href="{% url 'pages:learn' %}">기초 학습</a>
+      <a class="link" data-menu-only="old" href="{% url 'pages:stock' %}">종목·ETF</a>
+      <a class="link" data-menu-only="new" href="{% url 'pages:learn' %}">배우기</a>
+      <a class="link" data-menu-only="new" href="{% url 'pages:research' %}#/">회사 찾아보기</a>
+      <a class="link" data-menu-only="new" href="{% url 'pages:research' %}#/consensus">증권사 추정</a>
+      {# 로그인 전에는 로그인 버튼, 로그인 후에는 아이디와 로그아웃 (휴대폰에서도 보이는 항목: .keep) #}
+      {% if user.is_authenticated %}
+        <span class="user-name" title="로그인한 계정: {{ user.get_username }} (메뉴가 아니에요)"><span aria-hidden="true">👤</span> {{ user.get_username }}님</span>   {# v0.39.49 A안: 메뉴와 구별되게 사람 표시·흐린 글자 #}
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="link keep">로그아웃</button>
+        </form>
+      {% else %}
+        <a class="btn btn-white" data-magnetic href="{% url 'login' %}">로그인</a>
+      {% endif %}
+      <a class="btn btn-v" id="topCta" data-magnetic href="{% url 'pages:level' %}">시작하기</a>
+    </div>
+  </header>
+  <div class="hero-in">
+    <div class="hero-text">
+      <!-- reveal: 처음 들어온 사람에게 제목 → 소개 → 버튼 → 시장 카드 순서로 살짝 떠오르며 보임 (components.css) -->
+      <h1 class="reveal" style="--i:0">근거로 찾고,<br>반론으로 검증하는<br>투자 리서치</h1>
+      <p class="reveal" style="--i:1">공시와 재무 자료에서 근거를 찾고, 반대의견까지 함께 정리합니다. 근거 문서를 보여 주는 AI가 판단을 돕습니다.</p>
+      <div class="cta reveal" style="--i:2">
+        <!-- 모드를 이미 골랐는지에 따라 버튼 글자가 바뀐다 (js/pages/index.js) -->
+        <a class="btn btn-v btn-lg" id="mainCta" data-magnetic href="{% url 'pages:level' %}">시작하기</a>
+        <a class="btn btn-soft btn-lg" data-magnetic href="{% url 'pages:learn' %}">학습 둘러보기</a>
+      </div>
+    </div>
+
+    <!-- v0.39.17 나눔 막대: 끌면 왼쪽 글 칸과 오른쪽 시장 카드의 폭이 함께 바뀜 (js/pages/index.js 4번). 두 번 누르면 처음 폭 -->
+    <div class="hero-split" role="separator" aria-orientation="vertical" aria-label="글과 시장 카드 폭 조절 (좌우 방향키, 두 번 누르면 처음대로)" tabindex="0" title="끌어서 폭 조절 · 두 번 누르면 처음대로"><span></span></div>
+
+    <!-- 오늘의 시장 카드: 지수 탭 → 숫자·등락 → 흐름 차트 → 한 줄 설명 -->
+    <section class="market reveal" style="--i:3" aria-labelledby="mkTitle">
+      <div class="mk-head">
+        <h2 id="mkTitle">오늘의 시장</h2>
+        <span class="temp" title="실제 시세가 아닌 예시 값입니다">임시</span>
+        <span class="mk-time" id="upd"></span>
+      </div>
+      <div class="mk-tabs" role="group" aria-label="지수 고르기" id="mkTabs"></div>
+      <div class="mk-quote">
+        <span class="mk-name" id="mkName"></span>
+        <strong class="num" id="mkValue"></strong>
+        <span class="num mk-change" id="mkChange"></span>
+      </div>
+      <!-- 흐름 차트: 마우스·손가락·방향키로 날짜를 고르면 그날의 값과 전일 대비 등락을 말풍선으로 보여 줌 -->
+      <div class="mk-chart">
+        <div class="mk-plot" id="mkPlot">
+          <svg id="mkChart" viewBox="0 0 500 150" preserveAspectRatio="none" role="img" tabindex="0">
+            <defs>
+              <linearGradient id="mkFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F08DBB" stop-opacity=".32" />
+                <stop offset="1" stop-color="#F08DBB" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M0 37H500M0 75H500M0 112H500" class="mk-grid" />
+            <path id="mkArea" fill="url(#mkFill)" />
+            <path id="mkLine" class="mk-line" />
+            <line id="mkCursor" y1="0" y2="150" class="mk-cursor" visibility="hidden" />
+            <line id="mkLevel" x1="0" x2="500" class="mk-level" visibility="hidden" />
+          </svg>
+          <!-- 점·말풍선은 HTML로 그림: svg가 가로로 늘어나도 동그라미·글자가 찌그러지지 않게 -->
+          <span class="mk-point" id="mkPoint" aria-hidden="true"></span>
+          <div class="mk-tip" id="mkTip" aria-hidden="true">
+            <span class="mk-tip-date" id="mkTipDate"></span>
+            <strong class="num" id="mkTipValue"></strong>
+            <span class="mk-tip-change"><b class="num" id="mkTipChange"></b><span id="mkTipBase">전일 대비</span></span>
+          </div>
+        </div>
+        <div class="mk-axis" aria-hidden="true"><span id="mkFrom"></span><span id="mkTo"></span></div>
+        <output class="mk-sr" id="mkRead" aria-live="polite"></output>
+      </div>
+      <p class="mk-note" data-keep-lines><i class="ti ti-bulb" aria-hidden="true"></i><span id="mkNote"></span></p>
+    </section>
+  </div>
+</section>
+
+<section class="band">
+  <div class="band-in">
+    <h2>궁금한 회사나 질문을 근거로 찾아보세요</h2>  {# 시연: 첫 화면 검색 → 근거 리서치 (PM 2026-11-15) #}
+    <form action="{% url 'pages:research' %}" role="search">
+      <input name="q" placeholder="회사 이름과 궁금한 것 — 예: 삼성전자 영업이익과 현금흐름은?" aria-label="근거 리서치에서 찾기">
+      <button aria-label="질문하기"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </form>
+  </div>
+</section>
+
+<section class="why" data-menu-only="new">   {# v0.39.48 새 메뉴: 세 걸음 = 배우기 · 회사 찾아보기 · 내 예상 채점 (임시 자료인 종목·ETF 카드는 내림) #}
+  <div class="why-head">
+    <h2>세 걸음이면 충분해요</h2>
+    <p>배우고, 근거로 찾고, 내 예상을 채점해요.</p>
+  </div>
+  <div class="feat">
+    <a class="f" href="{% url 'pages:learn' %}">
+      <i class="ti ti-book-2" aria-hidden="true"></i><small>1 배우기</small><i class="ti ti-arrow-up-right go" aria-hidden="true"></i>
+      <span class="txt"><b>용어부터 차근차근</b><span>ETF·용어 기초 7단계 · 용어 사전</span></span>
+    </a>
+    <a class="f" href="{% url 'pages:research' %}#/">
+      <i class="ti ti-file-search" aria-hidden="true"></i><small>2 회사 찾아보기</small><i class="ti ti-arrow-up-right go" aria-hidden="true"></i>
+      <span class="txt"><b>질문 하나로 답과 근거</b><span>230개 회사 · 공시 원문 근거 · 검산</span></span>
+    </a>
+    <a class="f" href="{% url 'pages:research' %}#/journal">
+      <i class="ti ti-target-arrow" aria-hidden="true"></i><small>3 내 예상 채점</small><i class="ti ti-arrow-up-right go" aria-hidden="true"></i>
+      <span class="txt"><b>나 vs 증권사, 누가 맞혔나</b><span>발표 전에 적으면 공시 뒤 자동 채점</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="why" data-menu-only="old">
+  <div class="why-head">
+    <h2>아는 만큼 보이는 시장, 세 단계로 배워요</h2>
+    <p>용어를 배우고, 데이터를 보고, 내 판단을 점검합니다.</p>
+  </div>
+  <div class="feat">
+    <!-- 단계 카드: [아이콘 | 단계·화면 | 이동 표시] / [제목 + 한 줄 설명] -->
+    <a class="f" href="{% url 'pages:learn' %}">
+      <i class="ti ti-book-2" aria-hidden="true"></i><small>1단계 학습</small><i class="ti ti-arrow-up-right go"
+        aria-hidden="true"></i>
+      <span class="txt"><b>용어 기초 학습</b><span>용어·ETF 원리 7단계 과정</span></span>
+    </a>
+    <a class="f" href="{% url 'pages:stock' %}">
+      <i class="ti ti-chart-candle" aria-hidden="true"></i><small>2단계 종목·ETF</small><i class="ti ti-arrow-up-right go"
+        aria-hidden="true"></i>
+      <span class="txt"><b>데이터 흐름 분석</b><span>차트·예측으로 본 종목 흐름</span></span>
+    </a>
+    <a class="f" href="{% url 'pages:review' %}">
+      <i class="ti ti-file-check" aria-hidden="true"></i><small>3단계 보고서 평가</small><i class="ti ti-arrow-up-right go"
+        aria-hidden="true"></i>
+      <span class="txt"><b>내 판단 점검</b><span>근거·위험 요인 점수 평가</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- 맨 아래 안내: 로고·소개 / 이용 안내 / 맨 위로 -->
+<footer class="site-foot">
+  <div class="foot-in">
+    <a class="logo" href="{% url 'pages:index' %}"><img class="logo-img" src="{% static 'pages/img/logo-color.svg' %}?v=2"
+        alt="모두의 리서치" width="903" height="256"></a> {# 밝은 바탕: 남색 글자 로고 #}
+    <p class="foot-tag">근거로 찾고, 반론으로 검증하는 투자 리서치</p>
+    <p class="foot-note" data-menu-only="old">학습용 서비스입니다. 화면의 수치는 임시 데이터이며 투자 권유가 아닙니다.</p>
+    <p class="foot-note" data-menu-only="new">연구·학습용 서비스예요. 사고팔라는 투자 권유가 아니에요.</p>
+    <p class="foot-note">모두의 리서치 팀 프로젝트 (사업자 정보 영역)</p>
+    <a class="to-top" href="#top">맨 위로<i class="ti ti-arrow-up" aria-hidden="true"></i></a>
+  </div>
+</footer>
+</div>  {# v0.39.14: 첫 화면 한 장 = 히어로 + 질문 띠 + 세 단계 + 맨 아래 안내 #}
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'pages/js/pages/index.js' %}"></script>
+{% endblock %}

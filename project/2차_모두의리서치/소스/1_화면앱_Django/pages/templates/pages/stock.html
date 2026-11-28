@@ -1,0 +1,74 @@
+{# 종목·ETF 상세: 주소의 ?id=값으로 종목을 골라 가격·예측 차트, 종목 정보, 구성 종목을 탭으로 보여 주고 AI 패널에 Agent 분석을 띄운다. #}
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}종목·ETF | 모두의 리서치{% endblock %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'pages/css/pages/stock.css' %}">
+{% endblock %}
+
+{% block body_attrs %} data-page="stock" data-title="종목·ETF"{% endblock %}
+
+{% block content %}
+  <div class="app">  <!-- 종목·ETF는 오른쪽 패널 없음: #ai가 없으면 layout.js가 패널 버튼도 그리지 않는다 -->
+    <aside class="side" id="side"></aside>   {# 왼쪽 메뉴: layout.js가 채운다 #}
+    <div class="main">
+      <header class="top" id="top"></header>   {# 상단바: 화면 제목·메뉴 버튼 (layout.js) #}
+      <main class="content">   {# 화면 본문 #}
+        <!-- 1. 종목 고르기 -->
+        <nav class="picker" id="picker" aria-label="종목 고르기"></nav>
+        <!-- 2~3. 종목 이름·가격과 탭: 휴대폰은 한 카드로 묶어 한 화면에 들어오게, PC는 묶음 없이 그대로 (stock.css) -->
+        <div class="quote-card">
+        <section class="head">
+          <div>
+            <h2 id="name"></h2><span class="muted" id="type"></span>
+          </div>
+          <div class="price">
+            <div class="v num" id="price"></div>
+            <div class="num" id="chg"></div>
+          </div>
+        </section>
+        <!-- 3. 탭 메뉴 -->
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" aria-controls="tab-chart" id="t1">차트</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-info" id="t2">종목 정보</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-hold" id="t3">구성 종목</button>
+        </div>
+        </div>
+        <!-- 3-1. 차트 탭 -->
+        <section class="card chart" id="tab-chart" role="tabpanel" aria-labelledby="t1">
+          <div class="card-h">
+            <h2>가격과 시장 동향 예측 <span class="temp">임시</span></h2>
+            <div class="seg" id="period"><button aria-pressed="false" data-n="6">1년</button><button aria-pressed="true"
+                data-n="16">5년</button></div>
+          </div>
+          <div id="chart"></div>
+          <div class="legend"><span><i></i>실제 가격</span><span><i class="p"></i>예측 중앙값 (6개월)</span><span><i
+                class="b"></i>예측 범위</span></div>
+          <p class="muted" style="font-size:13px;margin-top:8px">예측은 LSTM 시계열 모델을 붙일 자리입니다. 지금은 예시 값입니다.</p>
+        </section>
+        <!-- 3-2. 종목 정보 탭 -->
+        <section class="card" id="tab-info" role="tabpanel" aria-labelledby="t2" hidden>
+          <div class="card-h">
+            <h2>핵심 지표 <span class="temp">임시</span></h2>
+          </div>
+          <div class="stats" id="stats"></div>
+        </section>
+        <!-- 3-3. 구성 종목 탭 -->
+        <section class="card" id="tab-hold" role="tabpanel" aria-labelledby="t3" hidden>
+          <div class="card-h">
+            <h2>상위 구성 종목 <span class="temp">임시</span></h2><span class="muted">비중</span>
+          </div>
+          <div id="holds"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="scrim"></div>   {# 휴대폰에서 메뉴·패널을 열면 뒤를 어둡게 덮는 막 #}
+  </div>
+{% endblock %}
+
+{% block script %}
+  <script src="{% static 'pages/js/pages/stock.js' %}"></script>
+{% endblock %}

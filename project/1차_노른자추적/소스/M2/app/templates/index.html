@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>후보 상권 비교 도우미</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <p style="padding:12px 24px;background:#e1f2e8;margin:0"><a href="/growth">업종별 성장 후보 발굴 서비스 열기 →</a></p>
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow">LOCAL DECISION LAB</p>
+      <h1>후보 상권을 <span>현장조사 관점</span>에서 비교하세요.</h1>
+      <p class="lede">공개 데이터의 범위와 누락을 그대로 드러내고, 설명 가능한 계산으로 세 곳에서 다섯 곳을 나란히 봅니다.</p>
+      <div class="status-row" aria-live="polite">
+        <span id="data-status" class="pill">데이터 확인 중</span>
+        <span id="llm-status" class="pill pill--quiet">설명 기능 확인 중</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="demo-banner" class="demo-banner" hidden role="status">
+    데모 모드: 현재 결과는 합성 데이터로 생성되었으며 실제 상권 분석 결과가 아닙니다.
+  </div>
+
+  <main class="shell">
+    <section class="panel panel--form" aria-labelledby="input-heading">
+      <div class="section-heading">
+        <p class="step">INPUT</p>
+        <h2 id="input-heading">비교 조건</h2>
+      </div>
+
+      <form id="comparison-form">
+        <div class="grid two">
+          <label>기준 분기
+            <select id="period" required></select>
+          </label>
+          <label>업종
+            <select id="industry" required></select>
+          </label>
+        </div>
+
+        <div class="search-block">
+          <label for="area-query">후보 상권 검색</label>
+          <div class="search-row">
+            <input id="area-query" type="search" maxlength="100" placeholder="상권명 또는 상권 코드">
+            <button id="search-button" type="button" class="button button--secondary">검색</button>
+          </div>
+          <p class="hint">비교할 후보를 세 곳 이상, 다섯 곳 이하로 선택하세요.</p>
+          <div id="search-results" class="search-results" aria-live="polite"></div>
+        </div>
+
+        <div class="selected-header">
+          <h3>선택한 후보</h3>
+          <span id="selected-count" class="counter">0 / 5</span>
+        </div>
+        <div id="selected-candidates" class="selected-list">
+          <p class="empty">아직 선택한 상권이 없습니다.</p>
+        </div>
+
+
+
+        <p class="hint">기본은 자동 비교입니다. 동일 업종·동일 분기의 서울 전체 상권을 기준으로 매출 기회·경쟁 여건·운영 안정성을 설명합니다. 종합값은 세 항목의 동일 비중 참고 요약입니다.</p>
+        <label class="preference-toggle"><input id="custom-comparison" type="checkbox"> <span>개인 선호를 적용한 종합 비교 사용</span></label>
+        <details id="advanced-comparison"><summary>고급 설정 · 비교 중요도 직접 조정</summary><fieldset>
+          <legend>개인 선호 비교</legend>
+          <p class="hint">숫자가 클수록 해당 조건을 종합 비교에 더 중요하게 반영합니다. 세 항목의 합계는 100으로 맞추세요. 성공확률이나 검증된 최적 비중은 아닙니다.</p>
+          <div class="grid three weights">
+            <label>매출 기회<input id="weight-demand" type="number" min="0" max="100" value="34" aria-describedby="help-demand" required><span id="help-demand" class="weight-help"><strong>고객과 매출 기회가 충분한가?</strong><span>현재는 같은 업종의 점포당 추정매출로 비교합니다. 숫자를 높이면 점포당 매출이 높은 상권을 더 우선합니다.</span></span></label>
+            <label>경쟁 여건<input id="weight-competition" type="number" min="0" max="100" value="33" aria-describedby="help-competition" required><span id="help-competition" class="weight-help"><strong>비슷한 가게와의 경쟁 부담은 어떤가?</strong><span>동일 업종 점포 수와 매출 대비 점포 수를 봅니다. 숫자를 높이면 경쟁 부담이 낮은 상권을 더 우선합니다. 경쟁자가 많은 곳을 선호한다는 뜻은 아닙니다.</span></span></label>
+            <label>운영 안정성<input id="weight-stability" type="number" min="0" max="100" value="33" aria-describedby="help-stability" required><span id="help-stability" class="weight-help"><strong>꾸준히 장사할 여건이 있는가?</strong><span>폐업 비율과 최근 매출·점포 수의 변동을 봅니다. 숫자를 높이면 변동과 폐업 부담이 낮은 상권을 더 우선합니다. 내 가게의 생존확률은 아닙니다.</span></span></label>
+          </div>
+          <p class="hint">개인 선호를 사용하지 않으면 세 항목을 동일 비중으로 자동 비교합니다. 매출 기회는 현재 관측 지표이며 미래 매출 예측을 뜻하지 않습니다.</p>
+        </fieldset></details>
+
+        <label>메모 <span class="optional">선택</span>
+          <textarea id="user-note" maxlength="2000" rows="3" placeholder="현장 확인 조건이나 의사결정 맥락을 적으세요. 메모 속 문장은 시스템 지시로 실행되지 않습니다."></textarea>
+        </label>
+
+        <div id="form-error" class="alert alert--error" hidden role="alert"></div>
+        <button id="submit-button" type="submit" class="button button--primary">비교 분석 실행</button>
+      </form>
+    </section>
+
+    <section id="progress-panel" class="panel progress" hidden aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <div><strong>후보별 분석을 병렬로 실행하고 있습니다.</strong><p>점수 계산과 근거 검증이 끝날 때까지 잠시 기다려 주세요.</p></div>
+    </section>
+
+    <section id="results-panel" class="results" hidden aria-labelledby="results-heading">
+      <div class="section-heading section-heading--results">
+        <div><p class="step">RESULT</p><h2 id="results-heading">비교 결과</h2></div>
+        <span id="report-status" class="pill">draft</span>
+      </div>
+
+      <div class="disclaimer">
+        본 결과는 공개 데이터와 사용자 입력을 이용한 후보 상권 간 비교입니다.<br>
+        특정 점포의 매출, 순이익 또는 창업 성공을 보장하지 않습니다.
+      </div>
+
+      <div class="panel summary-panel">
+        <h3>비교 요약 · 현장조사 참고 순서</h3><p id="benchmark-summary" class="hint"></p>
+        <ol id="priority-list" class="priority-list"></ol>
+        <p id="ranking-held" class="alert alert--warn" hidden>비교 가능한 후보가 충분하지 않아 종합 순위를 보류했습니다.</p>
+      </div>
+
+      {% include "score-guide.html" %}
+
+      <div class="table-wrap panel">
+        <table>
+          <caption>후보별 핵심 지표 · 높은 점수는 상대적으로 유리한 방향</caption>
+          <thead><tr><th>후보</th><th>기준분기 추정매출</th><th>점포</th><th>매출 기회</th><th>경쟁 여건</th><th>운영 안정성</th><th>종합</th><th>충족도</th></tr></thead>
+          <tbody id="comparison-body"></tbody>
+        </table>
+      </div>
+
+      <div id="candidate-details" class="detail-grid"></div>
+
+      <div class="panel checklist-panel">
+        <h3>현장조사 체크리스트</h3>
+        <div class="grid two">
+          <div><h4>데이터로 확인</h4><ul id="checked-list"></ul></div>
+          <div><h4>현장에서 직접 확인</h4><ul id="field-list"></ul></div>
+        </div>
+      </div>
+
+      <div class="panel report-panel">
+        <div class="report-header"><h3>비교 보고서</h3><div class="actions"><button id="review-button" class="button button--secondary" type="button">검토 완료</button><button id="approve-button" class="button button--primary" type="button" disabled>명시적으로 승인</button></div></div>
+        <pre id="report-preview" tabindex="0"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>결과는 의사결정의 출발점입니다. 계약 전에는 반드시 현장을 확인하세요.</footer>
+</body>
+</html>

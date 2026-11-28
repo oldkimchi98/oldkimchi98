@@ -1,0 +1,55 @@
+{# 기초 학습(참고서): ?step=번호로 7단계 중 하나를 보여 주고, 이전/다음 단계 이동과 완료 기록, 오른쪽 용어 사전을 담당한다. #}
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}기초 학습 | 모두의 리서치{% endblock %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'pages/css/pages/learn.css' %}">
+{% endblock %}
+
+{% block body_attrs %} data-page="learn" data-title="기초 학습"{% endblock %}
+
+{% block content %}
+  <div class="app" data-ai="closed">
+    <aside class="side" id="side"></aside>   {# 왼쪽 메뉴: layout.js가 채운다 #}
+    <div class="main">
+      <header class="top" id="top"></header>   {# 상단바: 화면 제목·메뉴 버튼 (layout.js) #}
+      <main class="content">   {# 화면 본문 #}
+        <div class="learn">
+          <nav class="toc" aria-label="학습 단계">
+            <!-- 본문 칸이 좁을 때(용어 사전을 연 노트북 화면, 휴대폰)만 보이는 접기 버튼. 누르면 아래 단계 목록이 펼쳐진다 -->
+            <button type="button" class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="toc">
+              <span class="toc-toggle-text"><small>ETF 입문 7단계</small><b id="tocNow"></b></span>
+              <i class="ti ti-chevron-down" aria-hidden="true"></i>
+            </button>
+            <h2>ETF 입문 7단계</h2>
+            <div id="toc"></div>
+          </nav>
+          <article class="art" id="art"></article>
+        </div>
+      </main>
+    </div>
+    <!-- 용어 사전 패널: 필수 용어 목록. 본문의 밑줄 용어를 누르면 그 용어 풀이가 맨 위에 나온다 -->
+    <aside class="ai" id="ai" data-title="용어 사전" data-btn="용어 사전" data-fixed data-short="사전" data-icon="ti-vocabulary">
+      <div class="ai-body" id="defBox">
+        <div class="g-pin" id="gPin" aria-live="polite"></div>   <!-- 본문 밑줄 용어를 누르면 여기에 풀이 -->
+        <label class="g-search"><i class="ti ti-search" aria-hidden="true"></i>
+          <input type="search" id="gSearch" placeholder="용어 찾기 (예: PER)" aria-label="용어 찾기"></label>
+        <!-- 용어 바로가기: 휴대폰은 위에 붙는 한 줄, PC는 펼친 목차 + 내려가면 '맨 위로' 버튼 -->
+        <div class="g-bar">
+          <nav class="g-index" id="gIndex" aria-label="용어 바로가기"></nav>
+          <button type="button" class="g-top" id="gTop"><i class="ti ti-arrow-up" aria-hidden="true"></i>맨 위로</button>
+        </div>
+        <div class="g-list" id="gList"></div>
+      </div>
+    </aside>
+    <div class="scrim"></div>   {# 휴대폰에서 메뉴·패널을 열면 뒤를 어둡게 덮는 막 #}
+  </div>
+{% endblock %}
+
+{% block script %}
+  <script src="{% static 'pages/js/glossary.js' %}"></script>
+  <script src="{% static 'pages/js/lesson-art.js' %}"></script>
+  <script src="{% static 'pages/js/pages/learn.js' %}"></script>
+{% endblock %}

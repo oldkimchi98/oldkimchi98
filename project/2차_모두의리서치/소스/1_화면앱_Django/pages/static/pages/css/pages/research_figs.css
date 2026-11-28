@@ -1,0 +1,115 @@
+/* 근거 리서치 · 그림으로 보기 (v0.39.12) — research_figs.js 짝 */
+#rfigs { display: flex; flex-direction: column; gap: 12px; }
+.rfig-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 1200px) { .rfig-grid { grid-template-columns: 1fr 1fr; } .rfig-grid > .rfig:first-child { grid-column: 1 / -1; } }
+.rfig { margin: 0; background: var(--surface, #fff); border: 1px solid var(--line, #E4E6F0); border-radius: 14px; padding: 14px 16px 10px; display: flex; flex-direction: column; gap: 8px; }
+.rfig-fc { margin-bottom: 4px; }
+.rfig-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.rfig-h b { font-size: 15px; color: var(--ink, #12152B); }
+.rfig-sub { display: block; font-size: 12px; color: var(--muted, #62678A); margin-top: 2px; }
+.rfig-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--body, #474C6B); }
+.rfig-leg i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.rfig-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.rfig-svg:focus { outline: 2px solid var(--violet, #B0306E); outline-offset: 2px; border-radius: 6px; }
+.rfig-ax { font-size: 11px; fill: var(--muted, #62678A); font-family: var(--num, sans-serif); }
+.rfig-lab { font-size: 13px; fill: var(--body, #474C6B); }
+.rfig-val { font-size: 12px; font-weight: 700; font-family: var(--num, sans-serif); }
+.rfig-mark { font-size: 11px; font-weight: 700; }
+.rfig-hit { cursor: pointer; }
+.rfig-hit:hover rect, .rfig-hit:hover circle { opacity: .8; }
+.rfig-note { font-size: 12px; color: var(--muted, #62678A); margin: 0; line-height: 1.5; }
+.rfig-tip { position: absolute; z-index: 5; pointer-events: none; background: rgba(18, 21, 43, .94); color: #fff; border-radius: 10px; padding: 8px 10px;
+  font-size: 12px; line-height: 1.6; min-width: 150px; box-shadow: 0 6px 20px rgba(0, 0, 0, .18); }
+.rfig-tip span { display: block; white-space: nowrap; }
+.rfig-tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.rfig-tip b { font-family: var(--num, sans-serif); }
+.rfig-tip-d { font-weight: 700; opacity: .85; }
+@media print { .rfig-tip { display: none !important; } .rfig { break-inside: avoid; } .rfig-grid { grid-template-columns: 1fr !important; } }
+
+/* ---------- 여러 회사 한꺼번에: 비교표 (v0.39.18) ---------- */
+.bt-wrap { overflow-x: auto; border: 1px solid var(--line, #E4E6F0); border-radius: 16px; background: var(--surface, #fff); }
+.bt-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.bt-table th { position: sticky; top: 0; z-index: 1; background: #F7F7FB; text-align: left; vertical-align: bottom; padding: 12px 16px; border-bottom: 1px solid var(--line, #E4E6F0); }
+.bt-table th b { display: block; font-size: 15px; color: var(--ink, #12152B); }
+.bt-table th small { display: block; font-size: 12px; font-weight: 400; color: var(--muted, #62678A); margin-top: 2px; }
+.bt-table td { vertical-align: top; padding: 16px; border-bottom: 1px solid var(--line-soft, #EFF0F6); min-width: 180px; }
+.bt-table tbody tr:nth-child(even) td { background: #FBFBFD; }
+.bt-table tbody tr:hover td { background: #FBEAF2; }
+.bt-table tbody tr:last-child td { border-bottom: 0; }
+td.bt-co, th.bt-co { min-width: 120px; position: sticky; left: 0; z-index: 1; background: inherit; }
+td.bt-co { background: #fff; }
+td.bt-co b { display: block; font-size: 16px; color: var(--ink, #12152B); }
+.bt-tk { display: block; font-size: 12px; color: var(--muted, #62678A); font-family: var(--num, sans-serif); margin: 2px 0 8px; }
+.bt-st { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #EFF0F6; color: var(--body, #474C6B); }
+.bt-st-ok { background: #E3F4EA; color: #1F7A4A; } .bt-st-part { background: #FFF5E0; color: #7A4D00; } .bt-st-err { background: #FDE7EA; color: #A3192A; }
+td.bt-go, th.bt-go { width: 1%; white-space: nowrap; }
+.bt-cell { display: flex; flex-direction: column; gap: 6px; }
+.bt-big { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: var(--ink, #12152B); font-family: var(--num, sans-serif); line-height: 1.15; }
+.bt-upc { color: var(--up, #D42F40); } .bt-downc { color: var(--down, #2F6BEA); }
+.bt-range { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #F3D3E2, #E7B6CC); margin-top: 2px; }
+.bt-range i { position: absolute; top: -3px; width: 4px; height: 14px; margin-left: -2px; border-radius: 2px; background: var(--violet, #B0306E); }
+.bt-rl { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted, #62678A); font-family: var(--num, sans-serif); }
+.bt-cmp { height: 6px; border-radius: 3px; background: #EFF0F6; overflow: hidden; } .bt-cmp i { display: block; height: 100%; background: #C9A3B8; border-radius: 3px; }
+.bt-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.bt-chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #F3F4FA; color: var(--body, #474C6B); white-space: nowrap; font-family: var(--num, sans-serif); }
+.bt-chip.bt-up { background: #FDE7EA; color: var(--up, #D42F40); font-weight: 700; } .bt-chip.bt-down { background: #E6EEFD; color: var(--down, #2F6BEA); font-weight: 700; }
+.bt-sub { font-size: 13px; color: var(--body, #474C6B); line-height: 1.45; }
+.bt-tier { font-size: 11px; color: var(--muted, #62678A); } .bt-est { color: #7A4D00; }
+.bt-none { color: var(--muted, #8F93B3); font-size: 14px; } .bt-none small { display: block; font-size: 12px; margin-top: 2px; }
+
+/* v0.39.22 컨센서스(연구용) 그림 */
+#rdFigs { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; }
+.rfig-cons > .rfig:first-child { grid-column: auto; }
+@media (min-width: 1200px) { .rfig-grid.rfig-cons { grid-template-columns: 1fr; } .rfig-grid.rfig-cons2 { grid-template-columns: 1fr 1fr; } .rfig-cons > .rfig:first-child, .rfig-cons2 > .rfig:first-child { grid-column: auto; } }
+.rfig-yrs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.rfig-yrs b { font-size: 15px; margin-right: 8px; color: var(--ink, #12152B); }
+.rfig-yrs button { font: inherit; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line, #E4E6F0); background: var(--surface, #fff); color: var(--muted, #62678A); cursor: pointer; }
+.rfig-yrs button[aria-selected="true"] { background: var(--violet, #B0306E); border-color: var(--violet, #B0306E); color: #fff; }
+
+/* v0.39.28 컨센서스 그림: 증권사별 목록 풍선 */
+.rfig-tip-list { min-width: 230px; max-height: 360px; overflow: auto; line-height: 1.55; }
+.rfig-tip-list span { display: flex; gap: 8px; justify-content: space-between; font-size: 12.5px; opacity: .78; }
+.rfig-tip-list span b { margin-left: auto; }
+.rfig-tip-list span small { opacity: .7; min-width: 34px; text-align: right; }
+.rfig-tip-list span.on { opacity: 1; font-weight: 800; color: #FFD3E6; }
+.rfig-tip-list span.mid { opacity: 1; margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,.2); }
+
+/* v0.40 「튀는 값」 (중앙값에서 15% 이상 벗어난 증권사 전망) */
+.rfig-out { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: #E8590C; border-radius: 6px; padding: 0 6px; margin-left: 4px; white-space: nowrap; }
+.rfig-tip-list span.out { opacity: .95; }
+.rfig-outs { margin-top: 10px; border: 1px dashed #E8590C; border-radius: 12px; padding: 10px 14px; background: #FFF6F0; font-size: 13px; }
+.rfig-outs summary { cursor: pointer; font-weight: 700; }
+.rfig-outs-rule { margin: 6px 0 2px; color: #7a5a48; font-size: 12px; }
+.rfig-outs-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid #F3D9C8; line-height: 1.6; }
+.rfig-outs-row span { color: #C2410C; font-weight: 700; margin-left: 6px; }
+.rfig-outs-row small { color: #888; margin-left: 6px; }
+.rfig-outs-q { color: #555; font-size: 12px; word-break: break-all; }
+
+/* v0.41 주가 선반영 햇수(EDI) 「한눈에 보기」 상자 */
+.eg { display: flex; flex-direction: column; gap: 8px; }
+.eg-k { margin: 0; font-size: 13px; color: #777; }
+.eg-h { margin: 0 0 6px; font-size: 20px; font-weight: 700; line-height: 1.5; }
+.eg-h b { color: #A6345F; }
+.eg-sub { margin-top: 8px; font-size: 13px; font-weight: 700; color: #555; }
+.eg-bars { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 12px; align-items: center; font-size: 14px; }
+.eg-bars small { color: #888; font-weight: 400; }
+.eg-bars > div { display: flex; align-items: center; gap: 0; }
+.eg-bars i { display: block; height: 18px; }
+.eg-bars i.p { background: #D4537E; border-radius: 4px; }
+.eg-bars i.v { background: #5DCAA5; border-radius: 4px 0 0 4px; }
+.eg-bars i.v2 { background: #E1F5EE; border: 1px dashed #1D9E75; border-left: 0; border-radius: 0 4px 4px 0; }
+.eg-bars b { margin-left: 10px; white-space: nowrap; }
+.eg-scale { width: 100%; max-width: 760px; height: auto; }
+.eg-l { fill: #9FE1CB; } .eg-r { fill: #F4C0D1; } .eg-z { stroke: #555; stroke-width: 1.5; }
+.eg-dot { fill: #085041; } .eg-dot.sub { fill: #1D9E75; }
+.eg-t { font-size: 12px; fill: #555; } .eg-t.b { font-size: 13px; font-weight: 700; fill: #085041; }
+.eg-note { margin: 2px 0 0; font-size: 14px; color: #444; line-height: 1.7; }
+.eg-strip { display: flex; gap: 3px; height: 26px; }
+.eg-seg { border-radius: 4px; min-width: 4px; cursor: help; }
+.eg-seg.up, .eg-leg i.up { background: #F4C0D1; }
+.eg-seg.down, .eg-leg i.down { background: #9FE1CB; }
+.eg-seg.flat, .eg-leg i.flat { background: #E4E2DA; }
+.eg-seg.now, .eg-leg i.now { background: transparent; border: 1.5px dashed #0F6E56; }
+.eg-ends { display: flex; justify-content: space-between; font-size: 12px; color: #888; }
+.eg-leg { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #666; }
+.eg-leg i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }

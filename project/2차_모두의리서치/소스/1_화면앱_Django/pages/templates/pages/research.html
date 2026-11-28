@@ -1,0 +1,68 @@
+{% extends "pages/base.html" %}
+{% comment %}
+근거 리서치: 모두의리서치 엔진(v0.36, API 약속 v1)에 붙은 화면.
+- 데이터는 /api/... 로 엔진에서 받는다 (engine_proxy.py가 엔진에 전달). 임시 데이터 없음
+- 엔진이 준 문장·숫자는 글자를 바꾸지 않고 배치만 한다 (인계 묶음 UI_RULES)
+- 화면 전환은 주소 # 뒤로: #/ 질문 카드, #/run/번호 진행, #/answer/번호 답 카드, #/verify 근거 검증 등
+{% endcomment %}
+{% load static %}
+
+{% block title %}근거 리서치 | 모두의 리서치{% endblock %}
+
+{# 외부 요청 0(인계 체크리스트 E4): CDN 글꼴·아이콘 대신 my-design 디자인 시스템의 Pretendard와 로컬 선 아이콘 #}
+{% block fonts %}
+<link rel="stylesheet" href="{% static 'pages/css/common/fonts-local.css' %}">
+<link rel="stylesheet" href="{% static 'pages/css/common/icons-local.css' %}">
+{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{% static 'pages/css/pages/research.css' %}">
+<link rel="stylesheet" href="{% static 'pages/css/pages/research_figs.css' %}">
+{% endblock %}
+
+{% block body_attrs %} data-page="research" data-title="근거 리서치"{% endblock %}
+
+{% block content %}
+<div class="app" data-ai="closed" data-engine="{{ engine_url }}">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="top" id="top"></header>
+    <main class="content" id="main" tabindex="-1">
+      {# 화면 안 탭: 질문하기 / 근거 검증 / 배우는 길 / 최근 본 답 / 작동 원리 #}
+      {# v0.39.34 메뉴를 하는 일로 3묶음 · 큰 알약 버튼(아이콘+글자, 지금 화면은 색으로 채움) — data-tab·aria-current 동작은 그대로 #}
+      <nav class="rs-tabs" aria-label="근거 리서치 메뉴">
+        <div class="rs-tg"><span class="rs-tgl">리서치 하기</span><div class="rs-tgb">
+          <a href="#/" data-tab="#/" title="회사를 고르고 질문 카드로 근거가 붙은 답 받기"><i class="ti ti-message-chatbot" aria-hidden="true"></i>질문하기</a>
+          <a href="#/batch" data-tab="#/batch" title="같은 질문을 여러 회사에 한 번에 · 엑셀로 받기"><i class="ti ti-columns" aria-hidden="true"></i>여러 회사 한꺼번에</a>
+          <a href="#/watch" data-tab="#/watch" title="관심 회사의 새 공시를 숫자로 확인"><i class="ti ti-file-search" aria-hidden="true"></i>관심회사 공시함</a>
+        </div></div>
+        <div class="rs-tg"><span class="rs-tgl">숫자 보기·기록</span><div class="rs-tgb">
+          <a href="#/consensus" data-tab="#/consensus" title="증권사 전망 분포와 흐름(연구용)"><i class="ti ti-chart-candle" aria-hidden="true"></i>컨센서스(연구용)</a>
+          <a href="#/journal" data-tab="#/journal" title="내 예상을 적고 실제와 채점"><i class="ti ti-target-arrow" aria-hidden="true"></i>가설 일지</a>
+          <a href="#/recent" data-tab="#/recent" title="이 브라우저에서 연 답 다시 열기"><i class="ti ti-refresh" aria-hidden="true"></i>최근 본 답</a>
+        </div></div>
+        <div class="rs-tg"><span class="rs-tgl">확인·배우기</span><div class="rs-tgb">
+          <a href="#/verify" data-tab="#/verify" title="받은 답이 다시 계산해도 같은지 확인"><i class="ti ti-file-check" aria-hidden="true"></i>근거 검증</a>
+          <a href="#/learn" data-tab="#/learn" title="좋은 리서치의 습관 3가지"><i class="ti ti-school" aria-hidden="true"></i>배우는 길</a>
+          <a href="#/how" data-tab="#/how" title="이 앱이 답을 만드는 방법"><i class="ti ti-help-circle" aria-hidden="true"></i>작동 원리</a>
+        </div></div>
+      </nav>
+      <ol class="rs-crumbs" id="crumbs" aria-label="지금 어디쯤"></ol>
+      <div class="rs-view" id="view" aria-live="polite"></div>
+    </main>
+  </div>
+  {# 오른쪽: 근거 서랍. 답 카드의 「근거 ›」를 누르면 그 줄의 값 종류·계산 방법·원문·자료 지문을 보여 준다 #}
+  <aside class="ai" id="ai" data-title="근거 서랍" data-btn="근거 서랍" data-short="근거" data-icon="ti-file-search">
+    <div class="ai-body" id="evidence">
+      <p class="muted">「근거 ›」 선택 시 숫자의 출처 표시</p>
+    </div>
+  </aside>
+  <div class="scrim"></div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'pages/js/pages/research_figs.js' %}"></script>
+<script src="{% static 'pages/js/pages/research.js' %}"></script>
+<script src="{% static 'pages/js/pages/research_ia.js' %}"></script>   {# v0.39.48 새 메뉴일 때만 화면 다듬기 (옛 메뉴면 아무것도 안 함) #}
+{% endblock %}

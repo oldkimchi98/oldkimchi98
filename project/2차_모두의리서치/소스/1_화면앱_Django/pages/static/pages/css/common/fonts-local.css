@@ -1,0 +1,17 @@
+/* 로컬 글꼴(외부 요청 0): my-design 디자인 시스템의 Pretendard 1.3.9 (SIL OFL 1.1, vendor/pretendard/LICENSE-Pretendard.txt)
+   가변 글꼴 하나로 400~800 굵기. 영문·숫자도 Pretendard의 Inter 기반 글자를 씀.
+   base.css 다음에 불러와서 본문 글꼴(body)과 숫자 글꼴(--num)만 바꿔 끼운다 */
+@font-face {
+  font-family: "Pretendard Variable";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../../vendor/pretendard/PretendardVariable.woff2") format("woff2-variations"),
+       url("../../vendor/pretendard/PretendardVariable.woff2") format("woff2");
+}
+
+:root {
+  --font-body: "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --num: var(--font-body);   /* 숫자 폭 맞춤은 .num의 tabular-nums가 그대로 맡음 */
+}
+body { font-family: var(--font-body); }

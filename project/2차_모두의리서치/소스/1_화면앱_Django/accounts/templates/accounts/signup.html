@@ -1,0 +1,50 @@
+{# 회원가입: 아이디와 비밀번호만 받는다. 성공하면 바로 로그인되고 모드 선택으로 간다. #}
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}회원가입 | 모두의 리서치{% endblock %}
+{% block heading %}회원가입{% endblock %}
+
+{% block form %}
+  <form class="auth-form" method="post">
+    {% csrf_token %}  {# 다른 사이트에서 몰래 보낸 요청을 막는 보안 값 #}
+    {# 오류 안내: 폼 검사에서 나온 오류 중 첫 번째만 보여 준다 #}
+    {% if form.errors %}
+      <div class="auth-alert" role="alert"><i class="ti ti-alert-circle" aria-hidden="true"></i><p>{% for errors in form.errors.values %}{% if forloop.first %}{{ errors.0 }}{% endif %}{% endfor %}</p></div>
+    {% endif %}
+    <div class="field">
+      <label for="username">아이디</label>
+      <input id="username" name="username" value="{{ form.username.value|default:'' }}" maxlength="30" aria-describedby="usernameHelp" autocomplete="username" autocapitalize="none" required autofocus>
+      <p class="field-help" id="usernameHelp">30자까지 쓸 수 있습니다.</p>
+    </div>
+    <div class="field">
+      <label for="password1">비밀번호</label>
+      <input id="password1" name="password1" type="password" aria-describedby="passwordHelp" autocomplete="new-password" required>
+      <p class="field-help" id="passwordHelp">8자 이상, 숫자만으로는 만들 수 없습니다.</p>
+    </div>
+    <div class="field">
+      <label for="password2">비밀번호 확인</label>
+      <input id="password2" name="password2" type="password" autocomplete="new-password" required>
+    </div>
+    {# T2·T3 (PM 2026-11-15): 초대 코드(설정에 있을 때만) + 동의 #}
+    {% if invite_required %}
+    <div class="field">
+      <label for="invite_code">초대 코드</label>
+      <input id="invite_code" name="invite_code" value="{{ form.invite_code.value|default:'' }}" maxlength="40" autocomplete="off" required>
+      <p class="field-help">연구용 시연 기간에는 초대받은 분만 가입할 수 있습니다.</p>
+    </div>
+    {% endif %}
+    <div class="field">
+      <div class="field-help" style="background:#F3F4FA;border-radius:10px;padding:12px 14px;line-height:1.6">
+        <b>이용 안내 (연구용 시연판 · 동의문 v1)</b><br>
+        · 연구 목적의 시연 서비스입니다. 투자 권유가 아니며 사거나 팔라는 판단을 드리지 않습니다.<br>
+        · 받는 정보는 아이디와 비밀번호(암호화해 저장)뿐입니다. 이메일·이름·전화번호는 받지 않습니다.<br>
+        · AI 길잡이를 켜고 질문하면 질문 문장이 AI 회사(Anthropic)로 보내져 처리됩니다. 질문에 개인정보를 적지 마세요.<br>
+        · AI 길잡이는 하루 사용량에 한도가 있습니다.<br>
+        · 계정 삭제를 요청하시면 계정과 기록을 함께 지웁니다.
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" name="agree" {% if form.agree.value %}checked{% endif %} required> 위 내용을 읽었고 동의합니다</label>
+    </div>
+    <button class="btn btn-v btn-lg auth-submit">회원가입</button>
+  </form>
+  <p class="auth-switch">이미 계정이 있으신가요? <a href="{% url 'login' %}">로그인</a></p>
+{% endblock %}

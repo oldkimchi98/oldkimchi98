@@ -1,0 +1,62 @@
+{# v0.39.48 새 메뉴 첫 칸 「무엇부터 하지?」(PM 2026-11-19 시안 승인): 궁금한 것 7가지 → 그 일을 하는 화면으로 바로 가는 질문 지도. #}
+{# 데이터·계산 없음. 카드는 그냥 링크라 JS가 꺼져도 동작함. 시안 원본: static/pages/ia-preview.html #home #}
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}무엇부터 하지? | 모두의 리서치{% endblock %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'pages/css/pages/start.css' %}">
+{% endblock %}
+
+{% block body_attrs %} data-page="start" data-title="무엇부터 하지?"{% endblock %}
+
+{% block content %}
+  <div class="app">
+    <aside class="side" id="side"></aside>
+    <div class="main">
+      <header class="top" id="top"></header>
+      <main class="content qm">
+        <section class="qm-hero">
+          <div class="qm-wave" aria-hidden="true">👋</div>
+          <div><h2>무엇이 궁금하세요?</h2>
+            <p>궁금한 것을 하나 고르면 그 일을 하는 곳으로 바로 가요. 처음이라면 <b>1번 🌱 아직 잘 몰라요</b>부터 시작해 보세요.</p></div>
+        </section>
+
+        <div class="qm-cards">
+          <a class="qm-card c-g" href="{% url 'pages:learn' %}" aria-label="1번 아직 잘 몰라요">
+            <span class="num" aria-hidden="true">1</span><span class="emo" aria-hidden="true">🌱</span>
+            <span class="txt"><b>아직 잘 몰라요</b><small>ETF·용어부터 차근차근</small><em>배우기 · 기초 학습</em></span>
+            <span class="can"><i>기초 학습 7단계</i><i>용어 사전</i><i>작동 원리</i></span><span class="go" aria-hidden="true">→</span></a>
+          <a class="qm-card c-b" href="{% url 'pages:home_beginner' %}" aria-label="2번 오늘 시장이 궁금해요">
+            <span class="num" aria-hidden="true">2</span><span class="emo" aria-hidden="true">📈</span>
+            <span class="txt"><b>오늘 시장이 궁금해요</b><small>오늘 시장과 내 학습 진도</small><em>오늘의 시장·학습 진도</em></span>
+            <span class="can"><i>시장 한눈에</i><i>학습 로드맵</i></span><span class="go" aria-hidden="true">→</span></a>
+          <a class="qm-card c-p" href="{% url 'pages:research' %}#/" aria-label="3번 이 회사 숫자가 궁금해요">
+            <span class="num" aria-hidden="true">3</span><span class="emo" aria-hidden="true">🏢</span>
+            <span class="txt"><b>이 회사 숫자가 궁금해요</b><small>질문 하나로 답과 근거</small><em>회사 찾아보기 · 질문하기</em></span>
+            <span class="can"><i>230개 회사</i><i>6가지 관점</i><i>근거 확인서</i></span><span class="go" aria-hidden="true">→</span></a>
+          <a class="qm-card c-b" href="{% url 'pages:research' %}#/consensus" aria-label="4번 증권사들은 어떻게 보나요?">
+            <span class="num" aria-hidden="true">4</span><span class="emo" aria-hidden="true">📊</span>
+            <span class="txt"><b>증권사들은 어떻게 보나요?</b><small>전망 모아 보기·누가 잘 맞혔나</small><em>증권사 추정 · 컨센서스</em></span>
+            <span class="can"><i>전망 범위·중앙값</i><i>증권사 채점</i></span><span class="go" aria-hidden="true">→</span></a>
+          <a class="qm-card c-o" href="{% url 'pages:research' %}#/journal" aria-label="5번 내 예상이 맞았는지 보고 싶어요">
+            <span class="num" aria-hidden="true">5</span><span class="emo" aria-hidden="true">🎯</span>
+            <span class="txt"><b>내 예상이 맞았는지 보고 싶어요</b><small>적어 두면 공시 뒤 자동 채점</small><em>내 기록·알림 · 내 예상 채점</em></span>
+            <span class="can"><i>내 예상 적기</i><i>자동 채점</i></span><span class="go" aria-hidden="true">→</span></a>
+          <a class="qm-card c-o" href="{% url 'pages:research' %}#/watch" aria-label="6번 무슨 일이 생기면 알려 주세요">
+            <span class="num" aria-hidden="true">6</span><span class="emo" aria-hidden="true">🔔</span>
+            <span class="txt"><b>무슨 일이 생기면 알려 주세요</b><small>관심 회사 새 공시·주가 변화</small><em>내 기록·알림 · 관심회사 새 소식</em></span>
+            <span class="can"><i>새 공시 자동 확인</i><i>주가 급변 감지</i></span><span class="go" aria-hidden="true">→</span></a>
+          <a class="qm-card c-p" href="{% url 'pages:expert_mode' %}" aria-label="7번 단계를 직접 짜서 깊이 보고 싶어요">
+            <span class="num" aria-hidden="true">7</span><span class="emo" aria-hidden="true">🛠️</span>
+            <span class="txt"><b>단계를 직접 짜서 깊이 보고 싶어요</b><small>전문가 모드로 직접 짜고 실행</small><em>전문가 모드</em></span>
+            <span class="can"><i>단계 직접 짜기</i><i>인쇄·PDF</i></span><span class="go" aria-hidden="true">→</span></a>
+        </div>
+
+        <p class="qm-foot">🔒 모든 숫자에는 공시 원문 근거가 붙고, 누구나 다시 계산해 확인할 수 있어요 · AI가 숫자를 지어내지 않아요</p>
+      </main>
+    </div>
+    <div class="scrim"></div>
+  </div>
+{% endblock %}

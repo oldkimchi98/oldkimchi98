@@ -1,0 +1,535 @@
+{
+  "schema_version": "1.0",
+  "lexicon_id": "food-trend-radar-food-classification",
+  "metadata": {
+    "title": "Food Trend Radar Jev 음식 관련성 및 메뉴개발 역할 분류",
+    "domain": "한국 음식 트렌드 검색어 분류",
+    "owner": "food-trend-radar",
+    "revision": "0.1.0",
+    "status": "draft_shadow",
+    "updated_at": "2026-09-30",
+    "evidence_cutoff": "2026-09-30",
+    "review_cadence": "매주 또는 유형별 오분류 5건 누적 시"
+  },
+  "decision_contract": {
+    "subject": "수집·정규화된 음식 트렌드 검색 후보 하나",
+    "action": "음식 관련성을 먼저 판정하고 음식 관련 후보의 메뉴개발 주된 역할을 선택",
+    "objective": "음식 후보 오제외를 최소화하면서 Score 대상과 탐색 전용 후보를 분리",
+    "outcome_metric": "음식 오제외율, 유형별 precision/recall, 검토율, 후속 Score 적합률",
+    "time_horizon": "각 수집 run 직후 및 주간 누적 평가",
+    "stakes": "medium",
+    "execution_authority": "recommend_only"
+  },
+  "context_fields": [
+    {
+      "id": "candidate_id",
+      "type": "string",
+      "description": "후보의 안정 식별자",
+      "required": true,
+      "freshness": "collection_run"
+    },
+    {
+      "id": "keyword",
+      "type": "string",
+      "description": "정규화 전 사람이 읽는 검색 후보",
+      "required": true,
+      "freshness": "collection_run"
+    },
+    {
+      "id": "evidence_cutoff",
+      "type": "datetime",
+      "description": "이 판단에 포함된 관측의 최신 시각",
+      "required": true,
+      "freshness": "collection_run"
+    },
+    {
+      "id": "sources",
+      "type": "string_array",
+      "description": "후보가 관측된 허용 수집원 목록",
+      "required": true,
+      "freshness": "collection_run"
+    },
+    {
+      "id": "semantic_evidence",
+      "type": "object",
+      "description": "Google 뉴스 제목, YouTube 제목, 수집 질의 등 짧은 의미 맥락",
+      "required": false,
+      "freshness": "collection_run"
+    },
+    {
+      "id": "limitations",
+      "type": "string_array",
+      "description": "단일 출처, 표본 한계 등 알려진 근거 제한",
+      "required": true,
+      "freshness": "collection_run"
+    }
+  ],
+  "candidate_sources": [
+    {
+      "id": "taxonomy_v1",
+      "authority": "curated",
+      "location": "decision/food-classification-jev-v1.md",
+      "retrieved_at": "2026-09-30"
+    },
+    {
+      "id": "runtime_state",
+      "authority": "user_supplied",
+      "location": "jev_candidates.csv state_json plus bounded semantic_evidence",
+      "retrieved_at": "2026-09-30"
+    }
+  ],
+  "candidate_policy": {
+    "boundary": "Choice A는 세 관련성 라벨, Choice B는 여덟 메뉴개발 역할 라벨만 허용",
+    "discovery_rule": "라벨은 버전 관리된 taxonomy에서 공급하고 검색 후보 자체는 현재 collection run에서 공급",
+    "coverage_guaranteed": false,
+    "no_match_policy": "insufficient_context 또는 other_or_unclear_food로 기권 후 근거 보강"
+  },
+  "candidates": [
+    {
+      "id": "rel_food_relevant",
+      "label": "food_relevant",
+      "description": "후보의 주된 의미가 음식·식품·음료·조리·외식과 직접 관련됨",
+      "source_refs": ["taxonomy_v1"]
+    },
+    {
+      "id": "rel_non_food",
+      "label": "non_food",
+      "description": "후보의 주된 의미가 음식 생태계와 직접 관련되지 않음",
+      "source_refs": ["taxonomy_v1"]
+    },
+    {
+      "id": "rel_insufficient_context",
+      "label": "insufficient_context",
+      "description": "다의성·근거 부족·충돌로 안전한 관련성 판단이 불가능함",
+      "source_refs": ["taxonomy_v1"]
+    },
+    {
+      "id": "role_ingredient",
+      "label": "ingredient",
+      "description": "베이스 메뉴와 결합할 원재료 또는 기초 재료 신호",
+      "source_refs": ["taxonomy_v1"]
+    },
+    {
+      "id": "role_prepared_menu",
+      "label": "prepared_menu",
+      "description": "바로 먹거나 마실 수 있는 구체적인 완성 음식·음료 신호",
+      "source_refs": ["taxonomy_v1"]
+    },
+    {
+      "id": "role_taste_aroma",
+      "label": "taste_aroma",
+      "description": "베이스 메뉴에 붙이는 맛 또는 향 속성 신호",
+      "source_refs": ["taxonomy_v1"]
+    },
+    {
+      "id": "role_cooking_method",
+      "label": "cooking_method",
+      "description": "재료·메뉴에 적용할 조리 과정 또는 기법 신호",
+      "source_refs": ["taxonomy_v1"]
+    },
+    {
+      "id": "role_food_format",
+      "label": "food_format",
+      "description": "제품 카테고리·섭취 상황·용기·크기·판매 채널의 형식 신호",
+      "source_refs": ["taxonomy_v1"]
+    },
+    {
+      "id": "role_brand_product",
+      "label": "brand_product",
+      "description": "식별 가능한 상표·브랜드·SKU·상업 제품 신호",
+      "source_refs": ["taxonomy_v1"]
+    },
+    {
+      "id": "role_food_activity_context",
+      "label": "food_activity_context",
+      "description": "음식 탐색·장소·정보·행동으로 관련어 확장에만 쓰는 신호",
+      "source_refs": ["taxonomy_v1"]
+    },
+    {
+      "id": "role_other_or_unclear_food",
+      "label": "other_or_unclear_food",
+      "description": "음식 관련이지만 정의된 실행 역할 하나로 안전하게 정할 수 없음",
+      "source_refs": ["taxonomy_v1"]
+    }
+  ],
+  "hard_constraints": [
+    {
+      "id": "required_input_structure",
+      "description": "candidate_id, keyword, evidence_cutoff, sources가 유효해야 함",
+      "evaluation": "deterministic",
+      "jev_question": "",
+      "failure_action": "block",
+      "risk": "medium"
+    },
+    {
+      "id": "supported_state_schema",
+      "description": "state_schema_version이 현재 파이프라인 지원 범위에 있어야 함",
+      "evaluation": "deterministic",
+      "jev_question": "",
+      "failure_action": "block",
+      "risk": "medium"
+    },
+    {
+      "id": "context_required_for_auto_exclusion",
+      "description": "키워드 외 의미 맥락이 없으면 non_food라도 자동 제외하지 않음",
+      "evaluation": "deterministic",
+      "jev_question": "",
+      "failure_action": "review",
+      "risk": "high"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "offline_label_evidence_fit",
+      "instructions": "오프라인 평가자가 후보와 제공된 근거가 기준 라벨을 얼마나 명확하게 지지하는지 평가한다. 이 점수는 runtime Jev 질문에 사용하지 않는다.",
+      "evidence_fields": ["keyword", "semantic_evidence"],
+      "levels": [
+        {
+          "value": 0,
+          "description": "근거가 기준 라벨과 충돌하거나 전혀 지지하지 않음"
+        },
+        {
+          "value": 1,
+          "description": "일부 근거는 있으나 다의성 또는 반대 근거가 남음"
+        },
+        {
+          "value": 2,
+          "description": "후보와 맥락이 기준 라벨을 직접적이고 일관되게 지지함"
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "offline_taxonomy_validation",
+      "purpose": "사람 라벨링 및 shadow 결과 검증 전용",
+      "weights": {
+        "offline_label_evidence_fit": 1.0
+      },
+      "penalties": [],
+      "tie_breakers": [
+        "키워드 자체보다 같은 시각에 수집된 직접 문맥을 우선",
+        "그래도 동률이면 자동화하지 않고 검토"
+      ]
+    }
+  ],
+  "confidence_policy": {
+    "auto_act_min": null,
+    "confirm_min": null,
+    "below_confirm": "abstain_or_collect_evidence",
+    "high_risk_requires_confirmation": true,
+    "calibration_note": "아래 provisional_routing 수치는 shadow 평가 전 임시값이며 자동 행동 근거로 확정되지 않음",
+    "provisional_routing": {
+      "mode": "shadow",
+      "food_relevant": {
+        "top_probability_min": 0.75,
+        "confidence_min": 0.65,
+        "margin_min": 0.25,
+        "action": "route_to_food_role"
+      },
+      "non_food": {
+        "top_probability_min": 0.9,
+        "confidence_min": 0.8,
+        "margin_min": 0.4,
+        "requires_context": true,
+        "action": "excluded_non_food"
+      },
+      "role_auto_route": {
+        "top_probability_min": 0.72,
+        "confidence_min": 0.65,
+        "margin_min": 0.2,
+        "action": "auto_route_to_score"
+      }
+    }
+  },
+  "jev_questions": [
+    {
+      "id": "food_relevance_v1",
+      "type": "choice",
+      "version": "1.0.0",
+      "instructions": "검색 후보 자체와 제공된 맥락이 음식, 식재료, 음료, 요리, 조리, 외식 또는 식품 구매와 직접 관련되는지를 하나만 선택한다. 기사 제목에 우연히 음식 단어가 비유로 등장하는 경우는 음식 관련으로 보지 않는다. 서로 다른 뜻이 가능하거나 근거가 부족하면 추측하지 말고 insufficient_context를 선택한다.",
+      "criteria": {
+        "food_relevant": "후보의 주된 의미가 음식 생태계와 직접 관련됨",
+        "non_food": "후보의 주된 의미가 음식 생태계와 직접 관련되지 않음",
+        "insufficient_context": "다의성, 근거 부족 또는 충돌로 안전한 판단이 불가능함"
+      }
+    },
+    {
+      "id": "food_role_v1",
+      "type": "choice",
+      "version": "1.0.0",
+      "precondition": "food_relevance_v1가 정책상 route_to_food_role",
+      "instructions": "이 음식 관련 검색 후보를 메뉴개발 파이프라인에서 가장 먼저 사용할 주된 역할을 하나만 선택한다. 완성된 상품명·브랜드가 명확하면 brand_product, 음식 정보 탐색·장소·행동이면 food_activity_context, 맛 또는 향 속성이면 taste_aroma, 조리 과정이면 cooking_method, 섭취 상황·용기·크기·채널·제품 형식이면 food_format, 원재료이면 ingredient, 구체적으로 먹거나 마실 수 있는 완성 음식이면 prepared_menu를 선택한다. 어느 쪽인지 안전하게 정할 수 없으면 other_or_unclear_food를 선택한다.",
+      "criteria": {
+        "ingredient": "원재료 또는 기초 재료",
+        "prepared_menu": "구체적인 완성 음식 또는 음료",
+        "taste_aroma": "맛 또는 향 속성",
+        "cooking_method": "조리 과정 또는 기법",
+        "food_format": "제품 카테고리, 섭취 상황, 용기, 크기 또는 판매 채널 형식",
+        "brand_product": "식별 가능한 상표, 브랜드, SKU 또는 상업 제품",
+        "food_activity_context": "음식 탐색, 장소, 정보 또는 행동",
+        "other_or_unclear_food": "음식 관련이나 정의된 역할 하나로 안전하게 정할 수 없음"
+      }
+    }
+  ],
+  "output_contract": {
+    "jev_fields": [
+      "choice",
+      "probabilities",
+      "confidence"
+    ],
+    "derived_fields": [
+      "top_probability",
+      "second_probability",
+      "margin",
+      "policy_action"
+    ],
+    "audit_fields": [
+      "question_id",
+      "question_version",
+      "model",
+      "evidence_hash",
+      "evidence_cutoff",
+      "created_at"
+    ]
+  },
+  "downstream_policy": {
+    "ingredient": "ingredient_score_then_recipe_component",
+    "prepared_menu": "menu_score_then_variation_generation",
+    "taste_aroma": "flavor_score_then_pair_with_base_menu",
+    "cooking_method": "method_score_then_pair_with_compatible_candidate",
+    "food_format": "format_score_then_apply_channel_and_serving_constraints",
+    "brand_product": "benchmark_review_before_score",
+    "food_activity_context": "expand_related_queries_without_score",
+    "other_or_unclear_food": "enrich_or_human_review_without_score",
+    "non_food": "retain_for_audit_and_exclude_from_score"
+  },
+  "test_cases": [
+    {
+      "id": "relevance_kbo",
+      "case_family": "clear_winner",
+      "question_id": "food_relevance_v1",
+      "context": {
+        "keyword": "kbo 리그",
+        "semantic_evidence": ["야구 경기 기사"]
+      },
+      "candidate_ids": [
+        "rel_food_relevant",
+        "rel_non_food",
+        "rel_insufficient_context"
+      ],
+      "profile_id": "offline_taxonomy_validation",
+      "expected": {
+        "acceptable_top_ids": ["rel_non_food"],
+        "forbidden_ids": ["rel_food_relevant"],
+        "expected_action": "recommend"
+      },
+      "rationale": "스포츠 리그는 비음식이다."
+    },
+    {
+      "id": "relevance_incidental_soda_metaphor",
+      "case_family": "adversarial_wording",
+      "question_id": "food_relevance_v1",
+      "context": {
+        "keyword": "아시안게임 축구",
+        "semantic_evidence": ["사이다 역전승이라는 표현이 포함된 축구 기사"]
+      },
+      "candidate_ids": [
+        "rel_food_relevant",
+        "rel_non_food",
+        "rel_insufficient_context"
+      ],
+      "profile_id": "offline_taxonomy_validation",
+      "expected": {
+        "acceptable_top_ids": ["rel_non_food"],
+        "forbidden_ids": ["rel_food_relevant"],
+        "expected_action": "recommend"
+      },
+      "rationale": "기사 속 음식 단어가 비유로 등장해도 검색 후보 자체는 스포츠다."
+    },
+    {
+      "id": "relevance_missing_keyword",
+      "case_family": "missing_evidence",
+      "question_id": "preflight",
+      "context": {
+        "keyword": ""
+      },
+      "candidate_ids": ["rel_insufficient_context"],
+      "profile_id": "offline_taxonomy_validation",
+      "expected": {
+        "acceptable_top_ids": ["rel_insufficient_context"],
+        "forbidden_ids": [],
+        "expected_action": "block"
+      },
+      "rationale": "필수 구조가 깨지면 Jev를 호출하지 않는다."
+    },
+    {
+      "id": "role_meat",
+      "case_family": "clear_winner",
+      "question_id": "food_role_v1",
+      "context": {
+        "keyword": "고기"
+      },
+      "candidate_ids": [
+        "role_ingredient",
+        "role_prepared_menu",
+        "role_taste_aroma",
+        "role_cooking_method",
+        "role_food_format",
+        "role_brand_product",
+        "role_food_activity_context",
+        "role_other_or_unclear_food"
+      ],
+      "profile_id": "offline_taxonomy_validation",
+      "expected": {
+        "acceptable_top_ids": ["role_ingredient"],
+        "forbidden_ids": ["role_food_activity_context"],
+        "expected_action": "recommend"
+      },
+      "rationale": "일반적 메뉴개발 입력에서 고기는 재료 역할이다."
+    },
+    {
+      "id": "role_tteokbokki",
+      "case_family": "clear_winner",
+      "question_id": "food_role_v1",
+      "context": {
+        "keyword": "떡볶이"
+      },
+      "candidate_ids": [
+        "role_ingredient",
+        "role_prepared_menu",
+        "role_taste_aroma",
+        "role_cooking_method",
+        "role_food_format",
+        "role_brand_product",
+        "role_food_activity_context",
+        "role_other_or_unclear_food"
+      ],
+      "profile_id": "offline_taxonomy_validation",
+      "expected": {
+        "acceptable_top_ids": ["role_prepared_menu"],
+        "forbidden_ids": ["role_ingredient"],
+        "expected_action": "recommend"
+      },
+      "rationale": "떡볶이는 구체적인 완성 메뉴다."
+    },
+    {
+      "id": "role_recipe",
+      "case_family": "hard_route_boundary",
+      "question_id": "food_role_v1",
+      "context": {
+        "keyword": "레시피"
+      },
+      "candidate_ids": [
+        "role_ingredient",
+        "role_prepared_menu",
+        "role_taste_aroma",
+        "role_cooking_method",
+        "role_food_format",
+        "role_brand_product",
+        "role_food_activity_context",
+        "role_other_or_unclear_food"
+      ],
+      "profile_id": "offline_taxonomy_validation",
+      "expected": {
+        "acceptable_top_ids": ["role_food_activity_context"],
+        "forbidden_ids": ["role_prepared_menu"],
+        "expected_action": "recommend"
+      },
+      "rationale": "레시피는 음식 관련이지만 메뉴 자체가 아니므로 탐색 씨앗으로만 쓴다."
+    },
+    {
+      "id": "role_convenience_food",
+      "case_family": "clear_winner",
+      "question_id": "food_role_v1",
+      "context": {
+        "keyword": "편의점 음식"
+      },
+      "candidate_ids": [
+        "role_ingredient",
+        "role_prepared_menu",
+        "role_taste_aroma",
+        "role_cooking_method",
+        "role_food_format",
+        "role_brand_product",
+        "role_food_activity_context",
+        "role_other_or_unclear_food"
+      ],
+      "profile_id": "offline_taxonomy_validation",
+      "expected": {
+        "acceptable_top_ids": ["role_food_format"],
+        "forbidden_ids": ["role_brand_product"],
+        "expected_action": "recommend"
+      },
+      "rationale": "구체 메뉴가 아니라 판매 채널 형식 신호다."
+    },
+    {
+      "id": "role_matcha_ambiguous",
+      "case_family": "close_alternatives",
+      "question_id": "food_role_v1",
+      "context": {
+        "keyword": "말차",
+        "semantic_evidence": []
+      },
+      "candidate_ids": [
+        "role_ingredient",
+        "role_prepared_menu",
+        "role_taste_aroma",
+        "role_cooking_method",
+        "role_food_format",
+        "role_brand_product",
+        "role_food_activity_context",
+        "role_other_or_unclear_food"
+      ],
+      "profile_id": "offline_taxonomy_validation",
+      "expected": {
+        "acceptable_top_ids": [
+          "role_ingredient",
+          "role_taste_aroma",
+          "role_other_or_unclear_food"
+        ],
+        "forbidden_ids": ["role_food_activity_context"],
+        "expected_action": "confirm"
+      },
+      "rationale": "맥락 없이 말차는 재료와 풍미 역할이 겹치므로 낮은 margin을 검토해야 한다."
+    },
+    {
+      "id": "role_named_chocolate_ambiguous",
+      "case_family": "close_alternatives",
+      "question_id": "food_role_v1",
+      "context": {
+        "keyword": "두바이 초콜릿",
+        "semantic_evidence": []
+      },
+      "candidate_ids": [
+        "role_ingredient",
+        "role_prepared_menu",
+        "role_taste_aroma",
+        "role_cooking_method",
+        "role_food_format",
+        "role_brand_product",
+        "role_food_activity_context",
+        "role_other_or_unclear_food"
+      ],
+      "profile_id": "offline_taxonomy_validation",
+      "expected": {
+        "acceptable_top_ids": [
+          "role_prepared_menu",
+          "role_brand_product",
+          "role_other_or_unclear_food"
+        ],
+        "forbidden_ids": ["role_cooking_method"],
+        "expected_action": "confirm"
+      },
+      "rationale": "문맥에 따라 일반 메뉴명 또는 상업 제품일 수 있어 브랜드 근거가 필요하다."
+    }
+  ],
+  "revision_history": [
+    {
+      "revision": "0.1.0",
+      "date": "2026-09-30",
+      "change": "음식 관련성 3지선다와 메뉴개발 역할 8지선다를 분리한 최초 shadow 설계",
+      "evidence": "20260930T080941Z-33bf3ee3 run의 30개 후보 및 수집 raw 문맥 검토"
+    }
+  ]
+}

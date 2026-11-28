@@ -1,0 +1,51 @@
+{# AI에게 질문: 질문을 보내면 (임시) 답변과 근거 문서를 보여 준다. 실제 서비스에서는 RAG 검색 + LLM 응답이 들어올 자리다. #}
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}AI에게 질문 | 모두의 리서치{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{% static 'pages/css/pages/chat.css' %}">
+{% endblock %}
+
+{% block body_attrs %} data-page="chat" data-title="AI에게 질문"{% endblock %}
+
+{% block content %}
+<div class="app" data-ai="closed">  <!-- 답변 근거 패널은 닫힌 채 시작, 상단 '답변 근거' 버튼으로 엶 -->
+  <aside class="side" id="side"></aside>   {# 왼쪽 메뉴: layout.js가 채운다 #}
+  <div class="main">
+    <header class="top" id="top"></header>   {# 상단바: 화면 제목·메뉴 버튼 (layout.js) #}
+    <main class="content">   {# 화면 본문 #}
+      <div class="chat">
+        <div class="thread" id="thread" aria-live="polite">
+          <!-- 대화가 없을 때 보이는 안내 -->
+          <div class="start" id="start">
+            <h2>종목·용어 질문</h2>
+            <p class="muted">아래 예시를 누르거나 직접 입력해 보세요.</p>
+            <div class="ex" id="examples"></div>
+          </div>
+        </div>
+        {# 질문 입력칸: 보내면 chat.js가 (임시) 답변을 그린다 #}
+        <form class="inp" id="askForm">
+          <input id="askInput" placeholder="예: ETF 총보수가 뭐야?" aria-label="질문 입력" autocomplete="off">
+          <button class="btn btn-v" aria-label="질문 보내기"><i class="ti ti-arrow-up" aria-hidden="true"></i></button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <!-- 오른쪽: 마지막 답변의 근거 문서 (RAG 검색 결과를 투명하게 보여 주는 자리) -->
+  <aside class="ai" id="ai" data-title="답변 근거" data-btn="답변 근거" data-fixed data-short="근거">
+    <div class="ai-body">
+      <div id="sources">
+        <p class="muted">질문을 보내면 AI가 참고한 문서가 여기에 나옵니다.</p>
+      </div>
+      <p class="muted" style="font-size:12px">숫자는 질문과 문서의 유사도(0~1)입니다. <span class="temp">임시</span></p>
+    </div>
+  </aside>
+  <div class="scrim"></div>   {# 휴대폰에서 메뉴·패널을 열면 뒤를 어둡게 덮는 막 #}
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'pages/js/pages/chat.js' %}"></script>
+{% endblock %}

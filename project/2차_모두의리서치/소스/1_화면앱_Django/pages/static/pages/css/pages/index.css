@@ -1,0 +1,869 @@
+/* 랜딩(첫 화면) 화면 전용 스타일 */
+
+/* 히어로: 어두운 바탕 + 큰 제목 + 오른쪽 오늘의 시장 */
+.hero {
+  background: var(--navy);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  /* 첫 화면 떠오르기 효과만 더 천천히: 덩어리 하나 1.1초 → 2.5초, 덩어리 사이 0.18초 → 0.3초
+     (제목 → 소개 → 버튼 → 시장 카드 순서로 하나씩 오르는 게 보이게. 전체는 약 3.4초에 끝남)
+     변수를 여기서만 덮어써서 결과 화면 등 다른 곳의 속도는 그대로 (기본값은 common/base.css) */
+  --motion-reveal: 2500ms;
+  --reveal-gap: 300ms;
+}
+
+.hero .plain-top .link {
+  color: #C9CCE6;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* 로그인한 아이디: 아주 긴 아이디도 머리글을 밀어내지 않게 말줄임 */
+.user-name {
+  max-width: 14em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #8E93B8;   /* v0.39.49: 메뉴(밝은 글자)와 구별되게 흐리게 · 사람 표시 + 옅은 테두리 */
+  font-weight: 500;
+  font-size: 13.5px;
+  padding: 4px 10px;
+  border: 1px solid #2E3466;
+  border-radius: 999px;
+}
+
+/* 상단 링크(PC): 마우스를 올린 링크 아래로 밑줄 하나가 미끄러져 이동하고, 링크 폭에 맞게 늘어남
+   밑줄은 폭 100px짜리를 scaleX로 늘림 (width를 움직이면 매 프레임 배치를 다시 계산해 버벅임). layout.js의 addGlide */
+.hero .plain-top .right {
+  position: relative;
+}
+
+.link-line {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: 0 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--motion-glide) var(--ease-out), opacity var(--motion-color) ease;
+}
+
+.link-line.show {
+  opacity: 1;
+}
+
+.hero-in {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 72px 48px 96px;
+  max-width: 1340px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 62px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.hero h1 + p {   /* 제목 아래 소개 문장 (시장 카드 안 문장에는 적용 안 됨) */
+  font-size: 18px;
+  color: #B7BBDB;
+  margin-top: 20px;
+  max-width: 34em;   /* 문장 하나가 한 줄에 들어가는 폭 (글자 크기 기준이라 크기가 바뀌어도 비율 유지) */
+  text-wrap: balance; /* 휴대폰처럼 한 줄에 안 들어갈 때는 두 줄 길이를 고르게 */
+}
+
+.hero .cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;               /* PC 마우스에서는 아래 미디어 쿼리가 16px로 넓힘 (마그네틱 버튼 간격 확보) */
+  margin-top: 32px;
+}
+
+/* 상단 로그인: 어두운 바탕에서 또렷한 흰색 판 (시작하기는 대표색 베리, 남색 바탕 대비 3.0:1) */
+.btn-white {
+  background: #fff;
+  color: var(--navy);
+  border-color: #fff;
+}
+
+.btn-white:hover {
+  background: #FBEAF2;
+  border-color: #FBEAF2;
+}
+
+/* 학습 둘러보기: 어두운 바탕에서 잘 보이는 옅은 베리 판. 대표색인 시작하기(.btn-v)와 같은 계열 */
+.btn-soft {
+  background: #FBEAF2;
+  color: #8E2257;
+  border-color: #FBEAF2;
+}
+
+.btn-soft:hover {
+  background: #F6D3E4;
+  border-color: #F6D3E4;
+}
+
+.hero svg.bg {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 60%;
+  opacity: .55;
+}
+
+/* 오늘의 시장 카드: 히어로의 어두운 바탕 위에 한 단계 밝은 남색 판
+   - 순서: [제목·임시·기준 시각] → [지수 탭] → [이름·숫자·등락] → [흐름 차트] → [한 줄 설명]
+   - 어두운 바탕용 색: 선·점은 밝은 베리(#F08DBB), 등락은 밝은 빨강·파랑(대비 4.5:1 이상) */
+.market {
+  --mk-line: #2A3168;
+  --mk-soft: #8C92BF;
+  --mk-violet: #F08DBB;
+  background: #171D48;      /* 불투명: 뒤 배경 장식선이 차트와 겹쳐 보이지 않게 */
+  border: 1px solid var(--mk-line);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.market :focus-visible {   /* 어두운 바탕에서도 잘 보이는 초점 표시 */
+  outline-color: var(--mk-violet);
+}
+
+.mk-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mk-head h2 {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.market .temp {             /* 임시 표시: 어두운 바탕에서는 테두리형 앰버 */
+  background: transparent;
+  color: var(--amber);
+  border: 1px solid rgba(245, 181, 68, .45);
+}
+
+.mk-time {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  color: var(--mk-soft);
+}
+
+/* 지수 탭: 고른 탭만 밝은 보라 바탕 (aria-pressed로 상태 표시) */
+.mk-tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 16px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(14, 19, 48, .6);
+}
+
+.mk-tabs button {
+  flex: 1;
+  min-height: 36px;
+  border-radius: 9px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #B7BBDB;
+}
+
+.mk-tabs button:hover {
+  color: #fff;
+}
+
+.mk-tabs button[aria-pressed="true"] {
+  background: rgba(240, 141, 187, .2);
+  color: #fff;
+}
+
+/* 이름 / 큰 숫자 / 등락: 숫자 아래끝을 맞춰 한 줄로 읽힘 */
+.mk-quote {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-top: 20px;
+}
+
+.mk-name {
+  grid-column: 1 / -1;
+  font-size: var(--fs-sm);
+  color: var(--mk-soft);
+}
+
+.mk-quote strong {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.mk-change {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  padding-bottom: 6px;
+}
+
+.market .up {
+  color: #FF7A86;
+}
+
+.market .down {
+  color: #8FB0FF;
+}
+
+/* 흐름 차트: 마우스·손가락·방향키로 고른 날짜의 값을 말풍선으로 표시
+   - 마우스 모양은 +가 아닌 기본 화살표: 위치는 세로 안내선·점이 대신 알려 줌 */
+.mk-chart {
+  margin-top: 12px;
+}
+
+.mk-plot {
+  position: relative;       /* 점·말풍선의 기준 */
+}
+
+.mk-chart svg {
+  display: block;
+  width: 100%;
+  height: 150px;
+  cursor: default;
+  touch-action: pan-y;      /* 휴대폰: 세로 스크롤은 그대로, 가로 움직임만 값 읽기 */
+  border-radius: 8px;
+}
+
+/* 휴대폰에서 차트를 눌러도 초점 테두리(브라우저 기본 노란 상자)가 생기지 않게. 키보드 초점은 아래 규칙으로 그대로 표시 */
+.mk-chart svg {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mk-chart svg:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.mk-chart svg:focus-visible {
+  outline: 2px solid var(--mk-violet);
+  outline-offset: 4px;
+}
+
+.mk-grid {
+  stroke: rgba(255, 255, 255, .06);
+  vector-effect: non-scaling-stroke;
+}
+
+.mk-line {
+  fill: none;
+  stroke: var(--mk-violet);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* 안내선: 세로는 날짜 위치(실선, 은은하게), 가로는 그 값의 높이(점선, 더 옅게) */
+.mk-cursor {
+  stroke: rgba(250, 214, 230, .55);
+  vector-effect: non-scaling-stroke;
+}
+
+.mk-level {
+  stroke: rgba(250, 214, 230, .3);
+  stroke-dasharray: 2 4;
+  vector-effect: non-scaling-stroke;
+}
+
+/* 고른 날짜의 점: 카드 바탕색 테두리로 선에서 한 겹 떠 보이게 */
+.mk-point {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--mk-violet);
+  box-shadow: 0 0 0 2px #171D48, 0 0 0 7px rgba(240, 141, 187, .18);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 말풍선: 날짜(작게) → 종가(크게) → 전일 대비(등락색). 값이 주인공 */
+.mk-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 2px;
+  min-width: 132px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(11, 15, 40, .94);
+  border: 1px solid #3A4280;
+  box-shadow: 0 8px 24px rgba(4, 6, 20, .45);
+  opacity: 0;
+  pointer-events: none;     /* 말풍선이 마우스를 가로막지 않게 */
+  white-space: nowrap;
+}
+
+.mk-point.on,
+.mk-tip.on {
+  opacity: 1;
+}
+
+.mk-tip-date {
+  font-size: var(--fs-xs);
+  color: var(--mk-soft);
+}
+
+.mk-tip strong {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.mk-tip-change {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: var(--fs-xs);
+  color: var(--mk-soft);
+}
+
+.mk-tip-change b {
+  font-weight: 600;
+}
+
+.mk-tip-change b:empty {
+  display: none;
+}
+
+.market .flat {
+  color: #C9CCE6;
+}
+
+@media (prefers-reduced-motion: no-preference) {   /* 말풍선은 다음 날짜로 부드럽게 따라감 */
+  .mk-tip { transition: opacity .12s ease-out, transform .12s ease-out; }
+  .mk-point { transition: opacity .12s ease-out; }
+}
+
+/* 차트 아래: 왼쪽·오른쪽 끝 날짜, 그 아래 사용 안내 */
+.mk-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: var(--fs-xs);
+  color: var(--mk-soft);
+}
+
+.mk-sr {                    /* 화면에는 안 보이고 화면 낭독기만 읽는 값 안내 */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 한 줄 설명: 위 선으로 차트와 구분 */
+.mk-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--mk-line);
+  font-size: var(--fs-sm);
+  color: #C9CCE6;
+}
+
+.mk-note .ti {
+  font-size: 18px;
+  color: var(--mk-violet);
+}
+
+/* 검색 띠: 질문을 입력하면 AI 질문 화면으로 이동 */
+.band {
+  background: var(--violet);
+  color: #fff;
+  padding: 32px 48px;
+}
+
+.band-in {
+  max-width: 1340px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.band h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.band form {
+  flex: 1;
+  min-width: 280px;
+  height: 58px;
+  background: #fff;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 20px;
+}
+
+.band input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  font-size: 16px;
+  color: var(--ink);
+  background: none;
+}
+
+.band button {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+/* 서비스 3단계 소개: [제목 | 한 줄 소개] 아래에 카드 3장 */
+.why {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 80px 48px;
+}
+
+.why-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.why h2 {
+  font-size: var(--fs-2xl);
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.why-head p {
+  color: var(--body);
+}
+
+.feat {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* 단계 카드
+   - 기준값 3개(--box, --pad, --gap)만 바꾸면 아이콘 상자·여백·간격이 함께 맞춰짐
+   - 왼쪽 기준선은 하나: 카드 안쪽 여백(--pad). 아이콘 상자, 제목, 본문이 모두 이 선에서 시작
+   - 설명은 한 줄(20자 안팎)로 써서 카드 높이가 같게 유지됨 */
+.f {
+  --box: 48px;              /* 아이콘 상자 */
+  --pad: 28px;              /* 카드 안쪽 여백 */
+  --gap: 24px;              /* 머리줄 ↔ 제목 사이 */
+  display: grid;
+  grid-template-columns: var(--box) 1fr auto;   /* [아이콘] [단계·화면] [이동 표시] */
+  grid-template-rows: auto 1fr;
+  column-gap: 14px;
+  padding: var(--pad);
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color var(--motion-color) ease, transform var(--motion-hover) var(--ease-out);
+}
+
+/* 마우스가 있는 PC에서만 떠오름: 휴대폰은 탭할 때 hover가 잘못 남아 카드가 떠 있는 채로 멈춤 */
+@media (hover: hover) and (pointer: fine) {
+  .f:hover {
+    border-color: var(--violet);
+    transform: translateY(calc(var(--hover-lift) * -1));   /* 눌러지는 카드라는 신호 */
+  }
+}
+
+/* 아이콘 상자: 그림 크기는 상자의 절반 → 상자 크기만 바꾸면 비율 유지 */
+.f > .ti:first-child {
+  font-size: calc(var(--box) / 2);
+  width: var(--box);
+  height: var(--box);
+  border-radius: calc(var(--box) / 3.5);
+  display: grid;
+  place-items: center;
+  background: var(--violet-tint);
+  color: var(--violet);
+}
+
+/* 단계·화면 이름: 순서가 실제로 있는 정보라 번호를 남기되, 제목보다 조용하게 (작고 흐린 보라) */
+.f small {
+  align-self: center;
+  font-weight: 600;
+  color: var(--violet-deep);
+}
+
+/* PC(카드 3개가 한 줄인 화면): 창 크기와 관계없이 20px. 창이 좁아 카드가 작아지면(약 1210px 미만)
+   한 줄에 들어가게 16px까지만 함께 줄어듦. 휴대폰(900px 이하)은 아래 @media에서 12px */
+.f small {
+  font-size: clamp(16px, 1.65vw, 20px);
+}
+
+/* 오른쪽 위 이동 표시: 평소엔 흐리게, 마우스를 올리면 대표색 */
+.f .go {
+  align-self: center;
+  font-size: 20px;
+  color: var(--icon-quiet);
+  transition: color var(--motion-color) ease, transform var(--motion-hover) var(--ease-out);
+}
+
+/* 이동 화살표가 가는 방향으로 밀림: "이 카드를 누르면 넘어간다"는 신호 */
+@media (hover: hover) and (pointer: fine) {
+  .f:hover .go {
+    color: var(--violet);
+    transform: translateX(var(--hover-nudge));
+  }
+}
+
+/* 제목+설명 묶음: 세 칸 모두 사용, 머리줄과 --gap만큼 떨어짐 */
+.f .txt {
+  grid-column: 1 / -1;
+  margin-top: var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.f b {
+  font-size: var(--fs-xl);     /* 22px: 단계(13px)보다 1.7배 → 위계가 분명 */
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+}
+
+.f .txt span {
+  font-size: var(--fs-md);     /* 15px 본문색: 14px 보조색보다 읽기 쉬움 */
+  color: var(--body);
+}
+
+/* 맨 아래 안내: [로고 / 소개 / 이용 안내] 왼쪽, [맨 위로] 오른쪽 위 */
+.site-foot {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.foot-in {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 36px 48px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 8px;
+}
+
+.site-foot .logo {
+  padding: 0;
+}
+
+.site-foot .logo-img {
+  height: 30px;   /* 맨 아래 안내: 머리글 로고보다 한 단계 작게 */
+}
+
+.foot-tag {
+  grid-column: 1;
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  color: var(--body);
+}
+
+.foot-note {
+  grid-column: 1;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.to-top {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--body);
+}
+
+.to-top:hover {
+  color: var(--violet);
+}
+
+/* ---------- 휴대폰·작은 화면: 세로 길이를 줄이는 쪽으로 정리 ---------- */
+@media (max-width: 900px) {
+
+  .hero-in {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 24px 16px 40px;
+  }
+
+  /* 제목·소개: 화면 끝에서 24px 띄움 (16px 여백만으로는 가장자리에 붙어 보임). 버튼·카드는 16px 그대로 */
+  .hero h1 {
+    font-size: 34px;
+    letter-spacing: -1.2px;
+    padding-left: 8px;
+  }
+
+  .hero h1 + p {
+    font-size: var(--fs-md);
+    margin-top: 14px;
+    padding-left: 8px;
+  }
+
+  .hero .cta {
+    margin-top: 22px;
+    flex-wrap: nowrap;          /* 버튼 두 개를 한 줄에 */
+  }
+
+  .hero .cta .btn {
+    flex: 1;
+    min-height: 48px;
+    padding: 0 12px;
+    font-size: var(--fs-md);
+  }
+
+  .hero .plain-top .link:not(.keep),
+  .user-name {
+    display: none;
+  }
+
+  /* 좁은 휴대폰(360px)에서도 로고와 버튼 두 개가 한 줄에 들어가게 */
+  .hero .plain-top .btn {
+    padding: 0 14px;
+  }
+
+  /* 시장 카드: 여백·숫자·차트 높이를 줄임 */
+  .market {
+    padding: 18px;
+  }
+
+  .mk-tabs {
+    margin-top: 12px;
+  }
+
+  .mk-tabs button {
+    min-height: 34px;
+    font-size: var(--fs-xs);
+  }
+
+  .mk-quote {
+    margin-top: 14px;
+  }
+
+  .mk-quote strong {
+    font-size: 32px;
+  }
+
+  .mk-chart svg {
+    height: 110px;
+  }
+
+  .band {
+    padding: 20px 16px;
+  }
+
+  .band-in {
+    gap: 12px;
+  }
+
+  .band h2 {
+    font-size: var(--fs-lg);
+  }
+
+  .band form {
+    height: 52px;
+  }
+
+  .why {
+    padding: 40px 16px;
+  }
+
+  .why-head {
+    margin-bottom: 16px;
+    gap: 6px;
+  }
+
+  .why h2 {
+    font-size: var(--fs-xl);
+  }
+
+  /* 단계 카드: 세로로 긴 카드 대신 한 줄짜리 목록 행 [아이콘 | 단계·제목·설명 | 이동] */
+  .feat {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .f {
+    --box: 40px;
+    --pad: 16px;
+    grid-template-columns: var(--box) 1fr auto;
+    grid-template-rows: auto auto;
+    row-gap: 2px;
+    border-radius: 16px;
+  }
+
+  .f > .ti:first-child {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .f small {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: var(--fs-xs);
+  }
+
+  .f .go {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  .f .txt {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+    gap: 2px;
+  }
+
+  .f b {
+    font-size: var(--fs-md);
+  }
+
+  .f .txt span {
+    font-size: var(--fs-sm);
+  }
+
+  .foot-in {
+    padding: 24px 16px;
+  }
+}
+
+/* PC 마우스: 마그네틱 버튼이 최대 8px 끌려가도 옆 버튼과 8px 이상 떨어지게 간격을 16px로 */
+@media (hover: hover) and (pointer: fine) {
+  .hero .cta { gap: 16px; }
+}
+
+
+/* ---------- v0.39.13 첫 화면 한 장 (PM 2026-11-16) ----------
+   히어로 + 질문 띠를 화면 높이(100svh)에 꼭 맞춤. 히어로 위·아래 여백을 줄이고, 가운데 질문 칸을 크게.
+   PC(901px 이상)만. 휴대폰은 위 @media(max-width:900px) 규칙 그대로 */
+@media (min-width: 901px) {
+  .first-screen { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; }
+  .first-screen .hero { display: flex; flex-direction: column; min-height: 0; }
+  .first-screen .hero-in { flex: 1; padding: clamp(8px, 2.5vh, 32px) 48px clamp(12px, 3vh, 40px); gap: 40px; }
+  .first-screen .hero h1 { font-size: clamp(32px, min(4.2vw, 6.2vh), 56px); }
+  .first-screen .hero h1 + p { margin-top: clamp(10px, 1.8vh, 18px); font-size: 17px; }
+  .first-screen .hero .cta { margin-top: clamp(14px, 2.6vh, 26px); }
+  .first-screen .market { padding: clamp(14px, 2.2vh, 22px) 22px; }
+  .first-screen .mk-chart svg { height: clamp(72px, 15vh, 150px); }
+  .first-screen .band { padding: clamp(22px, 4vh, 44px) 48px; }
+  .first-screen .band-in { flex-direction: column; align-items: stretch; gap: clamp(12px, 2vh, 20px); max-width: 1080px; }
+  .first-screen .band h2 { font-size: clamp(22px, 3vh, 28px); text-align: center; }
+  .first-screen .band form { flex: none; height: clamp(68px, 9vh, 88px); border-radius: 22px; padding: 0 12px 0 28px;
+    box-shadow: 0 10px 30px rgba(14, 19, 48, .25); }
+  .first-screen .band input { font-size: clamp(18px, 2.6vh, 23px); }
+  .first-screen .band button { width: clamp(52px, 7vh, 64px); height: clamp(52px, 7vh, 64px); border-radius: 16px; font-size: 24px; }
+}
+
+
+/* ---------- v0.39.14 첫 화면 전체를 한 장으로 (PM 2026-11-16) ----------
+   히어로 + 질문 띠 + 세 단계 + 맨 아래 안내를 모두 화면 높이(100svh) 안에. 스크롤 없이 한눈에.
+   PC(901px 이상)만. 높이가 아주 작은 화면(600px 미만)에서는 넘치는 만큼 스크롤 */
+@media (min-width: 901px) {
+  .first-screen { grid-template-rows: 1fr auto auto auto; }
+  .first-screen .hero .plain-top { padding-top: clamp(6px, 1.2vh, 16px); padding-bottom: clamp(6px, 1.2vh, 16px); }
+  .first-screen .hero-in { padding: clamp(4px, 1.2vh, 16px) 48px clamp(8px, 1.8vh, 24px); }
+  .first-screen .hero h1 { font-size: clamp(28px, min(3.4vw, 4.6vh), 50px); }
+  .first-screen .hero h1 + p { margin-top: clamp(6px, 1.2vh, 14px); font-size: 16px; }
+  .first-screen .hero .cta { margin-top: clamp(10px, 1.8vh, 20px); }
+  .first-screen .market { padding: clamp(10px, 1.6vh, 18px) 20px; }
+  .first-screen .mk-chart { margin-top: 6px; }
+  .first-screen .mk-chart svg { height: clamp(50px, 8.5vh, 110px); }
+  .first-screen .band { padding: clamp(14px, 2.4vh, 28px) 48px; }
+  .first-screen .band h2 { font-size: clamp(18px, 2.4vh, 24px); }
+  .first-screen .band form { height: clamp(56px, 7.4vh, 80px); }
+  .first-screen .why { padding: clamp(12px, 2.2vh, 26px) 48px; width: 100%; box-sizing: border-box; }
+  .first-screen .why-head { margin-bottom: clamp(8px, 1.4vh, 16px); align-items: center; }
+  .first-screen .why h2 { font-size: clamp(17px, 2.2vh, 22px); }
+  .first-screen .why-head p { font-size: 14px; }
+  .first-screen .feat { gap: 14px; }
+  .first-screen .f { --box: 36px; --pad: clamp(10px, 1.6vh, 18px); --gap: 6px; border-radius: 16px; }
+  .first-screen .f small { font-size: 15px; }
+  .first-screen .f b { font-size: 17px; }
+  .first-screen .f .txt { flex-direction: row; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .first-screen .f .txt span { font-size: 13px; }
+  .first-screen .foot-in { padding: clamp(8px, 1.4vh, 14px) 48px; grid-template-columns: auto auto 1fr; column-gap: 18px; align-items: center; row-gap: 0; }
+  .first-screen .site-foot .logo { display: flex; align-items: center; line-height: 0; }
+  .first-screen .site-foot .logo-img { height: 22px; display: block; }
+  .first-screen .foot-tag, .first-screen .foot-note { line-height: 1.4; white-space: nowrap; }
+  .first-screen .foot-tag, .first-screen .foot-note { grid-column: auto; margin: 0; }
+  .first-screen .foot-note + .foot-note { display: none; }
+  .first-screen .foot-note { text-align: right; }
+  .first-screen .to-top { display: none; }
+}
+
+/* ---------- v0.39.15 한 장 화면을 좌우로 넓게 (PM 2026-11-16) ----------
+   양옆 빈 공간을 줄이고(가로 폭 최대 1640px, 옆 여백 화면 폭의 약 3%) 그만큼 세로를 덜 눌러 납작하지 않게 */
+@media (min-width: 901px) {
+  .first-screen { --side: clamp(24px, 3.2vw, 64px); --wide: 1640px; }
+  .first-screen .hero .plain-top { min-height: 60px; padding: 0 var(--side); }
+  .first-screen .hero-in { max-width: var(--wide); padding-left: var(--side); padding-right: var(--side); grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 3.5vw, 64px); width: 100%; box-sizing: border-box; }
+  .first-screen .hero h1 { font-size: clamp(30px, min(3.8vw, 5.4vh), 60px); }
+  .first-screen .hero h1 + p { font-size: clamp(15px, 2vh, 18px); }
+  .first-screen .mk-chart svg { height: clamp(56px, 11vh, 140px); }
+  .first-screen .band { padding: clamp(12px, 2.2vh, 26px) var(--side); }
+  .first-screen .band-in { max-width: 1400px; }
+  .first-screen .why { max-width: var(--wide); padding: clamp(12px, 2.2vh, 24px) var(--side); }
+  .first-screen .feat { gap: clamp(14px, 1.6vw, 28px); }
+  .first-screen .f { --box: 34px; --pad: clamp(12px, 1.8vh, 20px); --gap: clamp(4px, .8vh, 10px); }
+  .first-screen .f .txt { flex-direction: row; align-items: baseline; gap: 12px; }
+  .first-screen .f b { font-size: clamp(16px, 2.2vh, 20px); }
+  .first-screen .f .txt span { font-size: 14px; }
+  .first-screen .foot-in { max-width: var(--wide); padding: clamp(6px, 1.2vh, 12px) var(--side); }
+}
+
+
+/* ---------- v0.39.17 나눔 막대: 시장 카드 왼쪽 변을 끌어 폭 조절 (PM 2026-11-16) ----------
+   --hero-left: 왼쪽 글 칸 폭(px, js가 정함. 없으면 36%). 글 칸이 넓어지면 제목·소개 글자도 함께 커짐(칸 폭 기준 cqi, 화면 높이 상한) */
+.hero-split { display: none; }
+@media (min-width: 901px) {
+  .first-screen .hero-in { grid-template-columns: var(--hero-left, 36%) 18px minmax(0, 1fr); gap: clamp(14px, 1.6vw, 28px); }
+  .first-screen .hero-text { container-type: inline-size; min-width: 0; }
+  .first-screen .hero-text h1 { font-size: clamp(30px, min(8.6cqi, 6.6vh), 72px); }
+  .first-screen .hero-text h1 + p { font-size: clamp(15px, min(2.9cqi, 2.2vh), 20px); max-width: none; }
+  .hero-split { display: flex; align-self: stretch; justify-content: center; cursor: col-resize; touch-action: none; outline: none; position: relative; }
+  .hero-split span { width: 4px; border-radius: 4px; margin: 18% 0; background: rgba(240, 141, 187, .22); transition: background .2s, width .2s; }
+  .hero-split::after { content: '⋮'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #F08DBB; font-size: 18px; opacity: .55; }
+  .hero-split:hover span, .hero-split:focus-visible span, .hero-split.drag span { width: 6px; background: #F08DBB; }
+  .hero-split:hover::after, .hero-split.drag::after { opacity: 1; }
+  body.hero-dragging { cursor: col-resize; user-select: none; }
+}

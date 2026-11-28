@@ -1,0 +1,25 @@
+모두의 리서치 웹 참고사항
+
+[실행]
+- 서버켜기.bat 더블클릭 → http://127.0.0.1:8000/
+- 가상환경과 패키지는 처음 실행 때 자동 설치됨
+
+[꼭 지킬 것]
+- .venv는 복사하지 말고 PC마다 따로 만들기
+- .env는 각자 만들기 (형식은 README 참고, 키 값은 채팅에 올리지 않기)
+- 파일을 넘길 때 .env, .venv*, db.sqlite3, __pycache__ 빼기
+- 패키지를 추가하면 requirements.txt를 갱신하고 팀에 알리기
+- 다른 사람이 패키지를 추가했으면 직접 설치하기 (서버켜기.bat은 새 패키지를 설치하지 않음)
+    .\.venv-컴퓨터이름\Scripts\python -m pip install -r requirements.txt
+- Python은 3.10~3.14 사용 (팀 기준 버전은 확정 필요)
+
+[오류가 나면]
+- No Python at ...  → 내 PC 이름의 .venv 폴더를 지우고 서버켜기.bat 다시 실행
+- Bad Request (400) → .env의 ALLOWED_HOSTS에 현재 IP 추가
+
+[외부 배포]
+- 24시간 공개 주소가 필요하면 배포안내.md 순서대로 PythonAnywhere에 올리기
+
+[현재 한계]
+- 데이터는 임시 파일(data.js)이고, 실제 Agent·DB와 연결되지 않음
+- 시연 때 실제 분석 결과처럼 설명하지 않기

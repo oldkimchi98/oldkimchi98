@@ -1,0 +1,31 @@
+body[data-guided] [hidden]{display:none!important}
+body[data-guided] .workspace-header{padding-bottom:8px}
+body[data-guided] .workspace-header h1{font-size:28px}
+.guided-heading{max-width:1080px;margin:24px auto 12px;padding:0 24px}
+.guided-heading h2{font-size:28px;letter-spacing:-.6px;margin:8px 0}
+.guided-heading p{color:#576e62;line-height:1.65}
+#guided-progress{font-size:13px;font-weight:bold;color:#18654f}
+body[data-guided] .guided-secondary,body[data-guided] #growth-condition>summary{display:none!important}
+body[data-guided] #growth-growth-form{display:block}
+body[data-guided] #growth-pane .input-panel{max-width:640px;margin:auto;padding:32px}
+body[data-guided][data-guided-step=candidates] #growth-pane .input-panel{display:none}
+body[data-guided] .guided-answer>label{display:block;margin:12px 0 24px!important;font-size:17px}
+body[data-guided] .guided-answer select{min-height:50px}
+body[data-guided] .guided-answer>button{width:100%;margin-top:16px;background:#18654f;color:white}
+body[data-guided] #guided-options{margin:18px 0}
+body[data-guided] #guided-options label{display:block;margin:16px 0}
+body[data-guided] #growth-pane .results{padding:12px 0}
+body[data-guided] #growth-compare-toolbar{padding:10px 0 20px}
+body[data-guided] #growth-transfer{margin-left:auto}
+body[data-guided] .simple-map-layout #growth-candidates{max-height:680px}
+body[data-guided] #growth-candidates .candidate{padding:16px}
+body[data-guided] #growth-candidates .candidate h3{margin-top:0}
+body[data-guided] #growth-candidates .candidate p{font-size:13px;line-height:1.65}
+body[data-guided] #comparison-pane .shell{margin-top:12px}
+.guided-controls{max-width:1130px;display:flex;justify-content:space-between;gap:16px;margin:24px auto;padding:0 24px}
+.guided-controls button{min-height:46px;padding:12px 24px}
+body[data-guided] #guided-visit .report-header .actions{display:none}
+body[data-guided] #guided-visit .report-panel pre{max-height:250px;overflow:auto}
+body[data-guided] #guided-visit .result-library-grid{grid-template-columns:1fr}
+body[data-guided] #guided-visit>header{display:none}
+@media(max-width:760px){.guided-heading{padding:0 16px}.guided-heading h2{font-size:23px}body[data-guided] .workspace-header h1{font-size:24px}body[data-guided] #growth-pane .input-panel{padding:20px}body[data-guided] #growth-transfer{width:100%}.guided-controls{padding:0 16px}body[data-guided] .simple-steps{justify-content:center}body[data-guided] .simple-steps a{padding:10px 9px}}

@@ -1,0 +1,1 @@
+http://192.168.0.44:8090/model1-page1.html?industry=%EB%AC%B8%EA%B5%AC&market=3110436&district=%EB%85%B8%EC%9B%90%EA%B5%AC&recommendationDistrict=%EB%85%B8%EC%9B%90%EA%B5%AC&compare=3110436%2C3120209&candidates=3120084%2C3110436%2C3110415&selection=manual&condition=%EB%AC%B8%EA%B5%AC%7C%EB%85%B8%EC%9B%90%EA%B5%AC%7C20254&weights=44%2C41%2C31

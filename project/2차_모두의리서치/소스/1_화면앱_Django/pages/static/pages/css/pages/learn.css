@@ -1,0 +1,1242 @@
+/* 학습(참고서) 화면 전용 스타일 */
+
+.learn {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 720px);
+  gap: 32px;
+}
+
+/* 왼쪽 단계 목록 */
+.toc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-self: start;
+  position: sticky;
+  top: 100px;
+}
+
+.toc h2 {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.toc a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--body);
+  transition: background-color var(--motion-color) ease;
+}
+
+.toc a:hover {
+  background: var(--surface);
+}
+
+.toc .d {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 12px;
+}
+
+.toc a.ok .d {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+
+.toc a[aria-current] {
+  background: var(--violet-tint);
+  color: var(--violet-deep);
+  font-weight: 700;
+}
+
+.toc a[aria-current] .d {
+  border-color: var(--violet);
+}
+
+/* 단계 목록 접기 버튼: 넓을 때는 숨기고, 본문 칸이 좁을 때만 아래 @container에서 보임 */
+.toc-toggle {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-color) ease;
+}
+
+.toc-toggle:hover {
+  background: var(--violet-tint);
+}
+
+.toc-toggle:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.toc-toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toc-toggle small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toc-toggle b {
+  font-size: 15px;
+  color: var(--violet-deep);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toc-toggle .ti {
+  flex: none;
+  font-size: 20px;
+  color: var(--muted);
+  transition: transform .2s ease;
+}
+
+.toc.is-open .toc-toggle .ti {
+  transform: rotate(180deg);
+}
+
+/* 본문 칸이 좁으면(예: 1366px 노트북에서 용어 사전을 열었을 때, 휴대폰) 단계 목록을 버튼 하나로 접어 본문 폭을 확보 */
+@container main (max-width: 799px) {
+  .learn {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .toc {
+    position: static;
+    gap: 8px;
+  }
+
+  .toc h2 {
+    display: none;
+  }
+
+  .toc-toggle {
+    display: flex;
+  }
+
+  .toc:not(.is-open) #toc {
+    display: none;
+  }
+
+  #toc {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-toggle .ti {
+    transition: none;
+  }
+}
+
+/* 본문 */
+.art {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 40px 48px;
+}
+
+.art h2 {
+  font-size: 32px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 12px 0 8px;
+}
+
+.art .by {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+/* 본문 문단 (2026-10-30, 모든 화면 폭 공통)
+   게슈탈트 근접성: 한 문단 안의 줄 간격(줄간격 1.7 → 줄 사이 빈틈 약 12px)은 좁게, 문단 사이(24px + 12px)는 그 3배쯤 넓게
+   → 한 문단이 한 덩어리로 보이고 문단끼리는 확실히 나뉨 (예전 1.85·16px은 줄 사이와 문단 사이가 거의 같아 문단이 흩어져 보였음)
+   문장마다 줄을 바꾸지 않도록 learn.js가 data-keep-lines를 붙임(ui.js breakSentences 제외) */
+.art p.t {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--body);
+  margin-bottom: 24px;
+}
+
+/* 본문 용어: 노란 밑줄 없이 보라 굵은 글씨로만 표시 (PC·휴대폰 공통) */
+.term {
+  color: var(--violet-deep);
+  font-weight: 700;
+}
+
+/* 그림 자리: 그림을 넣기 전까지 테두리만 표시. 배너·본문 그림 모두 같은 모서리·테두리 */
+.art-slot {
+  border: 1.5px dashed var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+/* 배너: 작성자 줄 아래, 글 칸과 같은 폭의 가로로 긴 그림 1개 (1~7단계 공통)
+   그림이 있든 없든 같은 비율이라, 나중에 그림을 넣어도 아래 글이 밀리지 않음
+   PC 48:11은 이미 만든 배너 그림(1400×321) 비율, 휴대폰은 세로를 키운 24:11(840×376) */
+.banner {
+  margin-bottom: 24px;
+}
+
+.banner-slot {
+  aspect-ratio: 1400 / 321;   /* 그림 파일 크기 그대로 써서 그림 자리와 그림 높이가 1px도 어긋나지 않게 */
+}
+
+.banner-pic {
+  display: none;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;   /* 그림의 흰 모서리를 잘라 그림 자리와 같은 모서리로 */
+}
+
+.banner-pic-w1440 {
+  display: block;
+}
+
+/* 본문 문단 사이 그림 자리: 글 칸 폭 전체, 배너와 같은 모서리. 도식이라 배너보다 조금만 세로를 키움(720×240) */
+.fig-slot {
+  aspect-ratio: 3 / 1;
+  margin: 8px 0 24px;
+}
+
+/* 본문 사이 그림: 그림 자리와 같은 위치·모서리. PC 3:1(1440×480), 휴대폰 16:10(880×550) 중 1장만 보임 */
+.fig {
+  margin: 8px 0 24px;
+}
+
+.fig-pic {
+  display: none;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.fig-pic-w720 {
+  display: block;
+}
+
+@container main (max-width: 640px) {
+  .banner { margin-bottom: 16px; }
+  .banner-slot { aspect-ratio: 840 / 376; }
+  .banner-pic-w1440 { display: none; }
+  .banner-pic-w375 { display: block; }
+  .fig-slot { aspect-ratio: 16 / 10; }
+  .fig-pic-w720 { display: none; }
+  .fig-pic-w375 { display: block; }
+}
+
+/* 상세 설명: 핵심 상자 아래 접었다 펴는 긴 설명 */
+.more {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 20px;
+  font-weight: 700;
+  color: var(--violet-deep);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 16px;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary:hover {
+  background: var(--violet-tint);
+}
+
+.more summary:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.more summary .ti {
+  font-size: 20px;
+  transition: transform .2s ease;
+}
+
+.more[open] summary .ti {
+  transform: rotate(180deg);
+}
+
+.more .more-close,
+.more[open] .more-open {
+  display: none;
+}
+
+.more[open] .more-close {
+  display: inline;
+}
+
+.more-body {
+  padding: 8px 16px 20px;
+  color: var(--body);
+}
+
+/* 소제목 하나 = 카드 하나(2026-10-30): 소제목과 그 설명(문단·표·목록)을 옅은 바탕 카드로 묶어 덩어리가 한눈에 나뉘게
+   카드 바탕은 페이지 바탕(--bg)보다 한 단계 밝게 해서, 흰 본문 카드 안에서 너무 무겁지 않게 */
+.more-body section {
+  padding: 20px 24px 24px;
+  background: #F8F8FC;
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+}
+
+.more-body section + section {
+  margin-top: 16px;
+}
+
+.more-body h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.more-body p,
+.more-body li {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.more-body p + *,
+.more-body ul + *,
+.more-table + * {
+  margin-top: 10px;
+}
+
+.more-body ul {
+  padding-left: 20px;
+}
+
+/* 표: 카드 안에서 흰 판 위에 한 번 더 올려 문단과 구분 (좁은 화면에서는 이 판 안에서 옆으로 밀기) */
+.more-table {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;   /* 표를 끝까지 밀어도 페이지가 따라 밀리지 않게 */
+  padding: 4px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+}
+
+.more-table table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.more-table th,
+.more-table td {
+  padding: 8px 12px 8px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.more-table tbody tr:last-child > * {
+  border-bottom: 0;   /* 흰 판의 아래 테두리와 겹치지 않게 */
+}
+
+/* 휴대폰: 카드가 세 겹(본문·상세 설명·소제목)이라 안쪽 여백을 줄여 글 칸 폭을 확보 */
+@media (max-width: 480px) {
+  .more-body {
+    padding: 4px 8px 12px;
+  }
+
+  .more-body section {
+    padding: 16px 14px 18px;
+  }
+
+  .more-table {
+    padding: 2px 12px;
+  }
+}
+
+.more-table thead th {
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom-color: var(--line);
+}
+
+.more-table tbody th {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.more-body .more-notice {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more summary .ti {
+    transition: none;
+  }
+}
+
+.empty {
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 28px;
+  color: var(--body);
+  text-align: center;
+}
+
+.steps-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 오른쪽 용어 사전 패널 ---------- */
+/* 머리글(용어 사전 · 닫기)은 스크롤해도 위에 남김 */
+.ai-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--surface);
+}
+
+/* 용어 그림: img/glossary/<id>.svg 파일. 목록의 작은 그림과 펼친 큰 그림이 같은 파일 */
+.g-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 검색 */
+.g-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.g-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  font-size: 16px;          /* 16px 미만이면 아이폰에서 누를 때 화면이 확대됨 */
+  color: var(--ink);
+}
+
+.g-search:focus-within {
+  outline: 3px solid var(--violet-tint);
+}
+
+/* 분류별 목록 */
+.g-sec-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 8px 0 4px;
+}
+
+.g-sec-name span {
+  color: var(--icon-quiet);
+}
+
+/* 분류 이름 접기 버튼(그림 목록 .g-sec-btn, 키워드 목차 .g-fold): 줄 전체를 눌러 그 분류를 숨기고 보임. 화살표가 오른쪽을 보면 숨긴 상태 */
+.g-sec-btn,
+.g-fold {
+  width: 100%;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.g-sec-btn:hover,
+.g-fold:hover {
+  background: var(--violet-tint);
+  color: var(--violet-deep);
+}
+
+.g-sec-btn .ti,
+.g-fold .ti {
+  margin-left: auto;
+  font-size: 16px;
+  transition: transform var(--motion-color) ease;
+}
+
+.g-sec-btn[aria-expanded="false"] .ti,
+.g-fold[aria-expanded="false"] .ti {
+  transform: rotate(-90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-sec-btn .ti,
+  .g-fold .ti {
+    transition: none;
+  }
+}
+
+.g-sec + .g-sec {
+  margin-top: 16px;
+}
+
+.g-row {
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 12px;
+}
+
+.g-row-btn {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+  text-align: left;
+  border-radius: 12px;
+  transition: background-color var(--motion-color) ease;
+}
+
+.g-row-btn:hover {
+  background: var(--bg);
+}
+
+.g-thumb {
+  width: 64px;
+  flex: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.g-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.g-row .g-term {
+  font-size: 15px;
+}
+
+.g-one {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.g-row-btn .ti-chevron-down {
+  margin-left: auto;
+  flex: none;
+  color: var(--icon-quiet);
+  transition: transform 200ms var(--ease-out);
+}
+
+.g-row-btn[aria-expanded="true"] .ti-chevron-down {
+  transform: rotate(180deg);
+}
+
+/* 펼친 내용: 큰 그림 → 영어 이름 → 쉬운 뜻 → 계산식·비유·주의 */
+.g-open {
+  padding: 4px 4px 16px;
+}
+
+.g-open .g-art {
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+/* 펼친 설명 맨 위 용어 이름: 휴대폰 '한 용어만 보기'에서만 보임 (PC는 바로 위 줄 버튼에 이름이 있음) */
+.g-open-name {
+  display: none;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+/* 휴대폰 용어 사전: 바로가기(거래 기초·차트 읽기 …와 그 용어 버튼)만 두고, 아래 목록은 고른 용어 하나만 보여 줌 (2026-10-30)
+   - 처음에는 아무것도 고르지 않아 목록 자리가 비어 있음
+   - 용어 버튼을 누르면 그 용어(.is-solo, learn.js의 goTerm)의 그림·설명만 나옴. 분류 이름·줄 버튼·다른 용어는 숨김
+   - 검색 중(.is-searching)에는 찾은 용어들을 원래 목록 모양으로 보여 줌 */
+@media (max-width: 900px) {
+  .g-list:not(.is-searching) .g-sec:not(:has(.g-row.is-solo)),
+  .g-list:not(.is-searching) .g-sec-name,
+  .g-list:not(.is-searching) .g-row:not(.is-solo),
+  .g-list:not(.is-searching) .g-row.is-solo .g-row-btn {
+    display: none;
+  }
+
+  .g-list:not(.is-searching) .g-row.is-solo {
+    border-bottom: 0;
+  }
+
+  .g-list:not(.is-searching) .g-row.is-solo .g-open {
+    padding: 12px 12px 16px;   /* 고른 용어를 잠깐 감싸는 보라 테두리(.is-target)와 글자가 붙지 않게 */
+  }
+
+  .g-list:not(.is-searching) .g-open-name {
+    display: block;
+  }
+}
+
+.g-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 24px 0;
+}
+
+.g-term {
+  font-size: 18px;
+  font-weight: 700;   /* 800은 작은 글씨에서 획이 뭉개져 한 단계 낮춤 */
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.g-en {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  letter-spacing: var(--track-latin);
+}
+
+.g-easy {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--body);
+  margin-top: 10px;
+}
+
+/* 형광펜: 글자 아래쪽 절반만 노랑(--amber)을 옅게 칠해 손으로 그은 형광펜처럼 (learn.js의 highlight)
+   글자색은 본문보다 한 단계 진하게 해서 칠한 바탕 위에서도 대비 4.5:1 이상 유지 */
+.g-mark {
+  background: linear-gradient(transparent 52%, rgba(245, 181, 68, 0.45) 52%);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 0 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.g-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.g-extra:empty {
+  display: none;
+}
+
+.g-extra p {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.g-extra .ti {
+  flex: none;
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+.g-note {
+  background: var(--bg);
+  color: var(--body);
+}
+
+.g-formula {
+  background: var(--violet-tint);
+  color: var(--violet-deep);
+  font-weight: 700;
+}
+
+.g-warn {
+  background: var(--amber-tint);
+  color: var(--amber-ink);
+}
+
+/* 바로가기로 이동한 용어: 테두리가 잠깐 보였다가 사라짐 */
+.g-row.is-target {
+  animation: g-target 1.6s var(--ease-out);
+}
+
+@keyframes g-target {
+  0%, 40% { box-shadow: 0 0 0 3px var(--violet); }
+}
+
+/* 본문 밑줄 용어를 눌렀을 때 맨 위에 고정되는 풀이 */
+.g-pin {
+  border: 2px solid var(--violet);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.g-pin:empty {
+  display: none;
+}
+
+.g-pin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.g-pin .btn {
+  margin-top: 12px;
+}
+
+/* 용어 바로가기 버튼 (PC: 펼친 목차) */
+.g-index {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 4px;
+}
+
+/* PC 목차: 같은 크기 칸 3개씩 격자로 → 글자 수와 상관없이 버튼 크기·줄이 맞고 오른쪽이 비지 않음 */
+.g-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.g-group-name {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.g-jump {
+  min-height: 36px;
+  padding: 0 6px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--body);
+  white-space: nowrap;
+  transition: background-color var(--motion-color) ease, color var(--motion-color) ease, border-color var(--motion-color) ease;
+}
+
+.g-jump:hover {
+  background: var(--violet-tint);
+  color: var(--violet-deep);
+}
+
+.g-jump[aria-current] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+/* PC: 목차가 화면 밖으로 올라가면 패널 오른쪽 아래에 '맨 위로' 버튼이 나타남 */
+.g-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(14, 19, 48, .2);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms var(--ease-out), visibility 0s linear 200ms;
+}
+
+.g-scrolled .g-top {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 200ms var(--ease-out);
+}
+
+@media (max-width: 900px) {
+  /* 휴대폰: 바로가기는 머리글 아래에 붙는 한 줄. 옆으로 밀어서 용어를 고름 */
+  .g-bar {
+    position: sticky;
+    top: 73px;
+    z-index: 2;
+    margin: 0 -20px;
+    padding: 12px 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* 휴대폰 용어 바로가기(2026-10-30): 옆으로 밀던 한 줄 대신 2칸 격자
+     - 분류 이름 4개가 2×2로 패널 폭 안에 다 들어가 오른쪽 끝에 붙거나 잘리지 않음 (좌우 여백 20px 같게)
+     - 분류를 누르면 그 분류의 용어 버튼이 이름들 아래에 2칸씩 세로로 쌓임 (한 번에 한 분류만 펼침, learn.js)
+     - .g-group은 display: contents로 상자를 없애고, order로 이름(0) 다음에 용어 버튼(1)이 오게 함 */
+  .g-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0 20px;
+  }
+
+  .g-group {
+    display: contents;
+  }
+
+  .g-group-name {
+    order: 0;
+    grid-column: auto;   /* PC 목차의 '이름 줄 전체(1 / -1)'를 풀어 한 칸만 차지 */
+    min-height: 36px;
+    padding: 0 12px;   /* 글자 앞과 화살표 뒤 여백을 같게 */
+    font-size: 12px;
+  }
+
+  .g-group-name .ti {
+    margin-left: auto;
+  }
+
+  /* 지금 펼친 분류: 보라 바탕으로 표시 (아래 용어 버튼이 어느 분류인지 알 수 있게) */
+  .g-group-name[aria-expanded="true"] {
+    background: var(--violet-tint);
+    color: var(--violet-deep);
+  }
+
+  .g-jump {
+    order: 1;
+    padding: 0 12px;
+  }
+
+  .g-top {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .learn {
+    grid-template-columns: 1fr;
+  }
+
+  .toc {
+    position: static;
+  }
+
+  .art {
+    padding: 24px;
+  }
+}
+
+/* 휴대폰 피드백 반영 */
+@media (max-width: 900px) {
+  /* 상단 '사전' 버튼: 노란색으로 눈에 띄게 */
+  .ai-btn {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--navy);
+  }
+
+  /* 용어 사전 머리글 아이콘을 키움 */
+  .ai-head .ai-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+
+  /* 본문은 왼쪽 정렬 + 단어 단위 줄바꿈(base.css의 keep-all)으로 PC와 같게(2026-10-30)
+     양쪽 정렬(justify)은 좁은 휴대폰 칸에서 줄마다 남는 폭을 띄어쓰기에 몰아 넣어 단어 사이가 크게 벌어졌음
+     (text-wrap: pretty가 줄을 일부러 짧게 끊으면 더 심해짐). WCAG 기법 F88도 양쪽 정렬을 읽기 어려운 예로 듦 */
+  .art p.t {
+    text-align: start;
+  }
+}
+
+/* PC 학습 화면: 본문을 오른쪽 끝까지 넓히고, 용어 사전은 본문 위에 뜨는 레이어로 */
+@media (min-width: 901px) {
+  /* 본문 폭: 공통 최대 폭(1240px)과 본문 칸 최대 폭(720px)을 풀어 오른쪽 여백까지 채움 */
+  body[data-page="learn"] .content {
+    max-width: none;
+  }
+
+  /* 본문 카드 최대 폭 = 글 칸 720px + 좌우 안쪽 여백 48px×2 + 테두리 1px×2 = 818px
+     카드가 1fr로 늘어나면 글 칸(720px) 오른쪽에 빈 카드 면이 크게 남아서, 카드를 글 칸에 딱 맞춤(2026-10-30)
+     화면이 더 좁으면 minmax(0, …)로 카드가 함께 줄어듦 */
+  .learn {
+    grid-template-columns: 230px minmax(0, 818px);
+    /* 단계 목록+카드 묶음(최대 1080px)을 남는 폭 가운데에 둠(2026-10-30)
+       왼쪽에 붙여 두면 넓은 화면(1920px 등)에서 오른쪽에 700px 넘는 빈 면이 남았음
+       용어 사전을 열면 본문 오른쪽 여백(아래 1280px 이상 규칙)이 늘어, 남은 폭 안에서 다시 가운데로 옴. 글 칸 폭은 그대로 */
+    justify-content: center;
+  }
+
+  /* 용어 사전: 상단바(72px) 바로 아래, '용어 사전 열기' 버튼 밑에 세로로 펼쳐짐(2026-10-30)
+     상단바는 가리지 않아 버튼으로 바로 닫을 수 있음
+     좁은 PC(1279px 이하)에서는 본문 위에 뜨는 레이어. 본문 용어를 눌러 가며 읽을 수 있게 어두운 바탕(scrim)은 깔지 않고 그림자로만 층을 나눔 */
+  body[data-page="learn"] .ai {
+    position: fixed;
+    top: 72px;
+    right: 0;
+    height: calc(100vh - 72px);
+    z-index: 30;
+    box-shadow: -16px 0 40px rgba(14, 19, 48, 0.14);
+  }
+
+  /* 닫을 때 display: none 대신 숨기기만 함 → 같은 페이지에서 다시 열면 보던 자리·펼친 용어·검색어가 그대로 */
+  body[data-page="learn"] .ai-closed .ai {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(var(--panel-shift));
+  }
+
+  /* 닫혔을 때 오른쪽 세로 탭은 숨김: 상단 '용어 사전 열기' 버튼으로 엶. 탭 폭만큼 본문이 줄었다 늘었다 하지 않게 */
+  body[data-page="learn"] .ai-tab,
+  body[data-page="learn"] .ai-closed .ai-tab {
+    display: none;
+  }
+}
+
+/* 용어 사전이 열린 동안 접힌 왼쪽 메뉴에 마우스를 올리면: 메뉴는 펼쳐지되 본문 위에 겹쳐 뜸
+   펼친 폭(248px)과 접힌 폭(76px)의 차이만큼 오른쪽 바깥 여백을 빼서, 본문 칸은 접힌 메뉴 기준 폭 그대로 → 글 줄바꿈이 출렁이지 않음
+   메뉴를 여는 동작은 learn.js(용어 사전을 열면 메뉴 접기)와 layout.js(peekSide) */
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  body[data-page="learn"] .side {
+    transition: width var(--motion-panel) var(--ease-drawer), padding var(--motion-panel) var(--ease-drawer),
+      margin-right var(--motion-panel) var(--ease-drawer);
+  }
+
+  body[data-page="learn"] .app:not(.ai-closed) .side.is-peek {
+    margin-right: calc(76px - 248px);
+    box-shadow: 16px 0 40px rgba(14, 19, 48, 0.18);
+  }
+}
+
+/* 넓은 PC(1280px 이상): 용어 사전을 열면 본문 오른쪽 빈 자리에 칸으로 들어감 → 본문을 덮지 않음
+   본문 오른쪽 안쪽 여백 = 패널 폭 360px + 기본 여백 28px. 닫으면 여백이 원래대로 돌아옴 */
+@media (min-width: 1280px) {
+  body[data-page="learn"] .app:not(.ai-closed) .content {
+    padding-right: calc(360px + 28px);
+  }
+
+  body[data-page="learn"] .ai {
+    box-shadow: none;
+  }
+}
+
+/* PC 학습 화면의 단계 목록 접기 기준 (설계근거.md 13장, 2026-10-30)
+   기기 해상도(px) 대신 '본문 칸(.main)에 실제로 남은 폭'으로 정함 → 메뉴·사전·스크롤바가 몇 px이든 같은 원리로 동작
+   목록을 펼친 채 두려면 필요한 폭 = 안쪽 여백 28 + 단계 목록 230 + 사이 32 + 본문 카드 818 + 오른쪽 여백
+   - 사전 닫힘: 오른쪽 여백 28  → 1136px 미만이면 목록을 위쪽 접기 버튼 하나로 바꿈
+   - 사전 열림: 오른쪽 여백 388 → 1496px 미만이면 접음 (사전이 본문 옆 칸이 되는 1280px 이상 화면)
+   목록을 접어도 본문 카드가 818px이 안 되면(사전 열림, 1234px 미만) 카드 좌우 안쪽 여백만 48 → 24px로 줄임
+   → 어느 경우든 글 칸은 720px로 같아서, 사전을 열고 닫아도 줄바꿈이 바뀌지 않음
+   접기 버튼 모양은 위 @container main (max-width: 799px)과 같음 */
+@media (min-width: 901px) {
+  @container main (max-width: 1135px) {
+    body[data-page="learn"] .learn {
+      grid-template-columns: minmax(0, 818px);
+      gap: 16px;
+    }
+
+    body[data-page="learn"] .toc {
+      position: static;
+      gap: 8px;
+    }
+
+    body[data-page="learn"] .toc h2 {
+      display: none;
+    }
+
+    body[data-page="learn"] .toc-toggle {
+      display: flex;
+    }
+
+    body[data-page="learn"] .toc:not(.is-open) #toc {
+      display: none;
+    }
+
+    body[data-page="learn"] #toc {
+      padding: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+  }
+}
+
+@media (min-width: 1280px) {
+  @container main (max-width: 1495px) {
+    body[data-page="learn"] .app:not(.ai-closed) .learn {
+      grid-template-columns: minmax(0, 818px);
+      gap: 16px;
+    }
+
+    body[data-page="learn"] .app:not(.ai-closed) .toc {
+      position: static;
+      gap: 8px;
+    }
+
+    body[data-page="learn"] .app:not(.ai-closed) .toc h2 {
+      display: none;
+    }
+
+    body[data-page="learn"] .app:not(.ai-closed) .toc-toggle {
+      display: flex;
+    }
+
+    body[data-page="learn"] .app:not(.ai-closed) .toc:not(.is-open) #toc {
+      display: none;
+    }
+
+    body[data-page="learn"] .app:not(.ai-closed) #toc {
+      padding: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+  }
+
+  @container main (max-width: 1233px) {
+    body[data-page="learn"] .app:not(.ai-closed) .art {
+      padding-inline: 24px;
+    }
+  }
+}
+
+/* 본문 가로 배치 기준 (설계근거.md 12장)
+   1) 글 칸(.art-flow)은 최대 720px: 17px 한글 기준 한 줄 40자 안팎. 가운데가 아니라 제목과 같은 왼쪽 선에서 시작
+   2) 배너도 글 칸과 같은 최대 720px: 카드 폭 전체(약 1240px)로 넓히면 그림이 본문보다 커 보여서 줄임(2026-10-30)
+   ('한눈에 보기' 오른쪽 칸은 2026-10-30 전 페이지에서 뺌) */
+.art {
+  container: art / inline-size;
+}
+
+.art-flow,
+.banner {
+  max-width: 720px;
+}
+
+/* 휴대폰 전용 줄바꿈(data.js 본문의 \n): 480px보다 넓으면 숨겨서 PC·태블릿은 글 칸 폭대로 자연스럽게 줄을 넘김(2026-10-30) */
+@media (min-width: 481px) {
+  .m-br {
+    display: none;
+  }
+}
+
+/* 뜻 단위 줄바꿈(data.js 본문의 |): 한 문단 안에서 생각이 바뀌는 자리에서 줄을 넘겨 읽기 쉽게 함 (2026-10-30)
+   줄 자리는 PC 글 칸(720px, 1280~2560px 화면 모두 같음) 기준으로 사용자가 정함
+   글 칸 600px 이상(PC·노트북·가로 태블릿)은 이 줄바꿈을 그대로 씀
+   600px 미만(휴대폰·세로 태블릿)은 숨기고 화면 폭대로 흐르게 함
+   근거: 7단계 본문 끝 줄을 화면 폭별로 재 보니, 600~720px은 줄바꿈을 켤 때 짧은 끝 줄이 더 적고(3~4곳 vs 5~7곳),
+   518px 이하는 끌 때 더 적었음(2곳 vs 7곳). 남는 짧은 끝 줄은 아래 끝 낱말 묶기(fitTails)가 줄임 */
+@container art (max-width: 599px) {
+  .p-br {
+    display: none;
+  }
+}
+
+/* 문단 끝 짧은 줄 막기: 끝 낱말 묶음을 한 줄에 붙여 둠. 몇 개를 붙일지는 learn.js의 fitTails가 화면에서 재고 정함 */
+.term-nw {
+  white-space: nowrap;   /* 용어 버튼 + 뒤 조사 (learn.js의 withTerms) */
+}
+
+/* 강조할 말(data.js의 {말}): 누르는 용어(.term)와 같은 진보라 굵은 글씨 */
+.art .key-word {
+  color: var(--violet-deep);
+  font-weight: 700;
+}
+
+.tail-seg[data-glue="2"] .k2,
+.tail-seg[data-glue="3"] .k3,
+.tail-seg[data-glue="4"] .k4 {
+  white-space: nowrap;
+}
+
+/* 학습 완료 축하 (7단계 '완료하고 홈으로', learn.js의 celebrate) (2026-10-30)
+   한 번뿐인 순간이라 움직임을 넣음. 바탕은 흐려지며 나타나고, 카드는 살짝 커지며(0.95 → 1) 등장,
+   체크 표시가 '톡' 튀어나온 뒤 종이 조각이 사방으로 퍼졌다 사라짐. transform·opacity만 움직임 */
+.finish {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(14, 19, 48, 0.45);
+  animation: finish-fade 300ms var(--ease-out) both;
+}
+
+/* 종이 조각은 카드 뒤에 깔려 카드 바깥으로 보이는 부분만 보임 → 글자·버튼 위를 지나가지 않음 */
+.finish-wrap {
+  position: relative;
+  width: min(400px, 100%);
+}
+
+.finish-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 32px 32px;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(14, 19, 48, 0.25);
+  text-align: center;
+  animation: finish-rise 450ms var(--ease-out) both;
+}
+
+.finish-card h2 {
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.finish-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.finish-card .btn {
+  margin-top: 8px;
+}
+
+.finish-check {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--violet);
+  color: #fff;
+  font-size: 34px;
+  box-shadow: 0 0 0 8px var(--violet-tint);
+  animation: finish-pop 500ms var(--ease-spring) 150ms both;
+}
+
+/* 종이 조각: 체크 표시 자리(카드 위에서 72px)에서 퍼짐. 각 조각의 방향(--x, --y)·회전(--r)·시작 지연(--d)은 learn.js가 정함 */
+.finish-burst {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  pointer-events: none;
+}
+
+.finish-burst i {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  margin: -6px 0 0 -4px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: finish-bit 1100ms var(--ease-out) calc(250ms + var(--d)) both;
+}
+
+@keyframes finish-fade {
+  from { opacity: 0; }
+}
+
+@keyframes finish-rise {
+  from { opacity: 0; transform: translateY(12px) scale(0.95); }
+}
+
+@keyframes finish-pop {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes finish-bit {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(0.6); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
+}
+
+/* 움직임 줄이기 설정: 흐려지며 나타나기만 남기고, 튀어나옴·종이 조각은 뺌 */
+@media (prefers-reduced-motion: reduce) {
+  .finish-card {
+    animation-name: finish-fade;
+  }
+
+  .finish-check {
+    animation: none;
+  }
+
+  .finish-burst {
+    display: none;
+  }
+}

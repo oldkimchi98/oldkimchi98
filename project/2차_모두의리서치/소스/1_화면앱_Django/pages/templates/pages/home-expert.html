@@ -1,0 +1,64 @@
+{# 숙련자 홈: 시장 지표 4개와 관심 종목 표를 보여 주고, 오른쪽 AI 패널에 오늘의 Agent 요약을 띄운다. #}
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}숙련자 홈 | 모두의 리서치{% endblock %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'pages/css/pages/home-expert.css' %}">
+{% endblock %}
+
+{% block body_attrs %} data-page="home" data-title="숙련자 홈"{% endblock %}
+
+{% block content %}
+  <!-- 숙련자: 메뉴는 아이콘만(접힘), AI 패널은 열린 상태로 시작 -->
+  <div class="app" data-ai="open">
+    <aside class="side" id="side"></aside>   {# 왼쪽 메뉴: layout.js가 채운다 #}
+    <div class="main">
+      <header class="top" id="top"></header>   {# 상단바: 화면 제목·메뉴 버튼 (layout.js) #}
+      <main class="content">   {# 화면 본문 #}
+        <!-- 1. 시장 지표 -->
+        <section class="kpi" id="kpi" aria-label="시장 지표"></section>
+        <!-- 2. 관심 종목 표 -->
+        <section class="card">
+          <div class="card-h">
+            <h2>관심 종목 <span class="temp">임시</span></h2><span class="muted">행을 누르면 상세 분석으로 이동</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>종목</th>
+                <th class="hide-m">흐름</th>
+                <th class="r">현재가</th>
+                <th class="r">등락률</th>
+                <th class="hide-m">AI 신호 (학습용)</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <!-- 오른쪽 AI 패널 (data-title은 패널 제목) -->
+    <aside class="ai" id="ai" data-title="오늘의 Agent 요약">
+      <div class="ai-body">
+        <div class="memo">관심 종목 4개 중 3개가 올랐습니다. S&amp;P500 ETF 6개월 예측: +4.1%. 예측 범위: −3.2% ~ +9.8%.
+          <p class="src">근거: 예측 모델(LSTM) · 시세 5년치 · 학습 3장 (임시)</p>
+        </div>
+        <div>
+          <div class="kv"><span>예측 구간 신뢰도</span><b class="num">80%</b></div>
+          <div class="kv"><span>1년 추적 오차</span><b class="num">0.12%p</b></div>
+          <div class="kv"><span>최대 낙폭 (5년)</span><b class="num">−24.0%</b></div>
+        </div>
+        <a class="btn btn-v" href="{% url 'pages:stock' %}?id=sp500">S&amp;P500 ETF 분석 보기</a>
+        <p class="muted" style="font-size:12px">AI 신호는 학습용 분석이며 투자 권유가 아닙니다.</p>
+      </div>
+    </aside>
+    <div class="scrim"></div>   {# 휴대폰에서 메뉴·패널을 열면 뒤를 어둡게 덮는 막 #}
+  </div>
+{% endblock %}
+
+{% block script %}
+  <script src="{% static 'pages/js/pages/home-expert.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.sqlite binary
+*.pdf binary
+# vendor: 공식 원문은 지문(해시)로 대조하므로 줄바꿈을 건드리지 않음
+vendor/** -text

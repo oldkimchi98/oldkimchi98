@@ -1,0 +1,71 @@
+{# 투자 전략: 장기 투자 원칙 3가지와 "적립식 + 총보수" 계산기로, 참고서의 결론(왜 장기·저비용인가)을 숫자로 확인하게 한다. #}
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}투자 전략 | 모두의 리서치{% endblock %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'pages/css/pages/strategy.css' %}">
+{% endblock %}
+
+{% block body_attrs %} data-page="strategy" data-title="투자 전략"{% endblock %}
+
+{% block content %}
+  <div class="app">
+    <aside class="side" id="side"></aside>   {# 왼쪽 메뉴: layout.js가 채운다 #}
+    <div class="main">
+      <header class="top" id="top"></header>   {# 상단바: 화면 제목·메뉴 버튼 (layout.js) #}
+      <main class="content">   {# 화면 본문 #}
+        <!-- 1. 참고서가 내리는 결론: 장기·분산·저비용 -->
+        <section class="rules">
+          <article class="card rule" data-rule="hold"><span class="n">1</span>
+            <h2>장기 보유</h2>
+            <p>단기 매매를 줄이고 10년 이상 보유합니다. 보유 기간이 길수록 복리 효과가 커집니다.</p>
+            <a class="more" href="{% url 'pages:learn' %}?step=4">4단계 장기 투자와 복리<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="card rule" data-rule="spread"><span class="n">2</span>
+            <h2>분산 투자</h2>
+            <p>지수 ETF 1개로 수백 개 종목에 분산됩니다. 국내·해외를 함께 담으면 국가&nbsp;위험도 나뉩니다.</p>
+            <a class="more" href="{% url 'pages:learn' %}?step=5">5단계 분산 투자<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="card rule" data-rule="cost"><span class="n">3</span>
+            <h2>저비용(총보수)</h2>
+            <p>같은 지수라면 총보수가 낮은 ETF를 고릅니다. 0.07%와 0.25%의 차이는 20년 뒤 약&nbsp;330만&nbsp;원입니다.</p>
+            <small class="muted">월 30만 원, 연 7% 가정</small>
+            <a class="more" href="{% url 'pages:learn' %}?step=3">3단계 ETF 비용 구조<i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </section>
+
+        <!-- 2. 계산기: 입력을 바꾸면 즉시 결과가 바뀐다 -->
+        <section class="card">
+          <div class="card-h">
+            <h2>기대 결과 계산해 보기 <span class="temp">가정 값</span></h2><span class="muted">실제 수익을 보장하지 않습니다</span>
+          </div>
+          <div class="calc">
+            <form id="calcForm">
+              <div class="field"><label for="monthly">매달 모으는 금액 (원)</label><input id="monthly" type="number" min="0"
+                  step="10000" value="300000"></div>
+              <div class="field"><label for="years">기간 (년)</label><input id="years" type="number" min="1" max="40"
+                  value="10"></div>
+              <div class="field"><label for="rate">연 평균 수익률 (%)</label><input id="rate" type="number" step="0.1"
+                  value="7"><small>과거 평균을 가정한 값입니다</small></div>
+              <div class="field"><label for="fee">총보수 (%)</label><input id="fee" type="number" step="0.01"
+                  value="0.07"><small>0.07과 0.25를 번갈아 넣어 차이를 비교해 보세요</small></div>
+            </form>
+            <div class="out" aria-live="polite">
+              <span>예상 평가 금액</span><span class="big" id="total"></span>
+              <div class="row"><span>넣은 원금</span><b id="principal"></b></div>
+              <div class="row"><span>총보수로 줄어든 금액</span><b id="feeLoss"></b></div>
+              <a class="btn btn-v" href="{% url 'pages:learn' %}?step=4">4단계 "장기 투자와 복리" 배우기</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="scrim"></div>   {# 휴대폰에서 메뉴·패널을 열면 뒤를 어둡게 덮는 막 #}
+  </div>
+{% endblock %}
+
+{% block script %}
+  <script src="{% static 'pages/js/pages/strategy.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,63 @@
+/* 입문자 홈 화면 전용 스타일 */
+
+.hi h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.6px; }
+.hi p { color: var(--body); }
+/* 학습 로드맵: 7칸. 완료=보라 번호, 지금 차례=어두운 칸 */
+.road { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.st { border-radius: 16px; padding: 14px; background: var(--bg); min-height: 116px; display: flex; flex-direction: column; gap: 6px; }
+.st:hover { outline: 2px solid var(--violet-tint); }
+.st .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: var(--num); font-weight: 700; font-size: 13px; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+/* 시각 보정: 원은 둥글어 왼쪽 끝이 한 점만 선에 닿고 테두리도 연해서, 같은 선에 두면 글자가 왼쪽으로 쏠려 보임. 글자를 2px 안쪽으로 */
+.st b, .st small { padding-left: 2px; }
+/* 흰 원(아직 안 한 칸)은 테두리(--line)가 배경과 거의 같은 색이라, 눈에 보이는 원이 흰 원판부터 시작함.
+   테두리가 뚜렷한 노란·보라 원 칸과 같아 보이도록 글자를 2px 더 안쪽으로 */
+.st:not(.now):not(.ok) b, .st:not(.now):not(.ok) small { padding-left: 4px; }
+.st b { font-size: 14px; line-height: 1.35; word-break: keep-all; text-wrap: balance; }   /* 두 줄이 되면 끝 단어 하나만 넘어가지 않게 줄 길이를 고르게 */
+.st small { font-size: 12px; color: var(--muted); margin-top: auto; }
+/* 단계 그림 자리: 그림을 넣기 전까지 테두리만(학습 페이지 .art-slot과 같은 모양). PC에서만 칸 맨 위에 작게. 휴대폰은 숨겨 칸을 짧게 유지 */
+.st-art { display: block; width: 100%; aspect-ratio: 16 / 10; border: 1.5px dashed var(--line); border-radius: 10px; background: var(--surface); margin-bottom: 4px; }
+.st.now .st-art { border-color: rgba(255, 255, 255, 0.35); background: transparent; }   /* 어두운 '지금 차례' 칸에서는 흰 상자가 튀지 않게 */
+.st .st-pic { height: auto; border: 0; object-fit: cover; }   /* 그림이 들어가면 점선 테두리 없이 같은 16:10 자리에 */
+@media (max-width: 900px) { .st-art { display: none; } }
+.st.ok .n { background: var(--violet); color: #fff; border-color: var(--violet); }
+.st.now { background: var(--navy); color: #fff; }
+.st.now .n { background: var(--amber); color: var(--navy); border-color: var(--amber); }
+.st.now small { color: #B7BBDB; }
+.row2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+.say { font-size: 18px; font-weight: 700; }
+.val { font-size: 34px; font-weight: 700; }
+.tip { display: inline-flex; gap: 8px; align-items: center; background: var(--amber); color: var(--navy); font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 10px; margin: 8px 0 4px; }
+.qs { display: flex; flex-direction: column; gap: 10px; }
+.qs a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; }
+.qs a { transition: border-color var(--motion-color) ease, color var(--motion-color) ease; }
+.qs a:hover { border-color: var(--violet); color: var(--violet-deep); }
+.qs a i:first-child { color: var(--violet); }   /* 크기는 공통 규칙(--ic-size)이 글자 크기에 맞춰 계산 */
+.qs a .ti-chevron-right { margin-left: auto; color: var(--muted); transition: transform var(--motion-hover) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .qs a:hover .ti-chevron-right { transform: translateX(var(--hover-nudge)); } }   /* PC: 화살표가 가는 쪽으로 살짝 밀림 */
+@media (max-width: 1100px) { .road { grid-template-columns: repeat(4, minmax(0, 1fr)); } .row2 { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .road { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 시장 차트 값 읽기: 첫 화면 시장 카드(index.css의 .mk-*)와 같은 구조를 밝은 카드 색에 맞춤 (2026-10-30)
+   점·말풍선은 .k-plot 기준으로 놓이고, 위치·내용은 home-beginner.js가 정함 */
+.k-plot { position: relative; }
+.k-plot svg { cursor: default; touch-action: pan-y; -webkit-tap-highlight-color: transparent; border-radius: 8px; }   /* 휴대폰: 세로 스크롤은 그대로, 가로 움직임만 값 읽기 */
+.k-plot svg:focus:not(:focus-visible) { outline: none; }
+.k-plot svg:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
+.k-cursor { stroke: rgba(18, 21, 43, .28); vector-effect: non-scaling-stroke; }
+.k-level { stroke: rgba(212, 47, 64, .45); stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+/* 고른 날짜의 점: 흰 테두리로 선에서 한 겹 떠 보이게 */
+.k-point { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; border: 3px solid var(--up);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 7px rgba(212, 47, 64, .16); opacity: 0; pointer-events: none; }
+.k-tip { position: absolute; top: 0; left: 0; display: grid; gap: 2px; min-width: 132px; padding: 10px 12px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(14, 19, 48, .14); opacity: 0; pointer-events: none; white-space: nowrap; }
+.k-point.on, .k-tip.on { opacity: 1; }
+.k-tip-date { font-size: var(--fs-xs); color: var(--muted); }
+.k-tip strong { font-size: var(--fs-md); font-weight: 700; color: var(--ink); line-height: 1.3; }
+.k-tip-change { display: flex; gap: 8px; align-items: baseline; font-size: var(--fs-xs); color: var(--muted); }
+.k-tip-change b { font-weight: 600; }
+.k-tip-change b:empty { display: none; }
+.k-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* 화면 낭독기만 읽는 값 안내 */
+@media (prefers-reduced-motion: no-preference) {   /* 말풍선은 다음 날짜로 부드럽게 따라감 */
+  .k-tip { transition: opacity .12s ease-out, transform .12s ease-out; }
+  .k-point { transition: opacity .12s ease-out; }
+}

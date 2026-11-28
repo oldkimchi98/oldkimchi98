@@ -1,0 +1,6 @@
+/* 사이트 공통 글꼴·아이콘(외부 CDN): 한글 Wanted Sans, 숫자 Inter Tight, 아이콘 Tabler.
+   원래 base.css 맨 위에 있던 세 줄을 그대로 옮김. 근거 리서치 화면은 이 파일 대신
+   fonts-local.css + icons-local.css를 씀(외부 요청 0, 인계 체크리스트 E4) */
+@import url('https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css');

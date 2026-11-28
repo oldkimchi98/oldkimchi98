@@ -1,0 +1,143 @@
+/* 모드 선택 화면 전용 스타일 */
+
+/* 선택 카드 두 장: 실제로는 라디오 버튼이라 키보드(방향키)로도 고를 수 있다 */
+.pick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 460px));
+  gap: 24px;
+  margin-top: 36px;
+  text-align: left;
+  width: 100%;
+  justify-content: center;
+}
+
+.opt {
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform var(--motion-press) var(--ease-out);   /* 눌림 피드백: 큰 카드라 버튼보다 덜 줄임 */
+}
+
+.opt:active {
+  transform: scale(0.97);
+}
+
+.opt:hover {
+  border-color: #C9CCE0;
+}
+
+.opt input {
+  position: absolute;
+  opacity: 0;
+}
+
+.opt:has(input:checked) {
+  border-color: var(--violet);
+  box-shadow: 0 12px 32px rgba(176, 48, 110, .14);
+}
+
+.opt:has(input:focus-visible) {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+
+.check {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.opt:has(input:checked) .check {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+
+.ic {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  background: var(--violet-tint);
+  color: var(--violet);
+}
+
+.opt.dark .ic {
+  background: var(--navy);
+  color: var(--amber);
+}
+
+.opt h2 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.who {
+  color: var(--body);
+  margin-top: -8px;
+}
+
+.opt ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 16px;
+}
+
+/* 목록 아이콘 크기·첫 줄 가운데 맞춤은 공통 규칙(.list-ic)이 계산. 여기서는 색만 정함 */
+.opt li {
+  color: var(--body);
+}
+
+.opt li .ti {
+  color: var(--violet);
+}
+
+.eg {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--body);
+}
+
+.eg b {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+/* PC 마우스: 마그네틱 버튼이 최대 8px 끌려가도 옆 버튼과 8px 이상 떨어지게 간격을 16px로 */
+@media (hover: hover) and (pointer: fine) {
+  .foot { gap: 16px; }
+}
+
+@media (max-width: 800px) {
+  .pick {
+    grid-template-columns: 1fr;
+  }
+}

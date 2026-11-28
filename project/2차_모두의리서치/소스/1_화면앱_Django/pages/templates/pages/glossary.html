@@ -1,0 +1,53 @@
+{# 용어 사전: 기초 학습에 나온 용어(학습 패널 + 본문 밑줄 용어)와 숙련자가 자주 보는 용어를 한 화면에서 찾아본다. ?q=낱말로 검색어를 미리 채울 수 있다. #}
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}용어 사전 | 모두의 리서치{% endblock %}
+
+{% block style %}
+  <link rel="stylesheet" href="{% static 'pages/css/pages/glossary.css' %}">
+{% endblock %}
+
+{% block body_attrs %} data-page="glossary" data-title="용어 사전"{% endblock %}
+
+{% block content %}
+  <div class="app">
+    <aside class="side" id="side"></aside>   {# 왼쪽 메뉴: layout.js가 채운다 #}
+    <div class="main">
+      <header class="top" id="top"></header>   {# 상단바: 화면 제목·메뉴 버튼 (layout.js) #}
+      <main class="content">   {# 화면 본문 #}
+        <!-- 1. 머리말 + 찾기: 낱말 검색과 난이도(입문·숙련) 고르기 -->
+        <section class="gl-intro">
+          <div class="gl-intro-text">
+            <h2>투자 용어 사전</h2>
+            <p>기초 학습에서 배운 용어에 숙련자가 자주 쓰는 말을 더했습니다.</p>
+          </div>
+          <div class="gl-tools">
+            <label class="gl-search"><i class="ti ti-search" aria-hidden="true"></i>
+              <input type="search" id="glSearch" placeholder="용어·영어 이름·뜻으로 찾기 (예: PER, 금리)" aria-label="용어 찾기" autocomplete="off"></label>
+            <div class="seg" role="group" aria-label="난이도 고르기" id="glLevel">
+              <button type="button" data-level="all" aria-pressed="true">전체</button>
+              <button type="button" data-level="basic" aria-pressed="false">입문</button>
+              <button type="button" data-level="pro" aria-pressed="false">숙련</button>
+            </div>
+          </div>
+          <p class="gl-count" id="glCount" aria-live="polite"></p>
+        </section>
+
+        <!-- 2. 분류 목차(왼쪽, 휴대폰은 위 한 줄) + 분류별 용어 -->
+        <div class="gl-body">
+          <nav class="gl-cats" id="glCats" aria-label="용어 분류"></nav>
+          <div class="gl-list" id="glList"></div>
+        </div>
+      </main>
+    </div>
+    <div class="scrim"></div>   {# 휴대폰에서 메뉴·패널을 열면 뒤를 어둡게 덮는 막 #}
+  </div>
+{% endblock %}
+
+{% block script %}
+  {# 용어 데이터: 입문(학습 패널) → 숙련 → 화면 동작. 학습 본문 용어(DATA.terms)는 base.html의 data.js에 있음 #}
+  <script src="{% static 'pages/js/glossary.js' %}"></script>
+  <script src="{% static 'pages/js/glossary-pro.js' %}"></script>
+  <script src="{% static 'pages/js/pages/glossary.js' %}"></script>
+{% endblock %}

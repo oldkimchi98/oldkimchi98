@@ -1,0 +1,38 @@
+[project]
+name = "commercial-area-advisor-mvp"
+version = "0.1.0"
+description = "예비 창업자용 후보 상권 비교 도우미 MVP"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "agent-framework-core==1.19.0",
+  "agent-framework-openai==1.14.4",
+  "fastapi==0.141.0",
+  "httpx>=0.28.1,<1",
+  "jinja2>=3.1.6,<4",
+  "pydantic>=2.11,<3",
+  "python-dotenv>=1.1,<2",
+  "typesafe-sdk==0.7.2",
+  "uvicorn[standard]>=0.35,<1",
+]
+
+[dependency-groups]
+dev = [
+  "playwright>=1.55,<2",
+  "pytest>=8.4,<10",
+  "pytest-asyncio>=1.1,<2",
+  "ruff>=0.12,<1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--basetemp=data/runtime/pytest"
+markers = [
+  "llm: requires an explicitly configured external LLM provider",
+  "e2e: browser or running-server end-to-end validation",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

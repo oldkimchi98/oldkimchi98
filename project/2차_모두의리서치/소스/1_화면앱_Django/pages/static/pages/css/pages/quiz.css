@@ -1,0 +1,151 @@
+/* 모드 추천 3문제 화면 전용 스타일 */
+
+.qbox {
+  width: 100%;
+  max-width: 720px;
+  margin-top: 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 36px;
+  text-align: left;
+}
+
+.qn {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line-soft);
+  margin: 12px 0 28px;
+}
+
+/* 채워진 부분: 폭(width)을 바꾸면 매번 배치를 다시 계산하므로, 막대는 꽉 채워 두고 오른쪽을 잘라(clip-path) 진행률을 보여 줌
+   --p는 quiz.js가 넣는 진행률(0~100) */
+.bar div {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--violet);
+  clip-path: inset(0 calc(100% - var(--p, 0) * 1%) 0 0 round 99px);
+  transition: clip-path var(--motion-progress) var(--ease-in-out);
+}
+
+.qbox h2 {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.4;
+}
+
+.ans {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.ans button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 10px 20px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  font-size: 16px;
+  text-align: left;
+  background: var(--surface);
+  transition: transform var(--motion-press) var(--ease-out);   /* 눌림 피드백 */
+}
+
+.ans button:active {
+  transform: scale(var(--press-scale));
+}
+
+.ans button:hover {
+  border-color: #C9CCE0;
+}
+
+.ans button .k {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  font-family: var(--num);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.ans button[aria-pressed="true"] {
+  border-color: var(--violet);
+  background: var(--violet-tint);
+  color: var(--violet-deep);
+  font-weight: 600;
+}
+
+.ans button[aria-pressed="true"] .k {
+  background: var(--violet);
+  color: #fff;
+}
+
+.nav2 {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+}
+
+/* 결과 화면 */
+.result {
+  text-align: center;
+}
+
+.result .big {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  background: var(--violet-tint);
+  color: var(--violet);
+  /* 결과 아이콘: 처음 한 번 보는 순간이라 튀며 등장 (easeOutBack 곡선, 0.8배에서 출발) */
+  animation: pop-in var(--motion-reveal) cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.8); }
+}
+
+.result p {
+  color: var(--body);
+  margin-top: 8px;
+}
+
+/* 결과 버튼 두 개: 글자 수와 상관없이 같은 크기 (PC는 나란히, 휴대폰은 위아래) */
+.result .row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 240px));
+  gap: 12px;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.result .row .btn {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .result .row {
+    grid-template-columns: minmax(0, 320px);
+  }
+}

@@ -1,0 +1,266 @@
+[
+  {
+    "path": "pyproject.toml",
+    "sha256": "6bef9ce91f2cb4f7cacafe48d3a5f12631fb31fe5f8759fbbe49055d158f8f35"
+  },
+  {
+    "path": "README.md",
+    "sha256": "952a3ade422dcfa21ea524b4522aa26d1f797150586c46e213f9aab2b5e8fa6f"
+  },
+  {
+    "path": "uv.lock",
+    "sha256": "63dcf878dbf798b0b7e109e4354ed05881d353c8e2fce77bce2c8af819987781"
+  },
+  {
+    "path": "app/benchmarks.py",
+    "sha256": "806dc160396420c18980c19dd1545e65142292ad44c8add63d61b973a5c38042"
+  },
+  {
+    "path": "app/config.py",
+    "sha256": "aa1bf80e6ae30f2d1e7e16844c59ea6ac9ab0da29a385928c631b6eb597aff47"
+  },
+  {
+    "path": "app/data.py",
+    "sha256": "e9db252aa8b808c2f5f77205d792bedc6402bb333be1d492e4bf36044861c589"
+  },
+  {
+    "path": "app/food_features.py",
+    "sha256": "940fd7d4a79631daa7140ed9dbc833b58eadc1c893256498410598e864bdb9ab"
+  },
+  {
+    "path": "app/llm_review.py",
+    "sha256": "e1bc6f2b503de9890048f5a9788f5f8147a3325531ba7561953e4f39b7caf81b"
+  },
+  {
+    "path": "app/main.py",
+    "sha256": "8c998ed99720e973b40b4cf0e9ee57d66049764a4a39876a5a9aaf5f46286d08"
+  },
+  {
+    "path": "app/models.py",
+    "sha256": "de7a4d87f4ce6d8c2046332332e2540c8b14cc2fc2b76d6b2fcdc1444d1cbbea"
+  },
+  {
+    "path": "app/new_sites.py",
+    "sha256": "e065073d6602340e6cdd3921e0a00e1d588c2aa79b28d49b62aa9aa8bc33aeb4"
+  },
+  {
+    "path": "app/personal_ai.py",
+    "sha256": "e9c7846ff0a887cd2de9c2b8850f793acf622279a972989a1140559c2a652350"
+  },
+  {
+    "path": "app/report.py",
+    "sha256": "61447235bcbc2b713c9f185f72b4a0025d9e8b67189bac53e80f46cdbda9fd5f"
+  },
+  {
+    "path": "app/scoring.py",
+    "sha256": "266c9e9f8d33c84aa474f8ebbb1ce715ae01db2de179e4967a65f3ce5ca0eb10"
+  },
+  {
+    "path": "app/site_comparison.py",
+    "sha256": "3a62f17711cd16b6214e07c3966f92c6ba0f2576d2ca6b5c7beb574ef9ee98f0"
+  },
+  {
+    "path": "app/storage.py",
+    "sha256": "798ffdb438c16b8506ec34ddb6dfd0ab6539d5a47bb8342753ae6c020552a52d"
+  },
+  {
+    "path": "app/store_locations.py",
+    "sha256": "a500c0d4c925438a789d3aec9bd69134c11e44570bcdc33da2ba237014d903f2"
+  },
+  {
+    "path": "app/strategy.py",
+    "sha256": "2b48ffba5bf1bd9c590eae38f9fd8074905000f1bdf8606a60e1e2e5fd984e0d"
+  },
+  {
+    "path": "app/workflow.py",
+    "sha256": "24f08b950f83a47baaa655af7b1b0be34615ee6a33d7d46731288e1a12f8ff4a"
+  },
+  {
+    "path": "app/__init__.py",
+    "sha256": "8fb35cb5b619290df5896d4e48bc9d667bfad0f8b541f85e48fc3fc5afdfe6a7"
+  },
+  {
+    "path": "tmp/guided-qa.json",
+    "sha256": "1da825d62b24b3dd8502ae5efc0c8ca936d9195a6ce6c3a8dfbb99a8c4a9d4dc"
+  },
+  {
+    "path": "tmp/map-sdk-mock.js",
+    "sha256": "c0146aa8b1c1da19a8db63ebbc84d6bb7eece2ea98c9122bd5490ba8e902512c"
+  },
+  {
+    "path": "tmp/verify_guided.py",
+    "sha256": "1e518df9f7720b347c598cde943ace23a00317192959fc7c301f8ae808745249"
+  },
+  {
+    "path": "tmp/verify_guided_map.py",
+    "sha256": "c82190134002b5a3896f1a03d7add496fc117651351a756ecb730f0f3ace6db4"
+  },
+  {
+    "path": "팀공식자료/M2_3안_지도포함_서비스_컨셉.docx",
+    "sha256": "465812e07f08f6fad96dd897601aabd75e8a11bfb846b93ee72c297aef17c192"
+  },
+  {
+    "path": "app/food_sources/http.py",
+    "sha256": "c966789df66fb8228a1c2e146edc3b783e91c36a05b647c41057a91e25a4a71c"
+  },
+  {
+    "path": "app/food_sources/lexicon.json",
+    "sha256": "92f3fc7e8817eac5d14ae4069a6abdb2f403b048ac5edd5933b258766c9b872b"
+  },
+  {
+    "path": "app/food_sources/models.py",
+    "sha256": "ecc68d252595fdda4ae809f621aadbdeb2d6a8074c09ec98ca535b9ab3e7fa5d"
+  },
+  {
+    "path": "app/food_sources/__init__.py",
+    "sha256": "c80f9d2610adeab6d9aba3acc67686d20239912286db0786150f5ed861be87d5"
+  },
+  {
+    "path": "app/growth/api.py",
+    "sha256": "c8245b2fc093f77407afa8664c7cc9da9f32590347df9930376c76cecb5c669f"
+  },
+  {
+    "path": "app/growth/data.py",
+    "sha256": "a07a6402c39b71180af5b6dea330046ce630b05a01b01c4fa30096c072c8134c"
+  },
+  {
+    "path": "app/growth/model.py",
+    "sha256": "72a7ed2c113a372331e525dc9616d57f8bb1eb23de3f61919ad23d47da339bd2"
+  },
+  {
+    "path": "app/growth/observed.py",
+    "sha256": "00596de7e09ae81ea05676420d289b6a0bc37a39dd07cc6078ac84a0d84d009f"
+  },
+  {
+    "path": "app/growth/workflow.py",
+    "sha256": "c97d0f5dc97139f3eef90f6ff294b68a3da681aad4f67b67c787b4f97c24aeb7"
+  },
+  {
+    "path": "app/growth/__init__.py",
+    "sha256": "58946b0214ee6495482776383f2c38f088fa80577a59dbd5874b6a0adda74b02"
+  },
+  {
+    "path": "app/static/app.css",
+    "sha256": "5e175a1a7931e059d3d711e3cc418e10fd15c5ccf013739b11e7ef1ba22b289c"
+  },
+  {
+    "path": "app/static/app.js",
+    "sha256": "8cf4f38e9a928f188bc3ff082e1e1f270f96891b9175108b7e3b9404d4609062"
+  },
+  {
+    "path": "app/static/growth.css",
+    "sha256": "8e0159caf1dd4fee624621951693b4412572db5a89f99ea33128579a556b378d"
+  },
+  {
+    "path": "app/static/growth.js",
+    "sha256": "1125e270d9c2a606a4788e1d45e2a3e269a1427de6b64c7bf701e281e948556c"
+  },
+  {
+    "path": "app/static/guided-screen.css",
+    "sha256": "d698d227ac6c56596fc4ef9fc2387c1bfc25d6e63084c72329b6a5907c63219e"
+  },
+  {
+    "path": "app/static/guided-screen.js",
+    "sha256": "0e64fe4d54f7e75657d1b29298b65cc64a2cc9cb47c358e76414507cc2c4a556"
+  },
+  {
+    "path": "app/static/llm-review.js",
+    "sha256": "8f3098567893054f0ccde0fd92f00278b75c56c48dd9886afe932339f3e1f7dd"
+  },
+  {
+    "path": "app/static/naver-map.js",
+    "sha256": "453c4021906d1ad229f9b22afa6538e13efd72649390f73c1a32b232f2278298"
+  },
+  {
+    "path": "app/static/personal-ai.js",
+    "sha256": "c482045be1f4e68abe847c7d0bb3a8aa7fdc0803df5e18b64b2fdaa398ab853c"
+  },
+  {
+    "path": "app/static/single-screen.css",
+    "sha256": "18b11c903175dd569edd23ada22627eeabd6a4c7c5f4e59e94dc7c7a6db83ca8"
+  },
+  {
+    "path": "app/static/single-screen.js",
+    "sha256": "5482c954e166fec68a455613af751d752fe34920a356ca61e876f735ceccd08b"
+  },
+  {
+    "path": "app/static/store-explorer.js",
+    "sha256": "d67394574f6c855137ddc65bfe6639591bfe063e50e549df15435c7d7d06735e"
+  },
+  {
+    "path": "app/static/strategy.css",
+    "sha256": "a1a85514825419aa7040abbd7a0e4b26cac12def8715552690206bfd30f291ad"
+  },
+  {
+    "path": "app/static/strategy.js",
+    "sha256": "afa924c7ecd16a1a6e69b9d46a6d4947966b9a24c561c694a7ca2ec18061e7c9"
+  },
+  {
+    "path": "app/static/unified-modes.css",
+    "sha256": "2d729b1fb78db60bb96e6043a8a9645aa3d770f422010ac85d9392081c01f96e"
+  },
+  {
+    "path": "app/static/unified.css",
+    "sha256": "9d514bbfafbabcaf086b314d5afe7e21f68a7f812511f8037fcfca6f0d3f6b32"
+  },
+  {
+    "path": "app/static/unified.js",
+    "sha256": "b22d55772077fcc1e10ad59020dd80c79e1ec82bd307a62c8c647941e0882b0a"
+  },
+  {
+    "path": "app/static/visits.js",
+    "sha256": "31d9167061aa83d88afd10ea3a6ba691b97b9fffcf95c1d479444567885174c4"
+  },
+  {
+    "path": "app/templates/growth.html",
+    "sha256": "20e61f45be3d10908733836e4f9956221347b88e5ed491eb810ac397419022d8"
+  },
+  {
+    "path": "app/templates/guided.html",
+    "sha256": "d50bf9bf83ba189a9b32cc3846f1e554aeee8f24234997c5cda3a0ec81c5adbd"
+  },
+  {
+    "path": "app/templates/index.html",
+    "sha256": "30d28df35692f7b6fc80f9d0ce020c907104fe7c88b86d6e5c4c7c69a52dcbcb"
+  },
+  {
+    "path": "app/templates/score-guide.html",
+    "sha256": "6f566931c392bb1657bc11daba56fa37ebfa63ca8107fd7c1e669d05b976ffdc"
+  },
+  {
+    "path": "app/templates/single.html",
+    "sha256": "867587a2bff07082ee818ded424a1cfc5f228ae68773dd297b4541857e3187d3"
+  },
+  {
+    "path": "app/templates/strategy.html",
+    "sha256": "a754501773a567946e88335d332dc578c05d01a87f65e465485df7ecdc8010e7"
+  },
+  {
+    "path": "app/templates/unified.html",
+    "sha256": "67525d69af24a40251a5e017d0a515779c6ed36fa3248b946d64fee141c88d10"
+  },
+  {
+    "path": "app/food_sources/sources/base.py",
+    "sha256": "21aeae47deeb20a634a7f5e5b5d68d535c78dd0001381d75772d8b787e451577"
+  },
+  {
+    "path": "app/food_sources/sources/google_trends.py",
+    "sha256": "e4fc09fd6d7e7ccf53a768c9e5ceb7403bca2c656ac52498c706fc202885ffe9"
+  },
+  {
+    "path": "app/food_sources/sources/naver_datalab.py",
+    "sha256": "c92305d8ab0d95b93ece16dd725b6cc0117d9952627c0df9d6537d0d9577725d"
+  },
+  {
+    "path": "app/food_sources/sources/naver_shopping_insight.py",
+    "sha256": "97615671df6490cabd4ec021fedb60b85380d5e534bb7097378f8b77194e7c83"
+  },
+  {
+    "path": "app/food_sources/sources/youtube.py",
+    "sha256": "ff08260d785b6f0d6f54f37e97db848d48891d874da245b2431f3475b60a2013"
+  },
+  {
+    "path": "app/food_sources/sources/__init__.py",
+    "sha256": "64a7256e5bf199e8f59ebb2f0e2114d982685f73373595b4e6af39527249be7f"
+  }
+]
