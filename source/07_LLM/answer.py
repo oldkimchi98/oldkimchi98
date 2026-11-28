@@ -4,10 +4,10 @@ def answer(country):
     from langchain_core.prompts import PromptTemplate
     llm = ChatOllama(model='llama3.2:1b')
     prompt_template = PromptTemplate(
-                                        template='What is the capital of {country}?',
-                                        input_variables = ['country']
-    )
-    result = llm.invoke(prompt_template.invoke(country) )
+                        template='What is the capital of {country}?',
+                        input_variables = ['country']
+                    )
+    result = llm.invoke(prompt_template.invoke(country))
     return result.content
 
 if __name__=='__main__':
